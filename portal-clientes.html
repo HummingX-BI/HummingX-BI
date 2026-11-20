@@ -4,36 +4,9 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <title>Portal Clientes | HummingX BI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "dark-bg": "#0b0b0e",
-            "dark-card": "#121216",
-            "royal-blue": "#0A58A3",
-            "vibrant-purple": "#4B1D6F",
-            "cyan-glow": "#00C4CC",
-            "hx-cyan": "#00E5FF",
-            "pure-white": "#FFFFFF"
-          },
-          fontFamily: {
-            sans: ["Plus Jakarta Sans", "sans-serif"],
-            display: ["Plus Jakarta Sans", "sans-serif"],
-            editorial: ["Cinzel", "serif"],
-            body: ["Inter", "sans-serif"],
-            mono: ["Space Grotesk", "monospace"]
-          }
-        }
-      }
-    };
-  </script>
+  <meta name="description" content="Portal de clientes de HummingX BI: acceso a tus proyectos, tableros de BI y soporte."/>
+  <link rel="stylesheet" href="/src/css/landing.css"/>
+  <script type="module" src="/src/js/fonts.js"></script>
 </head>
 <body class="bg-[#0b0b0e] font-body text-white antialiased min-h-screen flex flex-col justify-between relative overflow-x-hidden selection:bg-cyan-glow selection:text-black">
 
@@ -59,7 +32,7 @@
     </a>
 
     <a href="index.html" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/70 hover:text-cyan-glow transition-colors px-4 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-cyan-glow/40">
-      <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+      <svg class="text-[16px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m274-450 248 248-42 42-320-320 320-320 42 42-248 248h526v60H274Z"/></svg>
       <span>Volver al Inicio</span>
     </a>
   </header>
@@ -98,12 +71,12 @@
       <!-- Action Buttons -->
       <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
         <a href="https://portal.hummingxbi.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-glow to-royal-blue text-[#0b0b0e] font-display font-bold text-xs uppercase tracking-wider hover:shadow-[0_0_25px_rgba(0,196,204,0.4)] transition-all inline-flex items-center justify-center gap-2.5">
-          <span class="material-symbols-outlined text-[18px]">login</span>
+          <svg class="text-[18px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M481-120v-60h299v-600H481v-60h299q24 0 42 18t18 42v600q0 24-18 42t-42 18H481Zm-55-185-43-43 102-102H120v-60h363L381-612l43-43 176 176-174 174Z"/></svg>
           <span>Acceder al Portal</span>
         </a>
 
         <a href="https://wa.me/525575084267" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-white/80 hover:text-pure-white font-display font-semibold text-xs uppercase tracking-wider transition-all inline-flex items-center justify-center gap-2">
-          <span class="material-symbols-outlined text-[16px]">chat</span>
+          <svg class="text-[16px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-399h313v-60H240v60Zm0-130h480v-60H240v60Zm0-130h480v-60H240v60ZM80-80v-740q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240L80-80Zm134-220h606v-520H140v600l74-80Zm-74 0v-520 520Z"/></svg>
           <span>Solicitar Acceso</span>
         </a>
       </div>

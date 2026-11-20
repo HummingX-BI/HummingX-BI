@@ -8,3 +8,6 @@ api/_src/generated/
 qr-output/
 backups/
 screenshots/
+.DS_Store
+**/.DS_Store
+Thumbs.db

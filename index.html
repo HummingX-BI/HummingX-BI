@@ -1,1445 +1,177 @@
 <!DOCTYPE html>
-
 <html class="scroll-smooth" lang="es"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>HummingX BI | Firma de Consultoría e Ingeniería de Software</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<style>
-    @layer base {
-      html, body {
-        margin: 0;
-        padding: 0;
-      }
-    }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0b0b0e; }
-    ::-webkit-scrollbar-thumb { background: #00C4CC; border-radius: 9999px; }
-
-    /* Minimalist Loading Screen */
-    #page-loader {
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s ease;
-    }
-    #page-loader.loaded {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    /* Hero Sequenced Reveal:
-       1. Fondo negro base
-       2. Luz rosa
-       3. Luz azul
-       4. Logo
-       5. Badge
-       6. Nombre
-       7. Slogan
-       8. Descripción
-       9. Navbar y scroll indicator */
-    .hero-glow-pink {
-      opacity: 0;
-      transform: scale(0.85);
-      transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1), transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hero-glow-blue {
-      opacity: 0;
-      transform: scale(0.85);
-      transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1), transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hero-item-logo {
-      opacity: 0;
-      transform: scale(0.82) translateY(24px);
-      transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hero-item-badge {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hero-item-title {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hero-item-slogan {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .hero-item-nav {
-      opacity: 0;
-      transform: translateY(-20px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    /* Animated Hamburger Button to X */
-    #luxury-hamburger-btn.is-open {
-      background-color: rgba(11, 11, 14, 0.95);
-      border-color: rgba(0, 196, 204, 0.6);
-      box-shadow: 0 0 25px rgba(0, 196, 204, 0.4);
-    }
-    #luxury-hamburger-btn.is-open .hamburger-line:nth-child(1) {
-      transform: translateY(8px) rotate(45deg);
-      background-color: #00C4CC;
-    }
-    #luxury-hamburger-btn.is-open .hamburger-line:nth-child(2) {
-      opacity: 0;
-      transform: scaleX(0);
-    }
-    #luxury-hamburger-btn.is-open .hamburger-line:nth-child(3) {
-      transform: translateY(-8px) rotate(-45deg);
-      background-color: #00C4CC;
-    }
-    .hero-item-scroll {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* Estado activo de la secuencia del hero */
-    .hero-active .hero-glow-pink {
-      opacity: 1;
-      transform: scale(1);
-      transition-delay: 200ms;
-    }
-    .hero-active .hero-glow-blue {
-      opacity: 1;
-      transform: scale(1);
-      transition-delay: 500ms;
-    }
-    .hero-active .hero-item-logo {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      transition-delay: 850ms;
-    }
-    .hero-active .hero-item-badge {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 1150ms;
-    }
-    .hero-active .hero-item-title {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 1350ms;
-    }
-    .hero-active .hero-item-slogan {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 1550ms;
-    }
-    .hero-active.hero-item-nav, .hero-active .hero-item-nav {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 1750ms;
-    }
-    .hero-active .hero-item-scroll {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 1950ms;
-    }
-
-    /* Scroll Reveal para las demás secciones */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "dark-bg": "#0b0b0e",
-            "dark-card": "#121216",
-            "midnight-purple": "#110e1a",
-            "royal-blue": "#0A58A3",
-            "vibrant-purple": "#4B1D6F",
-            "cyan-glow": "#00C4CC",
-            "hx-cyan": "#00E5FF",
-            "primary": "#00696e",
-            "primary-container": "#00c4cc",
-            "on-primary-container": "#003b3e",
-            "surface-saas": "#F4F6F9",
-            "surface": "#FCF8FC",
-            "pure-white": "#FFFFFF",
-            "on-surface": "#1A1A24",
-            "on-surface-variant": "#575768",
-            "border-subtle": "rgba(10, 88, 163, 0.12)",
-          },
-          fontFamily: {
-            sans: ["Plus Jakarta Sans", "sans-serif"],
-            display: ["Plus Jakarta Sans", "sans-serif"],
-            editorial: ["Cinzel", "serif"],
-            body: ["Inter", "sans-serif"],
-            mono: ["Space Grotesk", "monospace"]
-          }
-        }
-      }
-    };
-  </script>
+<title>HummingX BI | Consultoría e Ingeniería de Software</title>
+<meta name="description" content="HummingX BI: firma mexicana de ingeniería de software, Business Intelligence, agentes de IA y automatización para PyMEs de CDMX y el Estado de México."/>
+<link rel="canonical" href="https://hummingxbi.com/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="HummingX BI"/>
+<meta property="og:title" content="HummingX BI | Consultoría e Ingeniería de Software"/>
+<meta property="og:description" content="Ingeniería de software, Business Intelligence y automatización con IA para PyMEs de México."/>
+<meta property="og:url" content="https://hummingxbi.com/"/>
+<meta property="og:image" content="https://hummingxbi.com/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="HummingX BI | Consultoría e Ingeniería de Software"/>
+<meta name="twitter:description" content="Ingeniería de software, Business Intelligence y automatización con IA para PyMEs de México."/>
+<meta name="twitter:image" content="https://hummingxbi.com/og-image.png"/>
+<link rel="stylesheet" href="/src/css/landing.css" />
+<style>html,body{margin:0;padding:0;background:#0b0b0e;overflow-x:hidden;}</style>
 </head>
-<body class="bg-[#0b0b0e] font-body text-on-surface antialiased selection:bg-cyan-glow selection:text-black overflow-x-hidden">
+<body class="bg-[#0b0b0e] font-body text-pure-white antialiased">
 
-<!-- =========================================================================
-     0. MINIMALIST LUXURY PAGE LOADER
-     ========================================================================= -->
-<div id="page-loader" class="fixed inset-0 z-[9999] bg-[#0b0b0e] flex flex-col items-center justify-center overflow-hidden">
-  <!-- Subtle ambient corner lights in loader -->
-  <div class="absolute -top-24 -right-24 w-[500px] h-[500px] bg-[#00C4CC]/25 blur-[130px] rounded-full pointer-events-none"></div>
-  <div class="absolute -bottom-24 -left-24 w-[500px] h-[500px] bg-[#4B1D6F]/30 blur-[130px] rounded-full pointer-events-none"></div>
-  <div class="relative w-36 h-36 flex items-center justify-center">
-    <!-- Spinning delicate glowing ring -->
-    <div class="absolute inset-0 rounded-full border-[2px] border-white/5 border-t-cyan-glow border-r-cyan-glow/60 animate-spin"></div>
-    <!-- Ambient pulse behind logo -->
-    <div class="absolute inset-4 bg-cyan-glow/20 rounded-full blur-2xl animate-pulse"></div>
-    <!-- Centered Logo -->
-    <img src="./src/Logo HummingX BI png.png" alt="HummingX BI" class="w-16 h-16 sm:w-20 sm:h-20 object-contain relative z-10 filter drop-shadow-[0_0_20px_rgba(0,196,204,0.7)] animate-pulse" />
-  </div>
-</div>
 
-<!-- =========================================================================
-     RESPALDO: NAVBAR EXTENDIDO ANTERIOR (Guardado intacto por si se desea restaurar)
-     ========================================================================= -->
-<!--
-<header class="hero-item-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-4 sm:px-8 lg:px-12 pt-4">
-<div class="max-w-7xl mx-auto backdrop-blur-xl bg-[#0b0b0e]/85 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] rounded-2xl px-5 sm:px-7 py-3.5 flex items-center justify-between gap-6">
-<a class="flex items-center gap-3.5 group shrink-0" href="#inicio">
-<div class="relative w-9 h-9 flex items-center justify-center">
-<img alt="HummingX Colibrí" class="w-full h-full object-contain transition-transform group-hover:scale-105" src="./src/Logo HummingX BI png.png"/>
-</div>
-<div class="flex flex-col">
-<span class="font-display font-extrabold text-base sm:text-lg text-pure-white tracking-tight leading-none">
-            HummingX <span class="bg-gradient-to-r from-cyan-glow to-hx-cyan bg-clip-text text-transparent">BI</span>
-</span>
-<span class="font-editorial text-[9px] uppercase tracking-[0.2em] text-white/50 mt-1">Firma de Software</span>
-</div>
-</a>
-<nav class="hidden xl:flex items-center justify-center gap-6 2xl:gap-8 flex-1">
-<a class="text-sm font-medium text-cyan-glow transition-colors hover:text-hx-cyan whitespace-nowrap" href="#inicio">Inicio</a>
-<a class="text-sm font-medium text-white/75 transition-colors hover:text-cyan-glow whitespace-nowrap" href="#servicios">Servicios</a>
-<a class="text-sm font-medium text-white/75 transition-colors hover:text-cyan-glow whitespace-nowrap" href="#soluciones">Soluciones</a>
-<a class="text-sm font-medium text-white/75 transition-colors hover:text-cyan-glow whitespace-nowrap" href="#metodologia">Metodología</a>
-<a class="text-sm font-medium text-white/75 transition-colors hover:text-cyan-glow whitespace-nowrap" href="#valores">Valores</a>
-<a class="text-sm font-medium text-white/75 transition-colors hover:text-cyan-glow whitespace-nowrap" href="afiliate.html">Afíliate</a>
-<a class="text-sm font-medium text-white/75 transition-colors hover:text-cyan-glow whitespace-nowrap" href="#dudas-frecuentes">Preguntas Frecuentes</a>
-</nav>
-<div class="flex items-center gap-3 shrink-0">
-<a class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white/80 hover:text-pure-white px-3.5 py-2 rounded-xl hover:bg-white/5 transition-all cursor-pointer whitespace-nowrap" href="https://portal.hummingxbi.com" target="_blank" rel="noopener noreferrer">
-<span class="material-symbols-outlined text-[16px] text-cyan-glow">shield_person</span>
-<span>Portal Clientes</span>
-</a>
-<a class="relative group overflow-hidden rounded-xl p-[1px] font-semibold text-xs uppercase tracking-wider shrink-0" href="#contacto">
-<span class="absolute inset-0 bg-gradient-to-r from-cyan-glow via-royal-blue to-cyan-glow bg-[length:200%_auto] opacity-70 group-hover:opacity-100 transition-opacity"></span>
-<span class="relative block px-4 sm:px-5 py-2 rounded-[11px] bg-[#0b0b0e] transition-all group-hover:bg-opacity-80 text-pure-white flex items-center gap-2 whitespace-nowrap">
-<span>Contacto</span>
-<span class="material-symbols-outlined text-[15px] text-cyan-glow group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
-</span>
-</a>
-</div>
-</div>
-</header>
--->
-
-<!-- =========================================================================
-     1. FLOATING ANIMATED HAMBURGER BUTTON (Esquina superior izquierda, sin obstrucción)
-     ========================================================================= -->
-<button id="luxury-hamburger-btn" onclick="toggleLuxuryMenu()" aria-label="Abrir Menú" class="hero-item-nav fixed top-6 left-6 sm:top-8 sm:left-10 z-[120] w-12 h-12 rounded-2xl bg-[#0b0b0e]/70 hover:bg-[#0b0b0e]/95 backdrop-blur-xl border border-white/20 shadow-[0_8px_30px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center gap-1.5 cursor-pointer group transition-all duration-300 hover:scale-105 hover:border-cyan-glow/60">
-  <span class="hamburger-line w-6 h-[2px] bg-white rounded-full transition-all duration-300 group-hover:bg-cyan-glow origin-center"></span>
-  <span class="hamburger-line w-6 h-[2px] bg-white/90 rounded-full transition-all duration-300 group-hover:bg-cyan-glow origin-center"></span>
-  <span class="hamburger-line w-6 h-[2px] bg-white/80 rounded-full transition-all duration-300 group-hover:bg-cyan-glow origin-center"></span>
+<!-- Menú de páginas (hamburguesa, arriba-derecha) -->
+<button id="luxury-hamburger-btn" onclick="toggleLuxuryMenu()" aria-label="Menú" class="fixed top-6 right-6 z-[120] w-12 h-12 rounded-2xl bg-[#0b0b0e]/70 hover:bg-[#0b0b0e]/95 backdrop-blur-xl border border-white/20 shadow-[0_8px_30px_rgba(0,0,0,0.45)] flex flex-col items-center justify-center gap-1.5 cursor-pointer group transition-all duration-300 hover:scale-105 hover:border-cyan-glow/60">
+  <span class="hamburger-line w-6 h-[2px] bg-white rounded-full transition-all duration-300 group-hover:bg-cyan-glow"></span>
+  <span class="hamburger-line w-6 h-[2px] bg-white/90 rounded-full transition-all duration-300 group-hover:bg-cyan-glow"></span>
+  <span class="hamburger-line w-6 h-[2px] bg-white/80 rounded-full transition-all duration-300 group-hover:bg-cyan-glow"></span>
 </button>
-
-<!-- =========================================================================
-       2. FULLSCREEN 100vh IMMERSIVE HERO (Elementos elevados, centrados y refinados)
-       ========================================================================= -->
-<section class="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-[#0b0b0e]" id="inicio">
-<!-- Ambient Lighting Effects (Luz rosa y Luz azul enriquecida en esquina superior derecha) -->
-<div class="absolute inset-0 z-0 pointer-events-none">
-<!-- Subtle gradient backdrop -->
-<div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(10,88,163,0.18),rgba(11,11,14,0))]"></div>
-<!-- Luz rosa / violeta en la parte inferior en mobile, y abajo-izquierda en desktop -->
-<div class="hero-glow-pink absolute -bottom-20 -left-10 sm:-bottom-24 sm:-left-24 w-[400px] h-[400px] sm:w-[650px] sm:h-[650px] bg-[#4B1D6F]/60 sm:bg-[#4B1D6F]/35 blur-[120px] sm:blur-[150px] rounded-full pointer-events-none"></div>
-<!-- Luz azul / cyan en la parte superior -->
-<div class="hero-glow-blue absolute -top-24 -right-10 sm:-top-16 sm:-right-16 w-[500px] h-[500px] sm:w-[700px] sm:h-[700px] bg-[#00C4CC]/40 sm:bg-[#00C4CC]/30 blur-[120px] sm:blur-[140px] rounded-full pointer-events-none"></div>
-<div class="hero-glow-blue absolute -top-10 -right-5 sm:top-0 sm:right-0 w-[400px] h-[400px] sm:w-[500px] sm:h-[500px] bg-[#0A58A3]/50 sm:bg-[#0A58A3]/45 blur-[100px] sm:blur-[110px] rounded-full pointer-events-none"></div>
-<!-- Very subtle grid texture -->
-<div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
-</div>
-
-<!-- Centered Editorial Composition (Subido hacia arriba, 100% centrado, proporciones enriquecidas) -->
-<div class="relative z-10 w-full max-w-5xl mx-auto px-6 text-center flex flex-col items-center justify-center pt-4 sm:pt-6 pb-24 sm:pb-32 -translate-y-2 sm:-translate-y-3">
-  
-  <!-- Bloque agrupado arriba: Logo + Nombre + Consultoría e Ingeniería de Software (100% centrado) -->
-  <div class="flex flex-col items-center text-center w-full">
-    
-    <!-- 1. Logo Symbol Spotlight (Colibrí centrado, elevado y más imponente) -->
-    <div class="hero-item-logo relative mb-4 mx-auto flex items-center justify-center">
-      <div class="absolute -inset-10 bg-cyan-glow/20 blur-3xl rounded-full opacity-90 transition-opacity"></div>
-      <div class="relative w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 flex items-center justify-center transition-transform hover:scale-105 duration-300">
-        <img alt="HummingX BI Logo" class="w-full h-full object-contain filter drop-shadow-[0_10px_35px_rgba(0,196,204,0.5)]" src="./src/Logo HummingX BI png.png"/>
-      </div>
-    </div>
-
-    <!-- 2. Nombre en tipografía imponente y más grande (centrado) -->
-    <h1 class="hero-item-title font-display font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-pure-white leading-none mb-3 sm:mb-4 text-center">
-      HummingX <span class="bg-gradient-to-r from-cyan-glow via-hx-cyan to-white bg-clip-text text-transparent">BI</span>
-    </h1>
-
-    <!-- 3. Consultoría e Ingeniería de Software (Sin óvalo de fondo, centrado y más legible) -->
-    <div class="hero-item-badge text-center w-full flex justify-center">
-      <p class="font-editorial text-xs sm:text-base md:text-lg tracking-widest sm:tracking-[0.3em] uppercase text-white/85 font-medium text-center px-4">
-        Consultoría e Ingeniería de Software
-      </p>
-    </div>
-
-  </div>
-
-  <!-- 4. Más abajo: Slogan con 'Software' en azul/cyan subrayado, un poco más grande y con mayor separación -->
-  <p class="hero-item-slogan font-display text-lg sm:text-xl md:text-2xl text-white/85 font-normal tracking-wide max-w-xl mx-auto text-center leading-relaxed mt-10 sm:mt-14 md:mt-16">
-    Evoluciona tu negocio con <span class="relative inline-block font-semibold bg-gradient-to-r from-cyan-glow to-hx-cyan bg-clip-text text-transparent">Software<span class="absolute left-0 -bottom-1 sm:-bottom-1.5 w-full h-[2.5px] bg-gradient-to-r from-cyan-glow to-hx-cyan rounded-full shadow-[0_0_10px_rgba(0,196,204,0.6)]"></span></span>.
-  </p>
-
-</div>
-
-<!-- 5. Subtle Scroll Down Indicator (Exact Mathematical Horizontal Center) -->
-<a class="hero-item-scroll absolute bottom-8 inset-x-0 mx-auto w-fit z-10 flex flex-col items-center justify-center gap-2 text-white/40 hover:text-cyan-glow transition-colors group" href="#servicios" onclick="navigateToSection('#servicios', event)">
-  <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.25em]">Desliza para explorar</span>
-  <span class="material-symbols-outlined text-[22px] text-cyan-glow animate-bounce">keyboard_arrow_down</span>
-</a>
-</section>
-<!-- =========================================================================
-       3. SERVICIOS DE INGENIERÍA: Problem → Solución → Resultado (Spacious 2x2)
-       ========================================================================= -->
-<section class="w-full pt-10 sm:pt-14 pb-24 sm:pb-28 px-6 lg:px-12 bg-surface-saas scroll-mt-0" id="servicios">
-<div class="max-w-7xl mx-auto flex flex-col gap-10 sm:gap-12">
-  <!-- Encabezado de Apartado: HummingX BI (Posicionado más arriba) -->
-  <div class="reveal-on-scroll flex items-center gap-3.5 pb-4 border-b border-slate-200/80">
-    <div class="relative w-8 h-8 flex items-center justify-center shrink-0">
-      <img alt="HummingX Colibrí" class="w-full h-full object-contain" src="./src/Logo HummingX BI png.png"/>
-    </div>
-    <div class="flex flex-col">
-      <span class="font-display font-extrabold text-base text-on-surface tracking-tight leading-none">
-        HummingX <span class="bg-gradient-to-r from-royal-blue to-cyan-glow bg-clip-text text-transparent">BI</span>
-      </span>
-      <span class="font-editorial text-[9px] uppercase tracking-[0.25em] text-on-surface-variant/70 mt-1">Firma de Software</span>
-    </div>
-  </div>
-
-<!-- Section Header with Crisp Breathability -->
-<div class="max-w-2xl reveal-on-scroll">
-<span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-royal-blue mb-3">
-<span class="w-2 h-2 rounded-full bg-cyan-glow"></span>
-          Especialización Tecnológica
-        </span>
-<h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight">
-          Servicios de Consultoría e Ingeniería
-        </h2>
-<p class="font-body text-base sm:text-lg text-on-surface-variant mt-4 leading-relaxed">
-          Cada intervención aplica una metodología de precisión quirúrgica para transformar desafíos complejos en valor comercial cuantificable.
-        </p>
-</div>
-<!-- 2x2 Spacious Cards Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-<!-- Service 1: Software & Web Apps -->
-<div class="reveal-on-scroll group relative bg-pure-white rounded-3xl p-8 sm:p-10 shadow-sm hover:shadow-xl border border-border-subtle hover:border-cyan-glow/40 transition-all flex flex-col justify-between">
-<div class="flex flex-col gap-5">
-<div class="flex items-center justify-between">
-<div class="w-14 h-14 rounded-2xl bg-royal-blue/10 text-royal-blue flex items-center justify-center group-hover:scale-105 transition-transform">
-<span class="material-symbols-outlined text-[32px]">code_blocks</span>
-</div>
-<span class="font-mono text-xs font-bold uppercase tracking-widest text-on-surface-variant/60">SRV • 01</span>
-</div>
-<div>
-<h3 class="font-display text-2xl font-bold text-on-surface group-hover:text-royal-blue transition-colors">
-                Desarrollo de Software &amp; Aplicaciones Web
-              </h3>
-<p class="font-body text-sm sm:text-base text-on-surface-variant mt-2 leading-relaxed">
-                Arquitectura de microservicios, portales web empresariales y plataformas en la nube preparadas para soportar altos volúmenes transaccionales con absoluta estabilidad.
-              </p>
-</div>
-</div>
-<!-- Structured Triad: Problema / Solución / Resultado -->
-<div class="mt-8 pt-6 border-t border-slate-100 flex flex-col gap-3.5">
-<div class="flex items-start gap-3 bg-red-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-red-200 text-red-700 uppercase tracking-wider shrink-0">Problema</span>
-<p class="text-xs text-on-surface leading-relaxed">Sistemas legados rígidos, herramientas dispersas y tareas manuales que asfixian el crecimiento de la operación.</p>
-</div>
-<div class="flex items-start gap-3 bg-sky-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-royal-blue/20 text-royal-blue uppercase tracking-wider shrink-0">Solución</span>
-<p class="text-xs text-on-surface leading-relaxed">Plataformas nativas en la nube, modulares y seguras, construidas exactamente según tus reglas operativas.</p>
-</div>
-<div class="flex items-start gap-3 bg-emerald-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-200 text-emerald-800 uppercase tracking-wider shrink-0">Resultado</span>
-<p class="text-xs font-semibold text-emerald-900 leading-relaxed">Centralización total de procesos y capacidad irrestricta de escalabilidad sin deuda técnica.</p>
-</div>
-</div>
-</div>
-<!-- Service 2: BI & Data Analytics -->
-<div class="reveal-on-scroll group relative bg-pure-white rounded-3xl p-8 sm:p-10 shadow-sm hover:shadow-xl border border-border-subtle hover:border-cyan-glow/40 transition-all flex flex-col justify-between">
-<div class="flex flex-col gap-5">
-<div class="flex items-center justify-between">
-<div class="w-14 h-14 rounded-2xl bg-cyan-glow/15 text-primary flex items-center justify-center group-hover:scale-105 transition-transform">
-<span class="material-symbols-outlined text-[32px]">query_stats</span>
-</div>
-<span class="font-mono text-xs font-bold uppercase tracking-widest text-on-surface-variant/60">SRV • 02</span>
-</div>
-<div>
-<h3 class="font-display text-2xl font-bold text-on-surface group-hover:text-primary transition-colors">
-                Inteligencia de Negocios (BI) &amp; Analítica de Datos
-              </h3>
-<p class="font-body text-sm sm:text-base text-on-surface-variant mt-2 leading-relaxed">
-                Transformamos silos de datos desestructurados en un centro analítico unificado donde directores leen la realidad comercial en tiempo real.
-              </p>
-</div>
-</div>
-<div class="mt-8 pt-6 border-t border-slate-100 flex flex-col gap-3.5">
-<div class="flex items-start gap-3 bg-red-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-red-200 text-red-700 uppercase tracking-wider shrink-0">Problema</span>
-<p class="text-xs text-on-surface leading-relaxed">Decisiones estratégicas a ciegas o basadas en hojas de cálculo desincronizadas y reportes lentos.</p>
-</div>
-<div class="flex items-start gap-3 bg-cyan-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-cyan-glow/30 text-primary font-bold uppercase tracking-wider shrink-0">Solución</span>
-<p class="text-xs text-on-surface leading-relaxed">Modelado de datos OLAP, pipelines ETL automáticos y tableros ejecutivos interactivos conectados a tus fuentes.</p>
-</div>
-<div class="flex items-start gap-3 bg-emerald-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-200 text-emerald-800 uppercase tracking-wider shrink-0">Resultado</span>
-<p class="text-xs font-semibold text-emerald-900 leading-relaxed">Control transparente de márgenes, reducción del 80% en tiempo de reporteo y decisiones predictivas.</p>
-</div>
-</div>
-</div>
-<!-- Service 3: Process Automation -->
-<div class="reveal-on-scroll group relative bg-pure-white rounded-3xl p-8 sm:p-10 shadow-sm hover:shadow-xl border border-border-subtle hover:border-vibrant-purple/40 transition-all flex flex-col justify-between">
-<div class="flex flex-col gap-5">
-<div class="flex items-center justify-between">
-<div class="w-14 h-14 rounded-2xl bg-vibrant-purple/10 text-vibrant-purple flex items-center justify-center group-hover:scale-105 transition-transform">
-<span class="material-symbols-outlined text-[32px]">hub</span>
-</div>
-<span class="font-mono text-xs font-bold uppercase tracking-widest text-on-surface-variant/60">SRV • 03</span>
-</div>
-<div>
-<h3 class="font-display text-2xl font-bold text-on-surface group-hover:text-vibrant-purple transition-colors">
-                Automatización de Procesos &amp; Conectividad
-              </h3>
-<p class="font-body text-sm sm:text-base text-on-surface-variant mt-2 leading-relaxed">
-                Orquestación integral y comunicación sin fisuras entre tu ERP, CRM, facturación, pasarelas de pago y logística a través de micro-APIs seguras.
-              </p>
-</div>
-</div>
-<div class="mt-8 pt-6 border-t border-slate-100 flex flex-col gap-3.5">
-<div class="flex items-start gap-3 bg-red-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-red-200 text-red-700 uppercase tracking-wider shrink-0">Problema</span>
-<p class="text-xs text-on-surface leading-relaxed">Capturas duplicadas, errores de dedo humanos y cientos de horas operativas perdidas en validaciones manuales.</p>
-</div>
-<div class="flex items-start gap-3 bg-purple-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-vibrant-purple/20 text-vibrant-purple uppercase tracking-wider shrink-0">Solución</span>
-<p class="text-xs text-on-surface leading-relaxed">Integración robusta de sistemas heterogéneos y sincronización instantánea basada en eventos.</p>
-</div>
-<div class="flex items-start gap-3 bg-emerald-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-200 text-emerald-800 uppercase tracking-wider shrink-0">Resultado</span>
-<p class="text-xs font-semibold text-emerald-900 leading-relaxed">Disminución de hasta un 65% en costos operativos y erradicación de discrepancias contables.</p>
-</div>
-</div>
-</div>
-<!-- Service 4: Mobile Apps & UX -->
-<div class="reveal-on-scroll group relative bg-pure-white rounded-3xl p-8 sm:p-10 shadow-sm hover:shadow-xl border border-border-subtle hover:border-royal-blue/40 transition-all flex flex-col justify-between">
-<div class="flex flex-col gap-5">
-<div class="flex items-center justify-between">
-<div class="w-14 h-14 rounded-2xl bg-royal-blue/15 text-royal-blue flex items-center justify-center group-hover:scale-105 transition-transform">
-<span class="material-symbols-outlined text-[32px]">devices</span>
-</div>
-<span class="font-mono text-xs font-bold uppercase tracking-widest text-on-surface-variant/60">SRV • 04</span>
-</div>
-<div>
-<h3 class="font-display text-2xl font-bold text-on-surface group-hover:text-royal-blue transition-colors">
-                Aplicaciones Móviles &amp; Experiencias de Usuario
-              </h3>
-<p class="font-body text-sm sm:text-base text-on-surface-variant mt-2 leading-relaxed">
-                Herramientas operativas de campo, aplicaciones de autoservicio B2B y software corporativo multiplataforma con capacidades completas offline.
-              </p>
-</div>
-</div>
-<div class="mt-8 pt-6 border-t border-slate-100 flex flex-col gap-3.5">
-<div class="flex items-start gap-3 bg-red-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-red-200 text-red-700 uppercase tracking-wider shrink-0">Problema</span>
-<p class="text-xs text-on-surface leading-relaxed">Personal en campo sin conectividad ni acceso directo a herramientas centrales de control y validación.</p>
-</div>
-<div class="flex items-start gap-3 bg-blue-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-royal-blue/20 text-royal-blue uppercase tracking-wider shrink-0">Solución</span>
-<p class="text-xs text-on-surface leading-relaxed">Aplicaciones nativas e híbridas de alta fluidez con sincronización bidireccional automática.</p>
-</div>
-<div class="flex items-start gap-3 bg-emerald-50/70 p-3 rounded-xl">
-<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-200 text-emerald-800 uppercase tracking-wider shrink-0">Resultado</span>
-<p class="text-xs font-semibold text-emerald-900 leading-relaxed">Adopción inmediata por usuarios y aceleración en tiempos de respuesta de servicio de campo.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       4. SOLUCIONES EMPRESARIALES: Airy 3-Column Bento Layout
-       ========================================================================= -->
-<section class="w-full pt-10 sm:pt-14 pb-24 sm:pb-28 px-6 lg:px-12 bg-white scroll-mt-0" id="soluciones">
-<div class="max-w-7xl mx-auto flex flex-col gap-10 sm:gap-12">
-  <!-- Encabezado de Apartado: HummingX BI (Posicionado más arriba) -->
-  <div class="reveal-on-scroll flex items-center gap-3.5 pb-4 border-b border-slate-200/80">
-    <div class="relative w-8 h-8 flex items-center justify-center shrink-0">
-      <img alt="HummingX Colibrí" class="w-full h-full object-contain" src="./src/Logo HummingX BI png.png"/>
-    </div>
-    <div class="flex flex-col">
-      <span class="font-display font-extrabold text-base text-on-surface tracking-tight leading-none">
-        HummingX <span class="bg-gradient-to-r from-royal-blue to-cyan-glow bg-clip-text text-transparent">BI</span>
-      </span>
-      <span class="font-editorial text-[9px] uppercase tracking-[0.25em] text-on-surface-variant/70 mt-1">Firma de Software</span>
-    </div>
-  </div>
-
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-<div class="max-w-3xl reveal-on-scroll">
-<span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-royal-blue mb-3">
-<span class="w-2 h-2 rounded-full bg-cyan-glow"></span>
-            Enfoque de Negocio
-          </span>
-<h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight">
-            Soluciones para Prioridades Críticas
-          </h2>
-<p class="font-body text-base sm:text-lg text-on-surface-variant mt-4 leading-relaxed">
-            No desarrollamos por inercia; construimos tecnología modular con métricas comprobables que resuelven los dolores de la operación diaria.
-          </p>
-</div>
-</div>
-<!-- 3 Columns Clean Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-<!-- Solución 1 -->
-<div class="reveal-on-scroll bg-surface-saas rounded-3xl p-8 flex flex-col justify-between border border-slate-100 hover:border-royal-blue/30 transition-all hover:shadow-lg">
-<div class="flex flex-col gap-4">
-<div class="w-12 h-12 rounded-2xl bg-royal-blue text-pure-white flex items-center justify-center shadow-md">
-<span class="material-symbols-outlined text-[26px]">draw</span>
-</div>
-<h3 class="font-display text-xl font-bold text-on-surface">Digitalización Operativa</h3>
-<p class="font-body text-sm text-on-surface-variant leading-relaxed">
-              Elimina archivadores, planillas desactualizadas y dependencias personales con flujos de trabajo centralizados, trazables y auditables con control de acceso granular.
-            </p>
-</div>
-<div class="mt-8 pt-4 border-t border-slate-200/60 flex items-center gap-2 text-royal-blue font-semibold text-xs uppercase tracking-wider">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-<span>Cero pérdidas de documentación</span>
-</div>
-</div>
-<!-- Solución 2 -->
-<div class="reveal-on-scroll bg-surface-saas rounded-3xl p-8 flex flex-col justify-between border border-slate-100 hover:border-cyan-glow/40 transition-all hover:shadow-lg">
-<div class="flex flex-col gap-4">
-<div class="w-12 h-12 rounded-2xl bg-cyan-glow text-[#0b0b0e] flex items-center justify-center shadow-md">
-<span class="material-symbols-outlined text-[26px]">monitoring</span>
-</div>
-<h3 class="font-display text-xl font-bold text-on-surface">Inteligencia de Activos &amp; Datos</h3>
-<p class="font-body text-sm text-on-surface-variant leading-relaxed">
-              Descubre patrones de consumo, identifica cuellos de botella ocultos y anticipa decisiones de suministro gracias a tableros de control ejecutivos interactivos.
-            </p>
-</div>
-<div class="mt-8 pt-4 border-t border-slate-200/60 flex items-center gap-2 text-primary font-semibold text-xs uppercase tracking-wider">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-<span>Visibilidad en tiempo real</span>
-</div>
-</div>
-<!-- Solución 3 -->
-<div class="reveal-on-scroll bg-surface-saas rounded-3xl p-8 flex flex-col justify-between border border-slate-100 hover:border-vibrant-purple/40 transition-all hover:shadow-lg">
-<div class="flex flex-col gap-4">
-<div class="w-12 h-12 rounded-2xl bg-[#1e1435] text-cyan-glow border border-cyan-glow/20 flex items-center justify-center shadow-md">
-<span class="material-symbols-outlined text-[26px]">smart_toy</span>
-</div>
-<h3 class="font-display text-xl font-bold text-on-surface">Automatización Inteligente</h3>
-<p class="font-body text-sm text-on-surface-variant leading-relaxed">
-              Flujos autónomos de extremo a extremo: sincronización de inventarios, conciliación de facturas y notificaciones transaccionales sin errores manuales.
-            </p>
-</div>
-<div class="mt-8 pt-4 border-t border-slate-200/60 flex items-center gap-2 text-[#4B1D6F] font-semibold text-xs uppercase tracking-wider">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-<span>Aceleración de procesos</span>
-</div>
-</div>
-<!-- Solución 4 -->
-<div class="reveal-on-scroll bg-surface-saas rounded-3xl p-8 flex flex-col justify-between border border-slate-100 hover:border-royal-blue/30 transition-all hover:shadow-lg">
-<div class="flex flex-col gap-4">
-<div class="w-12 h-12 rounded-2xl bg-[#004787] text-pure-white flex items-center justify-center shadow-md">
-<span class="material-symbols-outlined text-[26px]">sentiment_satisfied</span>
-</div>
-<h3 class="font-display text-xl font-bold text-on-surface">Experiencia del Cliente (CX)</h3>
-<p class="font-body text-sm text-on-surface-variant leading-relaxed">
-              Portales B2B e interfaces para usuarios finales diseñadas para facilitar compras, seguimiento de órdenes y pagos seguros en una experiencia ágil y sin fricción.
-            </p>
-</div>
-<div class="mt-8 pt-4 border-t border-slate-200/60 flex items-center gap-2 text-[#004787] font-semibold text-xs uppercase tracking-wider">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-<span>Fidelización y retención</span>
-</div>
-</div>
-<!-- Solución 5: Wide Custom Solutions Banner (Deep Graphite with Cyan + Violet Ambient Lights) -->
-<div class="reveal-on-scroll md:col-span-2 bg-[#0b0b0e] rounded-3xl p-8 sm:p-10 text-pure-white flex flex-col justify-between border border-white/10 shadow-2xl relative overflow-hidden">
-<!-- Ambient glow effects -->
-<div class="absolute -top-10 -right-10 w-72 h-72 bg-cyan-glow/15 rounded-full blur-3xl pointer-events-none"></div>
-<div class="absolute -bottom-10 -left-10 w-72 h-72 bg-[#4B1D6F]/25 rounded-full blur-3xl pointer-events-none"></div>
-<div class="flex flex-col gap-4 relative z-10">
-<div class="inline-flex items-center gap-2 text-cyan-glow font-mono text-xs uppercase tracking-widest font-bold">
-<span class="material-symbols-outlined text-[20px]">architecture</span>
-<span>Propiedad Intelectual Garantizada</span>
-</div>
-<h3 class="font-display text-2xl sm:text-3xl font-extrabold text-pure-white">
-              Sistemas 100% Personalizados a tu Operación
-            </h3>
-<p class="font-body text-sm sm:text-base text-white/75 max-w-2xl leading-relaxed">
-              Las herramientas estándar enlatadas exigen que tu empresa cambie sus procesos para encajar en sus moldes. En HummingX construimos soluciones a la exacta medida de tu modelo de negocio, adaptándonos al ritmo de tu expansión.
-            </p>
-</div>
-<div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 relative z-10">
-<span class="font-display font-semibold text-sm text-white/90">Software diseñado para tu empresa, no al revés.</span>
-<span class="px-3.5 py-1.5 rounded-full bg-cyan-glow/15 border border-cyan-glow/30 text-cyan-glow font-mono text-xs tracking-wider uppercase font-bold">Código Propio</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       5. METODOLOGÍA: 6-Stage Spacious Visual Stepper
-       ========================================================================= -->
-<section class="w-full pt-10 sm:pt-14 pb-24 sm:pb-28 px-6 lg:px-12 bg-[#F4F6FB] border-t border-slate-200/70 scroll-mt-0" id="metodologia">
-<div class="max-w-7xl mx-auto flex flex-col gap-10 sm:gap-12">
-  <!-- Encabezado de Apartado: HummingX BI (Posicionado más arriba) -->
-  <div class="reveal-on-scroll flex items-center gap-3.5 pb-4 border-b border-slate-200/80">
-    <div class="relative w-8 h-8 flex items-center justify-center shrink-0">
-      <img alt="HummingX Colibrí" class="w-full h-full object-contain" src="./src/Logo HummingX BI png.png"/>
-    </div>
-    <div class="flex flex-col">
-      <span class="font-display font-extrabold text-base text-on-surface tracking-tight leading-none">
-        HummingX <span class="bg-gradient-to-r from-royal-blue to-cyan-glow bg-clip-text text-transparent">BI</span>
-      </span>
-      <span class="font-editorial text-[9px] uppercase tracking-[0.25em] text-on-surface-variant/70 mt-1">Firma de Software</span>
-    </div>
-  </div>
-
-<div class="text-center max-w-3xl mx-auto reveal-on-scroll">
-<span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-royal-blue mb-3">
-<span class="w-2 h-2 rounded-full bg-cyan-glow"></span>
-          Ingeniería Predecible
-        </span>
-<h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight">
-          Metodología en 6 Pasos
-        </h2>
-<p class="font-body text-base sm:text-lg text-on-surface-variant mt-4 leading-relaxed">
-          Un marco de ejecución estructurado y transparente para entregar valor tangible desde la concepción inicial hasta la escala evolutiva.
-        </p>
-</div>
-<!-- Stepper Grid 6 Items -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-<!-- Step 01 -->
-<div class="reveal-on-scroll bg-pure-white rounded-3xl p-8 shadow-sm hover:shadow-md border border-slate-100 transition-all flex flex-col justify-between gap-6 relative group">
-<div>
-<div class="flex items-center justify-between mb-4">
-<span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-[#0b0b0e] text-cyan-glow">PASO 01</span>
-<span class="material-symbols-outlined text-royal-blue text-[26px]">travel_explore</span>
-</div>
-<h3 class="font-display text-xl font-bold text-on-surface group-hover:text-royal-blue transition-colors">01. Descubrimiento</h3>
-<p class="font-body text-sm text-on-surface-variant mt-3 leading-relaxed">
-              Inmersión con tus líderes de negocio para auditar cuellos de botella, requisitos comerciales y expectativas técnicas clave.
-            </p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-mono text-on-surface-variant">
-<span class="material-symbols-outlined text-cyan-glow text-[16px]">check_circle</span>
-<span>Matriz de requerimientos</span>
-</div>
-</div>
-<!-- Step 02 -->
-<div class="reveal-on-scroll bg-pure-white rounded-3xl p-8 shadow-sm hover:shadow-md border border-slate-100 transition-all flex flex-col justify-between gap-6 relative group">
-<div>
-<div class="flex items-center justify-between mb-4">
-<span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-[#0b0b0e] text-cyan-glow">PASO 02</span>
-<span class="material-symbols-outlined text-royal-blue text-[26px]">account_tree</span>
-</div>
-<h3 class="font-display text-xl font-bold text-on-surface group-hover:text-royal-blue transition-colors">02. Estrategia &amp; Arquitectura</h3>
-<p class="font-body text-sm text-on-surface-variant mt-3 leading-relaxed">
-              Selección rigurosa de stacks tecnológicos, diseño de esquemas de datos relacionales y especificación de arquitecturas de microservicios.
-            </p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-mono text-on-surface-variant">
-<span class="material-symbols-outlined text-cyan-glow text-[16px]">check_circle</span>
-<span>Blueprint técnico &amp; Sprints</span>
-</div>
-</div>
-<!-- Step 03 -->
-<div class="reveal-on-scroll bg-pure-white rounded-3xl p-8 shadow-sm hover:shadow-md border border-slate-100 transition-all flex flex-col justify-between gap-6 relative group">
-<div>
-<div class="flex items-center justify-between mb-4">
-<span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-[#0b0b0e] text-cyan-glow">PASO 03</span>
-<span class="material-symbols-outlined text-royal-blue text-[26px]">palette</span>
-</div>
-<h3 class="font-display text-xl font-bold text-on-surface group-hover:text-royal-blue transition-colors">03. Diseño UX / UI</h3>
-<p class="font-body text-sm text-on-surface-variant mt-3 leading-relaxed">
-              Creación de prototipos de alta fidelidad interactivos, testeados y validados para asegurar la adopción inmediata por tu equipo.
-            </p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-mono text-on-surface-variant">
-<span class="material-symbols-outlined text-cyan-glow text-[16px]">check_circle</span>
-<span>Prototipos aprobados</span>
-</div>
-</div>
-<!-- Step 04 -->
-<div class="reveal-on-scroll bg-pure-white rounded-3xl p-8 shadow-sm hover:shadow-md border border-slate-100 transition-all flex flex-col justify-between gap-6 relative group">
-<div>
-<div class="flex items-center justify-between mb-4">
-<span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-[#0b0b0e] text-cyan-glow">PASO 04</span>
-<span class="material-symbols-outlined text-royal-blue text-[26px]">terminal</span>
-</div>
-<h3 class="font-display text-xl font-bold text-on-surface group-hover:text-royal-blue transition-colors">04. Desarrollo Ágil</h3>
-<p class="font-body text-sm text-on-surface-variant mt-3 leading-relaxed">
-              Iteraciones quincenales bajo estándares de código limpio, pipelines de integración continua (CI/CD) y validaciones de seguridad.
-            </p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-mono text-on-surface-variant">
-<span class="material-symbols-outlined text-cyan-glow text-[16px]">check_circle</span>
-<span>Demos funcionales quincenales</span>
-</div>
-</div>
-<!-- Step 05 -->
-<div class="reveal-on-scroll bg-pure-white rounded-3xl p-8 shadow-sm hover:shadow-md border border-slate-100 transition-all flex flex-col justify-between gap-6 relative group">
-<div>
-<div class="flex items-center justify-between mb-4">
-<span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-[#0b0b0e] text-cyan-glow">PASO 05</span>
-<span class="material-symbols-outlined text-royal-blue text-[26px]">rocket_launch</span>
-</div>
-<h3 class="font-display text-xl font-bold text-on-surface group-hover:text-royal-blue transition-colors">05. Implementación</h3>
-<p class="font-body text-sm text-on-surface-variant mt-3 leading-relaxed">
-              Despliegue ordenado y sin interrupciones con migración segura de datos, capacitación operativa y acompañamiento presencial/remoto.
-            </p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-mono text-on-surface-variant">
-<span class="material-symbols-outlined text-cyan-glow text-[16px]">check_circle</span>
-<span>Puesta en producción exitosa</span>
-</div>
-</div>
-<!-- Step 06 -->
-<div class="reveal-on-scroll bg-pure-white rounded-3xl p-8 shadow-sm hover:shadow-md border border-slate-100 transition-all flex flex-col justify-between gap-6 relative group">
-<div>
-<div class="flex items-center justify-between mb-4">
-<span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-[#0b0b0e] text-cyan-glow">PASO 06</span>
-<span class="material-symbols-outlined text-royal-blue text-[26px]">autorenew</span>
-</div>
-<h3 class="font-display text-xl font-bold text-on-surface group-hover:text-royal-blue transition-colors">06. Evolución Continua</h3>
-<p class="font-body text-sm text-on-surface-variant mt-3 leading-relaxed">
-              Optimización basada en telemetría de rendimiento y adición continua de nuevos módulos mediante el respaldo de Créditos HX.
-            </p>
-</div>
-<div class="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-mono text-on-surface-variant">
-<span class="material-symbols-outlined text-cyan-glow text-[16px]">check_circle</span>
-<span>Monitoreo 24/7 y mejoras continuas</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       6. VALORES: Sobrio Diseño Editorial
-       ========================================================================= -->
-<section class="w-full pt-10 sm:pt-14 pb-24 sm:pb-28 px-6 lg:px-12 bg-white scroll-mt-0" id="valores">
-<div class="max-w-7xl mx-auto flex flex-col gap-10 sm:gap-12">
-  <!-- Encabezado de Apartado: HummingX BI (Posicionado más arriba) -->
-  <div class="reveal-on-scroll flex items-center gap-3.5 pb-4 border-b border-slate-200/80">
-    <div class="relative w-8 h-8 flex items-center justify-center shrink-0">
-      <img alt="HummingX Colibrí" class="w-full h-full object-contain" src="./src/Logo HummingX BI png.png"/>
-    </div>
-    <div class="flex flex-col">
-      <span class="font-display font-extrabold text-base text-on-surface tracking-tight leading-none">
-        HummingX <span class="bg-gradient-to-r from-royal-blue to-cyan-glow bg-clip-text text-transparent">BI</span>
-      </span>
-      <span class="font-editorial text-[9px] uppercase tracking-[0.25em] text-on-surface-variant/70 mt-1">Firma de Software</span>
-    </div>
-  </div>
-
-<div class="max-w-3xl reveal-on-scroll">
-<span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-royal-blue mb-3">
-<span class="w-2 h-2 rounded-full bg-cyan-glow"></span>
-          Cultura de Excelencia
-        </span>
-<h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight">
-          Valores que Rigen Nuestra Ingeniería
-        </h2>
-<p class="font-body text-base sm:text-lg text-on-surface-variant mt-4 leading-relaxed">
-          La destreza técnica carece de sentido sin rigor ético. Construimos software sostenible, transparente y orientado al éxito de nuestros clientes.
-        </p>
-</div>
-<!-- Editorial Horizontal Accordion / Cards -->
-<div class="flex flex-col gap-4">
-<!-- Value 01 -->
-<div class="reveal-on-scroll p-6 sm:p-8 rounded-2xl bg-surface-saas hover:bg-[#F0F3F9] border border-slate-100 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6 group">
-<div class="flex items-start sm:items-center gap-6">
-<span class="font-mono text-3xl sm:text-4xl font-extrabold text-slate-300 group-hover:text-royal-blue transition-colors">01</span>
-<div>
-<h3 class="font-display text-xl sm:text-2xl font-bold text-on-surface">Transparencia Radical</h3>
-<p class="font-body text-sm text-on-surface-variant mt-1.5 max-w-2xl leading-relaxed">
-                Claridad absoluta en el avance de proyectos, horas invertidas, métricas técnicas y validación de entregables. Cero cajas negras.
-              </p>
-</div>
-</div>
-<span class="px-4 py-1.5 rounded-full bg-white border border-slate-200 font-mono text-xs font-bold uppercase tracking-wider text-royal-blue shrink-0">
-            Verificabilidad
-          </span>
-</div>
-<!-- Value 02 -->
-<div class="reveal-on-scroll p-6 sm:p-8 rounded-2xl bg-surface-saas hover:bg-[#F0F3F9] border border-slate-100 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6 group">
-<div class="flex items-start sm:items-center gap-6">
-<span class="font-mono text-3xl sm:text-4xl font-extrabold text-slate-300 group-hover:text-royal-blue transition-colors">02</span>
-<div>
-<h3 class="font-display text-xl sm:text-2xl font-bold text-on-surface">Calidad de Código</h3>
-<p class="font-body text-sm text-on-surface-variant mt-1.5 max-w-2xl leading-relaxed">
-                Estructura desacoplada, testeada automáticamente y documentada según los más altos estándares mundiales para perdurar con solidez.
-              </p>
-</div>
-</div>
-<span class="px-4 py-1.5 rounded-full bg-white border border-slate-200 font-mono text-xs font-bold uppercase tracking-wider text-[#00696e] shrink-0">
-            Sólida Arquitectura
-          </span>
-</div>
-<!-- Value 03 -->
-<div class="reveal-on-scroll p-6 sm:p-8 rounded-2xl bg-surface-saas hover:bg-[#F0F3F9] border border-slate-100 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6 group">
-<div class="flex items-start sm:items-center gap-6">
-<span class="font-mono text-3xl sm:text-4xl font-extrabold text-slate-300 group-hover:text-royal-blue transition-colors">03</span>
-<div>
-<h3 class="font-display text-xl sm:text-2xl font-bold text-on-surface">Cercanía Estratégica</h3>
-<p class="font-body text-sm text-on-surface-variant mt-1.5 max-w-2xl leading-relaxed">
-                Interacción continua con ingenieros senior y arquitectos de soluciones que comprenden las prioridades comerciales de tu empresa.
-              </p>
-</div>
-</div>
-<span class="px-4 py-1.5 rounded-full bg-white border border-slate-200 font-mono text-xs font-bold uppercase tracking-wider text-royal-blue shrink-0">
-            Acompañamiento
-          </span>
-</div>
-<!-- Value 04 -->
-<div class="reveal-on-scroll p-6 sm:p-8 rounded-2xl bg-surface-saas hover:bg-[#F0F3F9] border border-slate-100 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6 group">
-<div class="flex items-start sm:items-center gap-6">
-<span class="font-mono text-3xl sm:text-4xl font-extrabold text-slate-300 group-hover:text-royal-blue transition-colors">04</span>
-<div>
-<h3 class="font-display text-xl sm:text-2xl font-bold text-on-surface">Innovación con Propósito</h3>
-<p class="font-body text-sm text-on-surface-variant mt-1.5 max-w-2xl leading-relaxed">
-                Implementamos tecnologías emergentes solo cuando representan una ventaja financiera o una mejora de eficiencia demostrable.
-              </p>
-</div>
-</div>
-<span class="px-4 py-1.5 rounded-full bg-white border border-slate-200 font-mono text-xs font-bold uppercase tracking-wider text-royal-blue shrink-0">
-            Retorno de Inversión
-          </span>
-</div>
-<!-- Value 05 -->
-<div class="reveal-on-scroll p-6 sm:p-8 rounded-2xl bg-surface-saas hover:bg-[#F0F3F9] border border-slate-100 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-6 group">
-<div class="flex items-start sm:items-center gap-6">
-<span class="font-mono text-3xl sm:text-4xl font-extrabold text-slate-300 group-hover:text-royal-blue transition-colors">05</span>
-<div>
-<h3 class="font-display text-xl sm:text-2xl font-bold text-on-surface">Compromiso a Largo Plazo</h3>
-<p class="font-body text-sm text-on-surface-variant mt-1.5 max-w-2xl leading-relaxed">
-                Generamos relaciones de confianza perdurables: velamos por la estabilidad, vigencia y evolución de cada sistema implementado.
-              </p>
-</div>
-</div>
-<span class="px-4 py-1.5 rounded-full bg-white border border-slate-200 font-mono text-xs font-bold uppercase tracking-wider text-emerald-600 shrink-0">
-            Alianza Continua
-          </span>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       7. PROGRAMA AFÍLIATE & CRÉDITOS HX (Refined Graphite + Ambient Lighting)
-       ========================================================================= -->
-<section class="w-full pt-10 sm:pt-14 pb-24 sm:pb-28 px-6 lg:px-12 bg-[#0b0b0e] text-pure-white relative overflow-hidden scroll-mt-0" id="afiliate">
-<!-- Ambient lighting accents -->
-<div class="absolute -top-32 right-0 w-[500px] h-[500px] bg-cyan-glow/10 blur-[130px] rounded-full pointer-events-none"></div>
-<div class="absolute -bottom-32 left-0 w-[500px] h-[500px] bg-[#4B1D6F]/20 blur-[140px] rounded-full pointer-events-none"></div>
-<div class="relative z-10 max-w-7xl mx-auto flex flex-col gap-10 sm:gap-12">
-  <!-- Encabezado de Apartado: HummingX BI (Posicionado más arriba) -->
-  <div class="reveal-on-scroll flex items-center gap-3.5 pb-4 border-b border-white/10">
-    <div class="relative w-8 h-8 flex items-center justify-center shrink-0">
-      <img alt="HummingX Colibrí" class="w-full h-full object-contain" src="./src/Logo HummingX BI png.png"/>
-    </div>
-    <div class="flex flex-col">
-      <span class="font-display font-extrabold text-base text-pure-white tracking-tight leading-none">
-        HummingX <span class="bg-gradient-to-r from-cyan-glow to-hx-cyan bg-clip-text text-transparent">BI</span>
-      </span>
-      <span class="font-editorial text-[9px] uppercase tracking-[0.25em] text-white/50 mt-1">Firma de Software</span>
-    </div>
-  </div>
-
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
-<div class="max-w-2xl reveal-on-scroll">
-<span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-cyan-glow mb-3">
-<span class="w-2 h-2 rounded-full bg-cyan-glow animate-ping"></span>
-            Ecosistema de Lealtad
-          </span>
-<h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-pure-white">
-            Afíliate a <span class="bg-gradient-to-r from-cyan-glow to-hx-cyan bg-clip-text text-transparent">HummingX</span> — <br class="hidden sm:inline"/><span class="text-2xl sm:text-3xl lg:text-4xl text-white/90 font-bold">Recomienda. Gana Créditos HX. Sigue creciendo.</span>
-</h2>
-<p class="font-body text-base sm:text-lg text-white/75 mt-4 leading-relaxed">
-            Comparte HummingX con empresas que puedan beneficiarse de nuestras soluciones. Cuando una recomendación se convierte en un proyecto, recibes una recompensa en Créditos HX que puedes utilizar en servicios HummingX elegibles.
-          </p>
-</div>
-
-</div>
-<!-- Mechanics + Tiers Layout -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-<!-- Left: Practical Example Card -->
-<div class="reveal-on-scroll lg:col-span-6 bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-10 flex flex-col justify-between gap-6">
-<div>
-<span class="font-mono text-xs uppercase tracking-wider text-cyan-glow font-semibold block mb-2">Dinámica del Programa</span>
-<h3 class="font-display text-2xl font-bold text-pure-white">¿Cómo funciona?</h3>
-<p class="font-body text-sm sm:text-base text-white/75 mt-2 leading-relaxed">
-              Obtén Créditos HX por tus recomendaciones exitosas y reinviértelos en potenciar la tecnología de tu empresa.
-            </p>
-</div>
-<!-- 5 Steps Container -->
-<div class="bg-white/[0.03] rounded-2xl p-6 border border-white/10 flex flex-col gap-3.5">
-<div class="flex items-start gap-3">
-<span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white/5 text-cyan-glow border border-white/10 shrink-0">01</span>
-<div>
-<h4 class="font-display font-bold text-xs sm:text-sm text-pure-white">Desarrolla con nosotros</h4>
-<p class="font-body text-xs text-white/70 mt-0.5">Al tener un proyecto activo, automáticamente estás afiliado a nuestro programa.</p>
-</div>
-</div>
-<div class="flex items-start gap-3">
-<span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white/5 text-cyan-glow border border-white/10 shrink-0">02</span>
-<div>
-<h4 class="font-display font-bold text-xs sm:text-sm text-pure-white">Recomienda</h4>
-<p class="font-body text-xs text-white/70 mt-0.5">Comparte HummingX con una empresa que pueda beneficiarse de nuestras soluciones.</p>
-</div>
-</div>
-<div class="flex items-start gap-3">
-<span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white/5 text-cyan-glow border border-white/10 shrink-0">03</span>
-<div>
-<h4 class="font-display font-bold text-xs sm:text-sm text-pure-white">Nosotros hacemos el resto</h4>
-<p class="font-body text-xs text-white/70 mt-0.5">Nuestro equipo se pone en contacto con la empresa recomendada.</p>
-</div>
-</div>
-<div class="flex items-start gap-3">
-<span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white/5 text-cyan-glow border border-white/10 shrink-0">04</span>
-<div>
-<h4 class="font-display font-bold text-xs sm:text-sm text-pure-white">Gana Créditos HX</h4>
-<p class="font-body text-xs text-white/70 mt-0.5">Si la recomendación se convierte en un proyecto bajo las condiciones del programa, recibirás una recompensa en Créditos HX.</p>
-</div>
-</div>
-<div class="flex items-start gap-3">
-<span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white/5 text-cyan-glow border border-white/10 shrink-0">05</span>
-<div>
-<h4 class="font-display font-bold text-xs sm:text-sm text-pure-white">Sigue creciendo</h4>
-<p class="font-body text-xs text-white/70 mt-0.5">Utiliza tus Créditos HX en servicios HummingX elegibles.</p>
-</div>
-</div>
-<p class="font-body text-[11px] text-white/50 leading-relaxed pt-2 border-t border-white/5">
-              *Las recompensas se calculan de acuerdo con tu nivel, el tipo de servicio y las condiciones vigentes del programa.
-            </p>
-</div>
-</div>
-<!-- Right: Tiers (Member, Partner, VIP) -->
-<div class="reveal-on-scroll lg:col-span-6 flex flex-col justify-between gap-4">
-<!-- Level 1: Member -->
-<div class="bg-white/[0.03] hover:bg-white/[0.05] border border-white/10 rounded-2xl p-6 transition-all flex items-center justify-between gap-4">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden shrink-0">
-<img src="./src/member-icon.png" alt="Member" class="w-full h-full object-cover"/>
-</div>
-<div>
-<div class="flex items-center gap-2">
-<h4 class="font-display text-base font-bold text-pure-white">HummingX Member</h4>
-<span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-white/10 text-white/80">Nivel 1</span>
-</div>
-<p class="font-body text-xs text-white/70 mt-1">Acceso al programa de recompensas por recomendaciones exitosas.</p>
-</div>
-</div>
-<span class="font-mono text-xs text-white/60 shrink-0">Activo</span>
-</div>
-<!-- Level 2: Partner -->
-<div class="bg-white/[0.05] hover:bg-white/[0.08] border border-cyan-glow/30 rounded-2xl p-6 transition-all flex items-center justify-between gap-4 shadow-[0_0_20px_rgba(0,196,204,0.1)]">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden shrink-0 border border-cyan-glow/30">
-<img src="./src/partner-icon.png" alt="Partner" class="w-full h-full object-cover"/>
-</div>
-<div>
-<div class="flex items-center gap-2">
-<h4 class="font-display text-base font-bold text-pure-white">HummingX Partner</h4>
-<span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-cyan-glow/20 text-cyan-glow font-bold">Nivel 2</span>
-</div>
-<p class="font-body text-xs text-white/80 mt-1">Recompensas mejoradas y beneficios exclusivos por formar parte de nuestra comunidad.</p>
-</div>
-</div>
-<span class="font-mono text-xs text-cyan-glow font-bold shrink-0">Popular</span>
-</div>
-<!-- Level 3: VIP -->
-<div class="bg-white/[0.03] hover:bg-white/[0.05] border border-white/15 rounded-2xl p-6 transition-all flex items-center justify-between gap-4">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden shrink-0 border border-white/10">
-<img src="./src/vip-icon.png" alt="VIP" class="w-full h-full object-cover"/>
-</div>
-<div>
-<div class="flex items-center gap-2">
-<h4 class="font-display text-base font-bold text-pure-white">HummingX VIP</h4>
-<span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-hx-cyan/20 text-hx-cyan font-bold">Exclusivo</span>
-</div>
-<p class="font-body text-xs text-white/70 mt-1">Recompensas premium y beneficios exclusivos para nuestros clientes más activos.</p>
-</div>
-</div>
-<span class="font-mono text-xs text-hx-cyan font-bold shrink-0">Premium</span>
-</div>
-<div class="px-6 py-4 rounded-xl bg-white/[0.02] border border-white/5 flex items-center justify-between text-xs text-white/70">
-<span>¿Tienes un proyecto con nosotros?</span>
-<a class="text-cyan-glow font-semibold hover:underline flex items-center gap-1" href="https://portal.hummingxbi.com/login" target="_blank" rel="noopener noreferrer">
-<span>Ingresa al Portal</span>
-<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       8. DUDAS FRECUENTES (Interactive Clean Accordion)
-       ========================================================================= -->
-<section class="w-full pt-10 sm:pt-14 pb-24 sm:pb-28 px-6 lg:px-12 bg-white scroll-mt-0" id="dudas-frecuentes">
-<div class="max-w-4xl mx-auto flex flex-col gap-10 sm:gap-12">
-  <!-- Encabezado de Apartado: HummingX BI (Posicionado más arriba) -->
-  <div class="reveal-on-scroll flex items-center gap-3.5 pb-4 border-b border-slate-200/80">
-    <div class="relative w-8 h-8 flex items-center justify-center shrink-0">
-      <img alt="HummingX Colibrí" class="w-full h-full object-contain" src="./src/Logo HummingX BI png.png"/>
-    </div>
-    <div class="flex flex-col">
-      <span class="font-display font-extrabold text-base text-on-surface tracking-tight leading-none">
-        HummingX <span class="bg-gradient-to-r from-royal-blue to-cyan-glow bg-clip-text text-transparent">BI</span>
-      </span>
-      <span class="font-editorial text-[9px] uppercase tracking-[0.25em] text-on-surface-variant/70 mt-1">Firma de Software</span>
-    </div>
-  </div>
-
-<div class="text-center max-w-2xl mx-auto reveal-on-scroll">
-<span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-royal-blue mb-3">
-<span class="w-2 h-2 rounded-full bg-cyan-glow"></span>
-          Certidumbre Total
-        </span>
-<h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight">
-          Preguntas Frecuentes
-        </h2>
-<p class="font-body text-base sm:text-lg text-on-surface-variant mt-4 leading-relaxed">
-          Respuestas transparentes a las dudas técnicas, comerciales y metodológicas de nuestros clientes.
-        </p>
-</div>
-<div class="flex flex-col gap-4" id="faq-accordion">
-<!-- FAQ 1 -->
-<div class="reveal-on-scroll rounded-2xl border border-slate-200 bg-surface-saas overflow-hidden transition-all duration-200">
-<button class="w-full p-6 text-left flex items-center justify-between gap-4 font-display text-base sm:text-lg font-bold text-on-surface hover:text-royal-blue" onclick="toggleFaq(this)" type="button">
-<span>¿Cómo se cotiza un proyecto en HummingX BI?</span>
-<span class="material-symbols-outlined text-royal-blue shrink-0 transition-transform">keyboard_arrow_down</span>
-</button>
-<div class="px-6 pb-6 text-sm text-on-surface-variant leading-relaxed hidden">
-            Evaluamos la complejidad de integración, volumen de transacciones y necesidades de infraestructura en una sesión de diagnóstico técnico. Entregamos cotizaciones transparentes por hitos de entrega o modalidades de capacidad ágil dedicada, sin costos ocultos.
-          </div>
-</div>
-<!-- FAQ 2 -->
-<div class="reveal-on-scroll rounded-2xl border border-slate-200 bg-surface-saas overflow-hidden transition-all duration-200">
-<button class="w-full p-6 text-left flex items-center justify-between gap-4 font-display text-base sm:text-lg font-bold text-on-surface hover:text-royal-blue" onclick="toggleFaq(this)" type="button">
-<span>¿Trabajan con empresas medianas o solo grandes corporativos?</span>
-<span class="material-symbols-outlined text-royal-blue shrink-0 transition-transform">keyboard_arrow_down</span>
-</button>
-<div class="px-6 pb-6 text-sm text-on-surface-variant leading-relaxed hidden">
-            Atendemos tanto a empresas medianas en aceleración que necesitan consolidar y automatizar su operación, como a corporativos multinacionales que buscan modernizar sus sistemas e implementar analítica avanzada de alta velocidad.
-          </div>
-</div>
-<!-- FAQ 3 -->
-<div class="reveal-on-scroll rounded-2xl border border-slate-200 bg-surface-saas overflow-hidden transition-all duration-200">
-<button class="w-full p-6 text-left flex items-center justify-between gap-4 font-display text-base sm:text-lg font-bold text-on-surface hover:text-royal-blue" onclick="toggleFaq(this)" type="button">
-<span>¿Pueden integrarse con nuestros sistemas y bases de datos actuales?</span>
-<span class="material-symbols-outlined text-royal-blue shrink-0 transition-transform">keyboard_arrow_down</span>
-</button>
-<div class="px-6 pb-6 text-sm text-on-surface-variant leading-relaxed hidden">
-            Es una de nuestras mayores especialidades. Conectamos ERPs como SAP, Oracle o NetSuite, CRMs como Salesforce o HubSpot, pasarelas de pago y bases de datos legacy sin detener la operación cotidiana del negocio.
-          </div>
-</div>
-<!-- FAQ 4 -->
-<div class="reveal-on-scroll rounded-2xl border border-slate-200 bg-surface-saas overflow-hidden transition-all duration-200">
-<button class="w-full p-6 text-left flex items-center justify-between gap-4 font-display text-base sm:text-lg font-bold text-on-surface hover:text-royal-blue" onclick="toggleFaq(this)" type="button">
-<span>¿Cuánto tiempo toma desarrollar una solución típica?</span>
-<span class="material-symbols-outlined text-royal-blue shrink-0 transition-transform">keyboard_arrow_down</span>
-</button>
-<div class="px-6 pb-6 text-sm text-on-surface-variant leading-relaxed hidden">
-            Un MVP funcional o proyecto enfocado de automatización suele implementarse entre 6 y 10 semanas. Sistemas integrales o bodegas de datos de Inteligencia de Negocios avanzan en entregas quincenales a lo largo de 3 a 5 meses.
-          </div>
-</div>
-<!-- FAQ 5 -->
-<div class="reveal-on-scroll rounded-2xl border border-slate-200 bg-surface-saas overflow-hidden transition-all duration-200">
-<button class="w-full p-6 text-left flex items-center justify-between gap-4 font-display text-base sm:text-lg font-bold text-on-surface hover:text-royal-blue" onclick="toggleFaq(this)" type="button">
-<span>¿Ofrecen acompañamiento y soporte posterior al lanzamiento?</span>
-<span class="material-symbols-outlined text-royal-blue shrink-0 transition-transform">keyboard_arrow_down</span>
-</button>
-<div class="px-6 pb-6 text-sm text-on-surface-variant leading-relaxed hidden">
-            Sí. No abandonamos el software tras su salida a producción. Ofrecemos esquemas continuos de soporte con acuerdos SLA estrictos, monitoreo preventivo de fallos y paquetes de horas evolutivas para mejoras constantes.
-          </div>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       9. FINAL CONTACT & DIAGNOSTIC CTA (Pure Dark Graphite + Subtle Glows)
-       ========================================================================= -->
-<section class="w-full pt-10 sm:pt-14 pb-20 sm:pb-24 px-6 lg:px-12 bg-surface-saas relative scroll-mt-0" id="contacto">
-  <!-- Encabezado de Apartado: HummingX BI (Posicionado más arriba) -->
-  <div class="reveal-on-scroll max-w-6xl mx-auto flex items-center gap-3.5 pb-4 border-b border-slate-200/80 mb-6 sm:mb-8">
-    <div class="relative w-8 h-8 flex items-center justify-center shrink-0">
-      <img alt="HummingX Colibrí" class="w-full h-full object-contain" src="./src/Logo HummingX BI png.png"/>
-    </div>
-    <div class="flex flex-col">
-      <span class="font-display font-extrabold text-base text-on-surface tracking-tight leading-none">
-        HummingX <span class="bg-gradient-to-r from-royal-blue to-cyan-glow bg-clip-text text-transparent">BI</span>
-      </span>
-      <span class="font-editorial text-[9px] uppercase tracking-[0.25em] text-on-surface-variant/70 mt-1">Firma de Software</span>
-    </div>
-  </div>
-
-<div class="reveal-on-scroll max-w-6xl mx-auto rounded-3xl bg-[#0b0b0e] text-pure-white p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-2xl border border-white/10">
-<!-- Decorative radial gradient accents -->
-<div class="absolute -bottom-24 -left-24 w-80 h-80 bg-[#4B1D6F]/25 rounded-full blur-3xl pointer-events-none"></div>
-<div class="absolute -top-24 -right-24 w-80 h-80 bg-cyan-glow/15 rounded-full blur-3xl pointer-events-none"></div>
-<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
-<div class="max-w-2xl flex flex-col gap-4">
-<span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-glow">
-            Diagnóstico Inicial Sin Costo
-          </span>
-<h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-pure-white">
-            ¿Listo para evolucionar la tecnología de tu empresa?
-          </h2>
-<p class="font-body text-base text-white/75 max-w-xl leading-relaxed">
-            Agenda una sesión con nuestros arquitectos de software. Evaluaremos tus procesos y te presentaremos una ruta de ingeniería viable y escalable.
-          </p>
-</div>
-<div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-4">
-<a class="px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-glow to-royal-blue text-[#0b0b0e] font-display font-bold text-xs uppercase tracking-wider hover:shadow-[0_0_28px_rgba(0,196,204,0.4)] transition-all text-center flex items-center justify-center gap-2" href="https://wa.me/525575084267" target="_blank" rel="noopener noreferrer">
-<span>Contáctanos</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</a>
-<a class="px-8 py-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/20 text-pure-white font-display font-semibold text-xs uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2" href="#soluciones">
-<span class="material-symbols-outlined text-[18px] text-cyan-glow">grid_view</span>
-<span>Explorar Soluciones</span>
-</a>
-</div>
-</div>
-<div class="relative z-10 pt-10 mt-10 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-white/60">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-cyan-glow text-[16px]">lock</span>
-<span>Acuerdo de Confidencialidad (NDA) firmado previo al diagnóstico</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-cyan-glow text-[16px]">schedule</span>
-<span>Respuesta técnica garantizada en menos de 24 horas</span>
-</div>
-</div>
-</div>
-</section>
-<!-- =========================================================================
-       10. EXECUTIVE FOOTER (Clean Graphite Deep Dark)
-       ========================================================================= -->
-<footer class="w-full text-white/70 pt-28 pb-64 lg:pb-96 border-t border-white/5 relative" style="background-color: #050507; background-image: linear-gradient(to bottom, #050507 0%, transparent 15%), url('/footer-neon.png'); background-position: bottom center; background-repeat: no-repeat; background-size: 100% auto;">
-<div class="absolute inset-0 bg-gradient-to-b from-[#050507] via-[#050507] to-transparent pointer-events-none" style="height: 70%;"></div>
-<div class="reveal-on-scroll relative z-10 max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-<!-- Col 1 & 2: Brand -->
-<div class="lg:col-span-2 flex flex-col gap-5">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 flex items-center justify-center">
-<img alt="HummingX Logo" class="w-full h-full object-contain" src="./src/Logo HummingX BI png.png"/>
-</div>
-<span class="font-display text-xl font-bold text-pure-white tracking-tight">
-              HummingX <span class="text-cyan-glow">BI</span>
-</span>
-</div>
-<p class="font-editorial text-xs uppercase tracking-[0.2em] text-white/60">Firma de Consultoría e Ingeniería de Software</p>
-<p class="font-body text-xs text-white/60 leading-relaxed max-w-sm">
-            Diseñamos soluciones de software que convierten procesos complejos en sistemas simples, inteligentes y escalables para directivos y líderes de operaciones.
-          </p>
-<div class="flex items-center gap-2 pt-2">
-<span class="w-2 h-2 rounded-full bg-cyan-glow animate-pulse"></span>
-<span class="font-mono text-[11px] uppercase tracking-wider text-white/70">Infraestructura Enterprise Certificada</span>
-</div>
-</div>
-<!-- Col 3: Navegación -->
-<div class="flex flex-col gap-3">
-<span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-glow">Navegación</span>
-<ul class="flex flex-col gap-2.5 text-xs">
-<li><a class="hover:text-cyan-glow transition-colors" href="#inicio">Inicio</a></li>
-<li><a class="hover:text-cyan-glow transition-colors" href="#servicios">Servicios</a></li>
-<li><a class="hover:text-cyan-glow transition-colors" href="#soluciones">Soluciones</a></li>
-<li><a class="hover:text-cyan-glow transition-colors" href="#metodologia">Metodología</a></li>
-<li><a class="hover:text-cyan-glow transition-colors" href="#valores">Valores</a></li>
-<li><a class="hover:text-cyan-glow transition-colors" href="afiliate.html">Afíliate</a></li>
-<li><a class="hover:text-cyan-glow transition-colors" href="#dudas-frecuentes">Preguntas Frecuentes</a></li>
-</ul>
-</div>
-<!-- Col 4: Ecosistema & Legal -->
-<div class="flex flex-col gap-3">
-<span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-glow">Ecosistema</span>
-<ul class="flex flex-col gap-2.5 text-xs">
-<li><a class="hover:text-cyan-glow transition-colors" href="afiliate.html">Programa Afíliate</a></li>
-<li><a class="hover:text-cyan-glow transition-colors" href="https://portal.hummingxbi.com" target="_blank" rel="noopener noreferrer">Portal Clientes</a></li>
-</ul>
-<span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-glow mt-4">Legal</span>
-<ul class="flex flex-col gap-2 text-xs">
-<li><a class="hover:text-cyan-glow transition-colors" href="aviso-de-privacidad.html">Aviso de Privacidad</a></li>
-<li><a class="hover:text-cyan-glow transition-colors" href="terminos-y-condiciones.html">Términos del Servicio</a></li>
-</ul>
-</div>
-<!-- Col 5: Contacto -->
-<div class="flex flex-col gap-3">
-<span class="font-mono text-xs font-bold uppercase tracking-widest text-cyan-glow">Contacto</span>
-<a href="mailto:hummingxbi@gmail.com" class="text-xs text-white/80 font-mono hover:text-cyan-glow transition-colors">hummingxbi@gmail.com</a>
-<p class="text-xs text-white/60">CDMX • Guadalajara • Global Delivery</p>
-<div class="flex items-center gap-2.5 pt-3">
-<a aria-label="Correo" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-cyan-glow/20 hover:text-cyan-glow flex items-center justify-center transition-all text-white/80 border border-white/10" href="mailto:hummingxbi@gmail.com">
-<span class="material-symbols-outlined text-[18px]">mail</span>
-</a>
-<a aria-label="Instagram" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 hover:text-white flex items-center justify-center transition-all text-white/80 border border-white/10" href="https://www.instagram.com/hummingx.bi/">
-<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-</svg>
-</a>
-<a aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#0077B5] hover:text-white flex items-center justify-center transition-all text-white/80 border border-white/10" href="https://www.linkedin.com/company/hummingx-bi/">
-<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-<path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-</svg>
-</a>
-<a aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-all text-white/80 border border-white/10" href="https://wa.me/525575084267">
-<span class="material-symbols-outlined text-[18px]">chat</span>
-</a>
-</div>
-</div>
-</div>
-<!-- Copyright Bar -->
-<div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-white/40">
-<p>© 2026 HummingX BI. Todos los derechos reservados.</p>
-<p class="text-cyan-glow/60">Ingeniería de Alta Precisión • Software Confiable</p>
-</div>
-</div>
-</footer>
-<!-- =========================================================================
-     LUXURY LEFT-SIDE NAVIGATION DRAWER / OVERLAY (Sin fondo duro, degradado con blur)
-     ========================================================================= -->
-<div id="luxury-nav-backdrop" onclick="toggleLuxuryMenu()" class="hidden fixed inset-0 z-[100] bg-black/40 backdrop-blur-2xl opacity-0 pointer-events-none transition-opacity duration-500 ease-out"></div>
-
-<aside id="luxury-nav-panel" class="hidden fixed top-0 left-0 bottom-0 w-full sm:w-[380px] md:w-[420px] z-[101] flex flex-col justify-center p-6 sm:p-10 overflow-hidden -translate-x-full opacity-0 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] bg-transparent sm:bg-gradient-to-r sm:from-[#0b0b0e]/95 sm:via-[#0b0b0e]/75 sm:to-transparent">
-  
-  <!-- Navigation: Left-aligned, compact and comfortable without any scrollbar -->
-  <nav class="relative z-10 flex flex-col items-start gap-2.5 sm:gap-3 my-auto text-left w-full">
-    
-    <a href="#inicio" onclick="navigateToSection('#inicio', event)" class="group flex items-baseline gap-3.5 py-0.5 text-xl sm:text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all">
-      <span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow transition-colors">01</span>
-      <span class="group-hover:translate-x-2 transition-transform duration-300">Inicio</span>
-    </a>
-
-    <a href="#servicios" onclick="navigateToSection('#servicios', event)" class="group flex items-baseline gap-3.5 py-0.5 text-xl sm:text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all">
-      <span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow transition-colors">02</span>
-      <span class="group-hover:translate-x-2 transition-transform duration-300">Servicios</span>
-    </a>
-
-    <a href="#soluciones" onclick="navigateToSection('#soluciones', event)" class="group flex items-baseline gap-3.5 py-0.5 text-xl sm:text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all">
-      <span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow transition-colors">03</span>
-      <span class="group-hover:translate-x-2 transition-transform duration-300">Soluciones</span>
-    </a>
-
-    <a href="#metodologia" onclick="navigateToSection('#metodologia', event)" class="group flex items-baseline gap-3.5 py-0.5 text-xl sm:text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all">
-      <span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow transition-colors">04</span>
-      <span class="group-hover:translate-x-2 transition-transform duration-300">Metodología</span>
-    </a>
-
-    <a href="#valores" onclick="navigateToSection('#valores', event)" class="group flex items-baseline gap-3.5 py-0.5 text-xl sm:text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all">
-      <span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow transition-colors">05</span>
-      <span class="group-hover:translate-x-2 transition-transform duration-300">Valores</span>
-    </a>
-
-    <a href="#afiliate" onclick="navigateToSection('#afiliate', event)" class="group flex items-baseline gap-3.5 py-0.5 text-xl sm:text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all">
-      <span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow transition-colors">06</span>
-      <span class="group-hover:translate-x-2 transition-transform duration-300">Afíliate</span>
-    </a>
-
-    <a href="#dudas-frecuentes" onclick="navigateToSection('#dudas-frecuentes', event)" class="group flex items-baseline gap-3.5 py-0.5 text-xl sm:text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all">
-      <span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow transition-colors">07</span>
-      <span class="group-hover:translate-x-2 transition-transform duration-300">Preguntas Frecuentes</span>
-    </a>
-
-    <a href="https://portal.hummingxbi.com" target="_blank" rel="noopener noreferrer" class="group flex items-baseline gap-3.5 py-0.5 text-xl sm:text-2xl md:text-3xl font-display font-bold text-cyan-glow/85 hover:text-cyan-glow transition-all">
-      <span class="font-mono text-xs text-cyan-glow/50 group-hover:text-cyan-glow transition-colors">08</span>
-      <span class="group-hover:translate-x-2 transition-transform duration-300">Portal de Clientes</span>
-    </a>
-
-    <a href="#contacto" onclick="navigateToSection('#contacto', event)" class="group flex items-baseline gap-3.5 py-0.5 text-xl sm:text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all">
-      <span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow transition-colors">09</span>
-      <span class="group-hover:translate-x-2 transition-transform duration-300">Contacto</span>
-    </a>
-
+<div id="luxury-nav-backdrop" onclick="toggleLuxuryMenu()" class="hidden fixed inset-0 z-[100] bg-black/40 backdrop-blur-2xl opacity-0 pointer-events-none transition-opacity duration-500"></div>
+<aside id="luxury-nav-panel" class="hidden fixed top-0 right-0 bottom-0 w-full sm:w-[380px] z-[101] flex flex-col justify-center p-8 sm:p-12 -translate-x-0 translate-x-full opacity-0 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] bg-gradient-to-l from-[#0b0b0e]/95 via-[#0b0b0e]/80 to-transparent">
+  <span class="text-[10px] uppercase tracking-[0.25em] text-white/40 mb-6">Navegación</span>
+  <nav class="flex flex-col items-start gap-3 w-full">
+    <a href="#" onclick="toggleLuxuryMenu();window.__spatialJumpTo&&window.__spatialJumpTo(0);return false;" class="group flex items-baseline gap-3 text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all"><span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow">01</span><span class="group-hover:translate-x-2 transition-transform">Inicio</span></a>
+    <a href="nosotros.html" class="group flex items-baseline gap-3 text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all"><span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow">02</span><span class="group-hover:translate-x-2 transition-transform">Nosotros</span></a>
+    <a href="afiliate.html" class="group flex items-baseline gap-3 text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all"><span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow">03</span><span class="group-hover:translate-x-2 transition-transform">Afíliate</span></a>
+    <a href="https://portal.hummingxbi.com" target="_blank" rel="noopener noreferrer" class="group flex items-baseline gap-3 text-2xl md:text-3xl font-display font-bold text-cyan-glow/85 hover:text-cyan-glow transition-all"><span class="font-mono text-xs text-cyan-glow/50">04</span><span class="group-hover:translate-x-2 transition-transform">Portal</span></a>
+    <a href="#" onclick="toggleLuxuryMenu();window.__spatialJumpTo&&window.__spatialJumpTo(window.__spatialLast);return false;" class="group flex items-baseline gap-3 text-2xl md:text-3xl font-display font-bold text-white/75 hover:text-pure-white transition-all"><span class="font-mono text-xs text-white/30 group-hover:text-cyan-glow">05</span><span class="group-hover:translate-x-2 transition-transform">Contacto</span></a>
   </nav>
-
 </aside>
 
-<!-- Scripts -->
+<div class="sp-hint">Haz scroll ↓ · o usa el menú de abajo</div>
+
+<div class="sp-stage">
+  <div class="sp-canvas" data-spatial-canvas>
+
+    <section class="sp-panel" data-panel data-col="0" data-row="0" data-url="hummingxbi.com" data-label="Inicio">
+      <div class="relative w-full h-full flex flex-col items-center justify-center bg-[#0b0b0e] text-center px-8 overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-[500px] h-[500px] bg-cyan-glow/15 blur-[140px] rounded-full"></div>
+        <div class="absolute -bottom-24 -left-24 w-[500px] h-[500px] bg-vibrant-purple/25 blur-[140px] rounded-full"></div>
+        <img src="./src/Logo HummingX BI png.png" alt="HummingX" class="w-28 h-28 object-contain mb-6 relative z-10"/>
+        <h1 class="font-display text-5xl md:text-7xl font-bold relative z-10">HummingX <span class="bg-gradient-to-r from-cyan-glow to-hx-cyan bg-clip-text text-transparent">BI</span></h1>
+        <p class="font-editorial text-xs md:text-sm uppercase tracking-[0.3em] text-white/60 mt-3 relative z-10">Consultoría e Ingeniería de Software</p>
+        <p class="text-lg md:text-xl text-white/80 mt-6 relative z-10">Evoluciona tu negocio con <span class="text-cyan-glow font-semibold">Software</span>.</p>
+      </div>
+    </section>
+
+    <section class="sp-panel" data-panel data-col="0" data-row="1" data-url="hummingxbi.com/consultoria" data-label="Consultoría">
+      <div class="w-full h-full flex flex-col items-center justify-center bg-surface-saas text-on-surface px-10">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-royal-blue mb-3">Especialización Tecnológica</span>
+        <h2 class="font-display text-3xl md:text-5xl font-bold text-center mb-2">Consultoría</h2>
+        <p class="text-on-surface-variant text-sm mb-8">Elige el enfoque — como armar tu solución a la medida.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl w-full">
+          <div class="rounded-2xl bg-white border border-slate-200 p-6"><h3 class="font-display font-bold text-lg mb-2">Software & Web</h3><ul class="text-sm text-on-surface-variant space-y-1"><li>• Arquitectura en la nube</li><li>• Portales empresariales</li><li>• Alta escalabilidad</li></ul></div>
+          <div class="rounded-2xl bg-[#0b2b28] text-white border border-cyan-glow/40 p-6"><h3 class="font-display font-bold text-lg mb-2">Business Intelligence</h3><ul class="text-sm text-white/75 space-y-1"><li>• Tableros ejecutivos</li><li>• Pipelines ETL</li><li>• Decisiones en tiempo real</li></ul></div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-6"><h3 class="font-display font-bold text-lg mb-2">Automatización</h3><ul class="text-sm text-on-surface-variant space-y-1"><li>• Integra ERP/CRM</li><li>• Micro-APIs seguras</li><li>• Cero captura manual</li></ul></div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-6"><h3 class="font-display font-bold text-lg mb-2">Apps Móviles</h3><ul class="text-sm text-on-surface-variant space-y-1"><li>• Multiplataforma</li><li>• Modo offline</li><li>• Sincronización</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-panel" data-panel data-col="1" data-row="1" data-url="hummingxbi.com/portafolio" data-label="Portafolio">
+      <div class="w-full h-full flex flex-col items-center justify-center bg-white text-on-surface px-10">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-royal-blue mb-3">Casos de Éxito</span>
+        <h2 class="font-display text-3xl md:text-5xl font-bold text-center mb-8">Portafolio</h2>
+        <div class="flex gap-5 overflow-x-auto max-w-6xl w-full pb-3 px-2">
+          <div class="shrink-0 w-52 h-64 rounded-2xl border border-dashed border-slate-300 bg-surface-saas flex flex-col items-center justify-center text-center"><span class="text-xs text-on-surface-variant/60">01</span><span class="text-sm text-on-surface-variant mt-1">Vacío</span></div>
+          <div class="shrink-0 w-52 h-64 rounded-2xl border border-dashed border-slate-300 bg-surface-saas flex flex-col items-center justify-center text-center"><span class="text-xs text-on-surface-variant/60">02</span><span class="text-sm text-on-surface-variant mt-1">Vacío</span></div>
+          <div class="shrink-0 w-52 h-64 rounded-2xl border border-dashed border-slate-300 bg-surface-saas flex flex-col items-center justify-center text-center"><span class="text-xs text-on-surface-variant/60">03</span><span class="text-sm text-on-surface-variant mt-1">Vacío</span></div>
+          <div class="shrink-0 w-52 h-64 rounded-2xl border border-dashed border-slate-300 bg-surface-saas flex flex-col items-center justify-center text-center"><span class="text-xs text-on-surface-variant/60">04</span><span class="text-sm text-on-surface-variant mt-1">Vacío</span></div>
+          <div class="shrink-0 w-52 h-64 rounded-2xl border border-dashed border-slate-300 bg-surface-saas flex flex-col items-center justify-center text-center"><span class="text-xs text-on-surface-variant/60">05</span><span class="text-sm text-on-surface-variant mt-1">Vacío</span></div>
+          <div class="shrink-0 w-52 h-64 rounded-2xl border border-dashed border-slate-300 bg-surface-saas flex flex-col items-center justify-center text-center"><span class="text-xs text-on-surface-variant/60">06</span><span class="text-sm text-on-surface-variant mt-1">Vacío</span></div>
+          <div class="shrink-0 w-52 h-64 rounded-2xl border border-dashed border-slate-300 bg-surface-saas flex flex-col items-center justify-center text-center"><span class="text-xs text-on-surface-variant/60">07</span><span class="text-sm text-on-surface-variant mt-1">Vacío</span></div>
+          <div class="shrink-0 w-52 h-64 rounded-2xl border border-dashed border-slate-300 bg-surface-saas flex flex-col items-center justify-center text-center"><span class="text-xs text-on-surface-variant/60">08</span><span class="text-sm text-on-surface-variant mt-1">Vacío</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-panel" data-panel data-col="1" data-row="0" data-url="hummingxbi.com/afiliate" data-label="Afíliate">
+      <div class="w-full h-full flex flex-col items-center justify-center bg-[#0b0b0e] text-pure-white px-10 overflow-hidden relative">
+        <div class="absolute -top-24 -left-24 w-[460px] h-[460px] bg-cyan-glow/10 blur-[130px] rounded-full"></div>
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-glow mb-3 relative z-10">Ecosistema de Lealtad</span>
+        <h2 class="font-display text-3xl md:text-5xl font-bold text-center mb-3 relative z-10">Afíliate a <span class="text-cyan-glow">HummingX</span></h2>
+        <p class="text-base md:text-lg font-semibold text-white/90 mb-6 text-center relative z-10">Recomienda. Gana Créditos HX. Sigue creciendo.</p>
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-8 relative z-10">
+          <span class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 text-sm text-white/80">Member</span>
+          <span class="px-4 py-1.5 rounded-full border border-cyan-glow/40 bg-cyan-glow/10 text-sm text-cyan-glow">Partner</span>
+          <span class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 text-sm text-white/80">VIP</span>
+        </div>
+        <a href="afiliate.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-glow to-royal-blue text-[#0b0b0e] font-display font-bold text-xs uppercase tracking-wider relative z-10">Conoce el programa <svg class="text-[18px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a>
+      </div>
+    </section>
+
+    <section class="sp-panel" data-panel data-col="2" data-row="0" data-nav="false" data-url="hummingxbi.com/preguntas" data-label="Preguntas">
+      <div class="w-full h-full flex flex-col items-center justify-center bg-white text-on-surface px-10">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-royal-blue mb-3">Certidumbre Total</span>
+        <h2 class="font-display text-3xl md:text-5xl font-bold text-center mb-6">Preguntas Frecuentes</h2>
+        <div class="max-w-3xl w-full space-y-3 mb-6">
+          <div class="rounded-xl border border-slate-200 bg-surface-saas p-5"><p class="font-semibold">¿Cómo se cotiza un proyecto?</p></div>
+          <div class="rounded-xl border border-slate-200 bg-surface-saas p-5"><p class="font-semibold">¿Se integran con mis sistemas?</p></div>
+          <div class="rounded-xl border border-slate-200 bg-surface-saas p-5"><p class="font-semibold">¿Ofrecen soporte posterior?</p></div>
+        </div>
+        <div class="rounded-2xl bg-[#0b0b0e] text-white p-6 max-w-3xl w-full text-center">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-cyan-glow">Diagnóstico sin costo</span>
+          <h3 class="font-display text-xl font-bold mt-1 mb-3">¿Listo para evolucionar tu tecnología?</h3>
+          <a href="afiliate.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-glow to-royal-blue text-[#0b0b0e] font-bold text-xs uppercase tracking-wider">Contáctanos <svg class="text-[16px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-panel" data-panel data-col="2" data-row="1" data-scrolly data-url="hummingxbi.com/contacto" data-label="Contacto">
+      <div class="w-full h-full flex flex-col" style="background:#050507">
+        <div class="flex-1 min-h-0 flex flex-col items-center justify-center text-center px-10 relative overflow-hidden bg-[#0b0b0e]">
+          <div class="absolute -top-20 -right-20 w-[400px] h-[400px] bg-cyan-glow/10 blur-[130px] rounded-full"></div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-glow mb-4 relative z-10">Diagnóstico sin costo</span>
+          <h2 class="font-display text-3xl md:text-5xl font-bold text-pure-white mb-5 relative z-10">¿Listo para evolucionar<br/>tu tecnología?</h2>
+          <p class="text-white/70 max-w-xl mb-8 relative z-10">Agenda una sesión con nuestros arquitectos de software. Evaluaremos tus procesos y te presentaremos una ruta de ingeniería viable y escalable.</p>
+          <a href="https://wa.me/525575084267" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-glow to-royal-blue text-[#0b0b0e] font-display font-bold text-xs uppercase tracking-wider relative z-10">Contáctanos <svg class="text-[18px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a>
+        </div>
+        <footer class="relative w-full text-white/85 overflow-hidden pt-12 pb-28 sm:pt-14 sm:pb-36 md:pt-16 md:pb-44 lg:pt-20 lg:pb-52 2xl:pb-64" style="background-color:#061512;background-image:image-set(url('/footer-jungle.webp') type('image/webp'),url('/footer-jungle.jpg') type('image/jpeg'));background-position:center bottom;background-repeat:no-repeat;background-size:cover">
+          <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to bottom,rgba(5,7,7,0.86) 0%,rgba(5,7,7,0.6) 38%,rgba(5,7,7,0.22) 72%,rgba(5,7,7,0.05) 100%)"></div>
+          <div class="relative z-10 max-w-6xl mx-auto w-full px-6 sm:px-8 lg:px-12 flex flex-col gap-8 sm:gap-10">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-8 sm:gap-8">
+            <div class="col-span-2 md:col-span-1">
+              <div class="flex items-center gap-2 mb-3"><img src="./src/Logo HummingX BI png.png" alt="HummingX" class="w-8 h-8 object-contain"/><span class="font-display font-bold text-pure-white text-sm">HummingX <span class="text-cyan-glow">BI</span></span></div>
+              <p class="text-xs leading-relaxed text-white/50">Soluciones de software que convierten procesos complejos en sistemas simples, inteligentes y escalables.</p>
+              <div class="mt-3 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-cyan-glow/80"><svg class="text-[13px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m346-60-76-130-151-31 17-147-96-112 96-111-17-147 151-31 76-131 134 62 134-62 77 131 150 31-17 147 96 111-96 112 17 147-150 31-77 130-134-62-134 62Zm27-79 107-45 110 45 67-100 117-30-12-119 81-92-81-94 12-119-117-28-69-100-108 45-110-45-67 100-117 28 12 119-81 94 81 92-12 121 117 28 70 100Zm107-341Zm-43 133 227-225-45-41-182 180-95-99-46 45 141 140Z"/></svg>Infraestructura Enterprise</div>
+            </div>
+            <div><h4 class="text-[11px] uppercase tracking-[0.15em] text-white/40 mb-3">Navegación</h4><ul class="space-y-1.5 text-xs"><li><a href="index.html" class="hover:text-cyan-glow transition-colors">Inicio</a></li><li><a href="nosotros.html" class="hover:text-cyan-glow transition-colors">Nosotros</a></li><li><a href="afiliate.html" class="hover:text-cyan-glow transition-colors">Afíliate</a></li></ul></div>
+            <div><h4 class="text-[11px] uppercase tracking-[0.15em] text-white/40 mb-3">Ecosistema</h4><ul class="space-y-1.5 text-xs"><li><a href="afiliate.html" class="hover:text-cyan-glow transition-colors">Programa Afíliate</a></li><li><a href="https://portal.hummingxbi.com" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-glow transition-colors">Portal Clientes</a></li></ul></div>
+            <div><h4 class="text-[11px] uppercase tracking-[0.15em] text-white/40 mb-3">Legal</h4><ul class="space-y-1.5 text-xs"><li><a href="aviso-de-privacidad.html" class="hover:text-cyan-glow transition-colors">Aviso de Privacidad</a></li><li><a href="terminos-y-condiciones.html" class="hover:text-cyan-glow transition-colors">Términos del Servicio</a></li></ul></div>
+            <div><h4 class="text-[11px] uppercase tracking-[0.15em] text-white/40 mb-3">Contacto</h4><p class="text-xs text-cyan-glow mb-1">hummingxbi@gmail.com</p><p class="text-[11px] text-white/50 mb-3">CDMX • Guadalajara • Global Delivery</p><div class="flex items-center gap-2"><a aria-label="Instagram" href="https://www.instagram.com/hummingx.bi/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all"><svg class="text-[16px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M479.5-267q72.5 0 121.5-49t49-121.5q0-72.5-49-121T479.5-607q-72.5 0-121 48.5t-48.5 121q0 72.5 48.5 121.5t121 49Zm0-60q-47.5 0-78.5-31.5t-31-79q0-47.5 31-78.5t78.5-31q47.5 0 79 31t31.5 78.5q0 47.5-31.5 79t-79 31.5ZM140-120q-24 0-42-18t-18-42v-513q0-23 18-41.5t42-18.5h147l73-87h240l73 87h147q23 0 41.5 18.5T880-693v513q0 24-18.5 42T820-120H140Zm0-60h680v-513H645l-73-87H388l-73 87H140v513Zm340-257Z"/></svg></a><a aria-label="LinkedIn" href="https://www.linkedin.com/company/hummingx-bi/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all"><svg class="text-[16px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M140-120q-24 0-42-18t-18-42v-480q0-24 18-42t42-18h180v-100q0-24 18-42t42-18h200q24 0 42 18t18 42v100h180q24 0 42 18t18 42v480q0 24-18 42t-42 18H140Zm0-60h680v-480H140v480Zm240-540h200v-100H380v100ZM140-180v-480 480Z"/></svg></a><a aria-label="WhatsApp" href="https://wa.me/525575084267" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all"><svg class="text-[16px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-399h313v-60H240v60Zm0-130h480v-60H240v60Zm0-130h480v-60H240v60ZM80-80v-740q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240L80-80Zm134-220h606v-520H140v600l74-80Zm-74 0v-520 520Z"/></svg></a></div></div>
+          </div>
+            <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/40"><span>© 2026 HummingX BI. Todos los derechos reservados.</span><span class="text-cyan-glow/60">Ingeniería de Alta Precisión • Software Confiable</span></div>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<nav class="sp-nav" data-spatial-nav></nav>
+<div class="sp-scroll-spacer" data-spatial-spacer></div>
+
 <script>
-    function toggleFaq(btn) {
-      const parent = btn.parentElement;
-      const content = parent.querySelector('div');
-      const icon = btn.querySelector('.material-symbols-outlined');
-      const isHidden = content.classList.contains('hidden');
-
-      // Close all others
-      document.querySelectorAll('#faq-accordion > div').forEach(card => {
-        card.querySelector('div').classList.add('hidden');
-        card.querySelector('.material-symbols-outlined').classList.remove('rotate-180');
-        card.classList.remove('border-royal-blue', 'bg-white');
-        card.classList.add('bg-surface-saas', 'border-slate-200');
-      });
-
-      if (isHidden) {
-        content.classList.remove('hidden');
-        icon.classList.add('rotate-180');
-        parent.classList.remove('bg-surface-saas', 'border-slate-200');
-        parent.classList.add('bg-white', 'border-royal-blue', 'shadow-md');
-      }
+  let _t=null;
+  function toggleLuxuryMenu(){
+    const b=document.getElementById('luxury-nav-backdrop'),p=document.getElementById('luxury-nav-panel'),h=document.getElementById('luxury-hamburger-btn');
+    if(!b||!p)return;
+    const closed=p.classList.contains('hidden')||p.classList.contains('translate-x-full');
+    if(!closed){
+      p.classList.add('translate-x-full','opacity-0','pointer-events-none');p.classList.remove('translate-x-0','opacity-100','pointer-events-auto');
+      b.classList.remove('opacity-100','pointer-events-auto');b.classList.add('opacity-0','pointer-events-none');
+      if(h)h.classList.remove('is-open');document.body.style.overflow='';
+      clearTimeout(_t);_t=setTimeout(()=>{b.classList.add('hidden');p.classList.add('hidden');},500);
+    }else{
+      clearTimeout(_t);b.classList.remove('hidden');p.classList.remove('hidden');void p.offsetWidth;
+      b.classList.remove('opacity-0','pointer-events-none');b.classList.add('opacity-100','pointer-events-auto');
+      p.classList.remove('translate-x-full','opacity-0','pointer-events-none');p.classList.add('translate-x-0','opacity-100','pointer-events-auto');
+      if(h)h.classList.add('is-open');document.body.style.overflow='hidden';
     }
-
-    /* Menú Lateral Izquierdo con Animación Suave y sin Scroll */
-    let luxuryMenuCloseTimer = null;
-    function toggleLuxuryMenu() {
-      const backdrop = document.getElementById('luxury-nav-backdrop');
-      const panel = document.getElementById('luxury-nav-panel');
-      const hamburger = document.getElementById('luxury-hamburger-btn');
-      if (!backdrop || !panel) return;
-
-      const isClosed = panel.classList.contains('hidden') || panel.classList.contains('-translate-x-full');
-
-      if (!isClosed) {
-        // Cerrar menú
-        panel.classList.add('-translate-x-full', 'opacity-0', 'pointer-events-none');
-        panel.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
-        backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-        backdrop.classList.add('opacity-0', 'pointer-events-none');
-        if (hamburger) hamburger.classList.remove('is-open');
-        document.body.style.overflow = '';
-
-        clearTimeout(luxuryMenuCloseTimer);
-        luxuryMenuCloseTimer = setTimeout(() => {
-          backdrop.classList.add('hidden');
-          panel.classList.add('hidden');
-        }, 500);
-      } else {
-        // Abrir menú
-        clearTimeout(luxuryMenuCloseTimer);
-        backdrop.classList.remove('hidden');
-        panel.classList.remove('hidden');
-        // Trigger reflow for CSS transition
-        void panel.offsetWidth;
-
-        backdrop.classList.remove('opacity-0', 'pointer-events-none');
-        backdrop.classList.add('opacity-100', 'pointer-events-auto');
-        panel.classList.remove('-translate-x-full', 'opacity-0', 'pointer-events-none');
-        panel.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
-        if (hamburger) hamburger.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-      }
-    }
-
-    /* Navegación precisa y fluida a cada apartado */
-    function navigateToSection(targetId, e) {
-      if (e) e.preventDefault();
-      toggleLuxuryMenu();
-      const target = document.querySelector(targetId);
-      if (target) {
-        setTimeout(() => {
-          if (targetId === '#inicio') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
-          }
-          const rect = target.getBoundingClientRect();
-          const targetY = rect.top + window.pageYOffset;
-          window.scrollTo({
-            top: targetY,
-            behavior: 'smooth'
-          });
-        }, 60);
-      }
-    }
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        const panel = document.getElementById('luxury-nav-panel');
-        if (panel && !panel.classList.contains('hidden') && !panel.classList.contains('-translate-x-full')) {
-          toggleLuxuryMenu();
-        }
-      }
-    });
-
-    /* =========================================================
-       EXPERIENCIA DE CARGA Y SECUENCIA DE ANIMACIÓN DEL HERO
-       ========================================================= */
-    function initExperience() {
-      document.body.style.overflow = '';
-      const loader = document.getElementById('page-loader');
-      const hero = document.getElementById('inicio');
-      const hamburger = document.getElementById('luxury-hamburger-btn');
-
-      // Ocultar loader minimalista
-      setTimeout(() => {
-        if (loader) {
-          loader.classList.add('loaded');
-          setTimeout(() => {
-            loader.style.display = 'none';
-          }, 700);
-        }
-        // Iniciar secuencia progresiva del hero
-        if (hero) hero.classList.add('hero-active');
-        if (hamburger) hamburger.classList.add('hero-active');
-      }, 750);
-    }
-
-    if (document.readyState === 'complete') {
-      initExperience();
-    } else {
-      window.addEventListener('load', initExperience);
-    }
-
-    // Fallback de seguridad
-    setTimeout(() => {
-      const loader = document.getElementById('page-loader');
-      if (loader && !loader.classList.contains('loaded')) {
-        initExperience();
-      }
-    }, 2000);
-
-    /* =========================================================
-       SCROLL REVEAL (Aparición progresiva al hacer scroll)
-       ========================================================= */
-    const scrollObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.1,
-      rootMargin: '0px 0px -40px 0px'
-    });
-
-    document.querySelectorAll('.reveal-on-scroll').forEach(el => {
-      scrollObserver.observe(el);
-    });
-  </script>
-  <!-- Módulos Interactivos GSAP (Física 3D, FAQ y Menú) -->
-  <script type="module" src="/src/js/landing-gsap.js"></script>
+  }
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=document.getElementById('luxury-nav-panel');if(p&&!p.classList.contains('hidden')&&!p.classList.contains('translate-x-full'))toggleLuxuryMenu();}});
+</script>
+<script type="module" src="/src/js/spatial.js"></script>
 </body></html>

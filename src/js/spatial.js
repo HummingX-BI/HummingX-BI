@@ -1,3 +1,15 @@
 import './fonts.js';
 import { initSpatialNav } from './spatialNav.js';
+import { initIntro } from './intro.js';
+import { initReveal } from './reveal.js';
+import { initPageTransition } from './pageTransition.js';
+import { initNosotros } from './nosotros.js';
+import { initSolutionsCarousel } from './solutionsCarousel.js';
+import { initAfiliate } from './afiliate.js';
 initSpatialNav();
+initIntro();
+initReveal();
+initPageTransition();
+initNosotros();
+initSolutionsCarousel();
+initAfiliate();

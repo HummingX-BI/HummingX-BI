@@ -1,0 +1,24 @@
+/* ================================================================
+   Colibrí animado (cuerpo + alas). Componente compartido por la intro
+   (src/js/intro.js) y la transición entre páginas (src/js/pageTransition.js);
+   el vuelo lo maneja src/js/birdFlight.js.
+   ================================================================ */
+.hx-bird {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 256px;
+  height: 256px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.hx-bird__flip,
+.hx-bird__part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hx-bird__part { display: block; user-select: none; }
+.hx-bird__part--wings { transform-origin: 57% 46%; }
+

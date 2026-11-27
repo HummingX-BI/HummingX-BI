@@ -1,0 +1,64 @@
+/* ================================================================
+   Transición entre páginas (src/js/pageTransition.js).
+   Velo = fondo del hero (.hx-hero en hero.css) un punto más oscuro.
+   ================================================================ */
+:root {
+  --hx-pt-veil:
+    radial-gradient(110% 80% at 50% -8%, rgba(10, 88, 163, .11), transparent 58%),
+    #070b16;
+}
+
+/* DESTINO, primer frame: el <head> pone html.hx-pt-pending antes de pintar,
+   así el velo cubre desde el inicio (sin parpadeo blanco ni contenido). */
+html.hx-pt-pending::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: var(--hx-pt-veil);
+}
+
+/* Durante la transición no hay scroll */
+html.hx-pt-pending,
+html.hx-pt-pending body,
+html.hx-pt-lock,
+html.hx-pt-lock body { overflow: hidden !important; }
+
+/* Capas (de abajo a arriba): velo 405 · navbar 415 · colibrí 420.
+   El navbar queda visible sobre el velo: se ve el "nido" (círculo vacío)
+   del que despega el colibrí y al que regresa. Nada atrapa clics, foco ni
+   teclado (aria-hidden en el JS). */
+.hx-pt__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 405;
+  pointer-events: none;
+  background: var(--hx-pt-veil);
+  opacity: 0;
+  will-change: opacity;
+}
+.hx-pt__veil.is-on { opacity: 1; }
+.hx-pt__sky {
+  position: fixed;
+  inset: 0;
+  z-index: 420;
+  pointer-events: none;
+  contain: layout paint;
+}
+html.hx-pt-pending #hx-nav,
+html.hx-pt-lock #hx-nav,
+html.hx-pt-pending [data-pt-host],
+html.hx-pt-lock [data-pt-host] { z-index: 415; pointer-events: none; }
+
+/* Destino, primer frame: el colibrí aún va en vuelo → nido vacío */
+html.hx-pt-pending #hx-nav-toggle .hx-nav__logo img,
+html.hx-pt-pending [data-pt-anchor] { visibility: hidden; }
+
+/* El colibrí del navbar "sale" de su lugar mientras vuela */
+.hx-pt-hidden { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.hx-pt-pending::after,
+  .hx-pt__veil,
+  .hx-pt__sky { display: none !important; }
+}

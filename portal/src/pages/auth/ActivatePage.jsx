@@ -5,6 +5,7 @@ import api from '../../lib/api';
 import { Eye, EyeOff, Lock, CheckCircle, AlertCircle, ArrowRight, Clock } from 'lucide-react';
 import { WelcomeAudio } from '../../lib/welcomeAudio';
 import './WelcomeActivate.css';
+import BirdFlightOverlay, { captureBirdOrigin } from '../../components/BirdFlightOverlay';
 
 const logoSrc = '/logo.png';
 
@@ -207,6 +208,7 @@ function WelcomeScrollSequence({ onComplete }) {
 
   const handleEnter = () => {
     if (exiting) return;
+    captureBirdOrigin(splashRef.current?.querySelector('.splash-logo'));
     setExiting(true);
     WelcomeAudio.startDashboardFadeOut(4);
     setTimeout(() => onComplete(), 900);
@@ -396,6 +398,7 @@ export default function ActivatePage() {
       overflow: 'hidden',
     }}>
       <div className="ambient-glow" />
+      <BirdFlightOverlay />
 
       <div style={{
         position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none',
@@ -413,7 +416,7 @@ export default function ActivatePage() {
         }}>
           <div style={{ textAlign: 'center', marginBottom: '28px' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '14px', marginBottom: '12px' }}>
-              <img src={logoSrc} alt="HummingX BI" style={{ width: '60px', height: '60px', objectFit: 'contain' }} />
+              <img src={logoSrc} alt="HummingX BI" data-activate-bird style={{ width: '60px', height: '60px', objectFit: 'contain' }} />
               <div style={{ textAlign: 'left' }}>
                 <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: '26px', color: 'white', lineHeight: 1 }}>
                   HummingX <span style={{ background: 'linear-gradient(135deg, #00C4CC, #00E5FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>BI</span>

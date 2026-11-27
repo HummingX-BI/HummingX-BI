@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HummingX BI | Consultoría e Ingeniería de Software</title>
+<meta name="description" content="HummingX BI: firma mexicana de ingeniería de software, Business Intelligence, agentes de IA y automatización para PyMEs de CDMX y el Estado de México."/>
+<link rel="canonical" href="https://hummingxbi.com/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="HummingX BI"/>
+<meta property="og:title" content="HummingX BI | Consultoría e Ingeniería de Software"/>
+<meta property="og:description" content="Ingeniería de software, Business Intelligence y automatización con IA para PyMEs de México."/>
+<meta property="og:url" content="https://hummingxbi.com/"/>
+<meta property="og:image" content="https://hummingxbi.com/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="HummingX BI | Consultoría e Ingeniería de Software"/>
+<meta name="twitter:description" content="Ingeniería de software, Business Intelligence y automatización con IA para PyMEs de México."/>
+<meta name="twitter:image" content="https://hummingxbi.com/og-image.png"/>
+<script>
+  /* Primera visita → intro del colibrí (forzar con ?intro=1). Si venimos de otra página del sitio
+     → transición (src/js/pageTransition.js), nunca las dos. Sin animación con prefers-reduced-motion. */
+  (function(){try{var d=document.documentElement,s=sessionStorage,f=/[?&]intro=1/.test(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches,p=JSON.parse(s.getItem('hx-pagetrans')||'null');if(p&&(f||r||Date.now()-p.t>8000)){s.removeItem('hx-pagetrans');p=null;}function pl(){['body','wings'].forEach(function(n){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/assets/intro/hx-bird-'+n+'.webp';document.head.appendChild(l);});}if(p){d.classList.add('hx-pt-pending');pl();return;}if(f||!r){d.classList.add('hx-intro-pending');pl();}}catch(e){}})();
+</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"/>
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="stylesheet" href="/src/css/landing.css" />
+<link rel="stylesheet" href="/src/css/hero.css" />
+<link rel="stylesheet" href="/src/css/solutions.css" />
+<link rel="stylesheet" href="/src/css/intro.css" />
+<link rel="stylesheet" href="/src/css/bird.css" />
+<link rel="stylesheet" href="/src/css/pageTransition.css" />
+<style>html,body{margin:0;padding:0;background:#0b0b0e;overflow-x:clip;}</style>
+</head>
+<body class="bg-dark-bg font-body text-pure-white antialiased">
+
+<!-- Intro de carga (src/js/intro.js · src/css/intro.css) -->
+<div class="hx-intro" id="hx-intro" aria-hidden="true">
+  <div class="hx-intro__veil" data-intro-veil></div>
+  <div class="hx-intro__ring" data-intro-ring></div>
+  <div class="hx-bird" data-intro-bird>
+    <div class="hx-bird__flip" data-intro-flip>
+      <img class="hx-bird__part hx-bird__part--wings" src="/assets/intro/hx-bird-wings.webp" alt="" width="512" height="512" data-intro-wings/>
+      <img class="hx-bird__part" src="/assets/intro/hx-bird-body.webp" alt="" width="512" height="512" data-intro-body/>
+    </div>
+  </div>
+  <button type="button" class="hx-intro__skip" data-intro-skip>Saltar intro</button>
+</div>
+
+
+<!-- Navbar flotante a la IZQUIERDA con doble comportamiento:
+     (1) barra tipo Butter que al pasar el cursor abre un dropdown rápido
+     (2) su botón abre el menú overlay numerado a pantalla completa tipo hummingxbi.com -->
+<div id="hx-nav" class="hx-nav" data-hx-nav>
+  <div class="hx-nav__bar">
+    <button type="button" id="hx-nav-toggle" class="hx-nav__logobtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="hx-menu" title="Menú">
+      <span class="hx-nav__logo"><img src="/assets/intro/hx-bird.webp" alt="" aria-hidden="true" width="40" height="40"/></span>
+    </button>
+    <span class="hx-nav__name">HummingX <span>BI</span></span>
+    <div class="hx-nav__links">
+      <span class="hx-nav__sep" aria-hidden="true"></span>
+      <a href="#" data-menu-jump="0" class="hx-nav__link">Inicio</a>
+      <a href="#" data-menu-jump="1" class="hx-nav__link">Consultoría</a>
+      <a href="#" data-menu-jump="2" class="hx-nav__link">Portafolio</a>
+      <a href="#" data-menu-jump="3" class="hx-nav__link">Afíliate</a>
+      <a href="#" data-menu-jump="last" class="hx-nav__link">Contacto</a>
+    </div>
+  </div>
+</div>
+
+<!-- Menú overlay numerado a pantalla completa, alineado a la izquierda (estilo hummingxbi.com) -->
+<div id="hx-menu" class="hx-menu" hidden>
+  <div class="hx-menu__scrim" data-menu-close></div>
+  <button type="button" class="hx-menu__close" data-menu-close aria-label="Cerrar menú">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <nav class="hx-menu__panel" aria-label="Navegación principal">
+    <a href="#" data-menu-jump="0" class="hx-menu__link"><span class="hx-menu__num">01</span><span class="hx-menu__text">Inicio</span></a>
+    <a href="nosotros.html" class="hx-menu__link"><span class="hx-menu__num">02</span><span class="hx-menu__text">Nosotros</span></a>
+    <a href="afiliate.html" class="hx-menu__link"><span class="hx-menu__num">03</span><span class="hx-menu__text">Afíliate</span></a>
+    <a href="https://portal.hummingxbi.com" target="_blank" rel="noopener noreferrer" class="hx-menu__link hx-menu__link--accent"><span class="hx-menu__num">04</span><span class="hx-menu__text">Portal de Clientes</span></a>
+    <a href="#" data-menu-jump="last" class="hx-menu__link"><span class="hx-menu__num">05</span><span class="hx-menu__text">Contacto</span></a>
+  </nav>
+</div>
+
+<div class="sp-hint" class="sp-hint--low">Haz scroll ↓ · o usa el menú de abajo</div>
+
+<div class="sp-stage">
+  <div class="sp-canvas" data-spatial-canvas>
+
+    <section class="sp-panel" data-panel data-col="0" data-row="0" data-url="hummingxbi.com" data-label="Inicio">
+      <div class="hx-hero relative w-full h-full flex flex-col items-center justify-center text-center px-8 overflow-hidden" data-hero>
+        <div class="hx-hero__grid" aria-hidden="true"></div>
+        <div class="hx-hero__glow hx-hero__glow--cyan" aria-hidden="true"></div>
+        <div class="hx-hero__glow hx-hero__glow--violet" aria-hidden="true"></div>
+        <div class="hx-hero__badge relative z-10 mb-7" data-hero-badge>
+          <img src="/assets/intro/hx-bird.webp" alt="HummingX" width="512" height="512" class="hx-hero__logo" data-hero-logo/>
+        </div>
+        <h1 class="hx-hero__title font-display text-5xl md:text-7xl 2xl:text-8xl font-bold relative z-10" data-hero-reveal>HummingX <span class="hx-neon-text">BI</span></h1>
+        <p class="hx-hero__tag font-editorial text-xs md:text-sm 2xl:text-base uppercase tracking-[0.3em] mt-4 relative z-10" data-hero-reveal>Consultoría e Ingeniería de Software</p>
+        <p class="text-lg md:text-xl 2xl:text-2xl text-white/80 mt-6 relative z-10" data-hero-reveal>Evoluciona tu negocio con <span class="hx-neon-text font-semibold">Software</span>.</p>
+      </div>
+    </section>
+
+    <section class="sp-panel" data-panel data-col="0" data-row="1" data-url="hummingxbi.com/consultoria" data-label="Consultoría">
+      <div class="w-full h-full flex flex-col items-center justify-center text-center text-on-surface px-5 sm:px-8 py-14">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-royal-blue mb-3">Especialización Tecnológica</span>
+        <h2 data-reveal class="font-display text-4xl md:text-5xl 2xl:text-6xl font-bold mt-1 mb-4">Arma tu <span class="italic text-primary">solución</span></h2>
+        <p class="text-on-surface-variant text-sm md:text-base leading-relaxed max-w-2xl">Software, datos y automatización a la medida de tu negocio.</p>
+        <div data-reveal class="hx-sol" data-sol-wrap aria-label="Soluciones que desarrollamos">
+          <div class="hx-sol__track" data-sol-track><article class="hx-sol__card"><span class="hx-sol__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 20h18"/><path d="M8 12h8"/></svg></span><h4 class="hx-sol__t">Puntos de venta</h4><p class="hx-sol__d">Cobro ágil, inventario y reportes en un solo flujo.</p></article><article class="hx-sol__card"><span class="hx-sol__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><h4 class="hx-sol__t">Landing pages</h4><p class="hx-sol__d">Sitios que convierten visitas en clientes.</p></article><article class="hx-sol__card"><span class="hx-sol__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><h4 class="hx-sol__t">Apps móviles</h4><p class="hx-sol__d">Experiencias nativas para iOS y Android.</p></article><article class="hx-sol__card"><span class="hx-sol__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><h4 class="hx-sol__t">Dashboards &amp; BI</h4><p class="hx-sol__d">Tus datos en tableros claros y accionables.</p></article><article class="hx-sol__card"><span class="hx-sol__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9z"/></svg></span><h4 class="hx-sol__t">Automatización con IA</h4><p class="hx-sol__d">Agentes y flujos que trabajan por ti.</p></article><article class="hx-sol__card"><span class="hx-sol__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span><h4 class="hx-sol__t">Digital Signage</h4><p class="hx-sol__d">Pantallas y menús dinámicos para tu local.</p></article><article class="hx-sol__card"><span class="hx-sol__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 0114 0"/><path d="M8 12a4 4 0 018 0"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><h4 class="hx-sol__t">NFC &amp; Lealtad</h4><p class="hx-sol__d">Puntos, recompensas y reseñas con un toque.</p></article><article class="hx-sol__card"><span class="hx-sol__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13 5l-2 14"/></svg></span><h4 class="hx-sol__t">Software a la medida</h4><p class="hx-sol__d">Sistemas integrales hechos para tu operación.</p></article></div>
+        </div>
+      </div>
+    
+    </section>
+
+    <section class="sp-panel" data-panel data-col="1" data-row="1" data-url="hummingxbi.com/portafolio" data-label="Portafolio">
+      <div class="w-full h-full flex flex-col items-center justify-center text-on-surface px-5 sm:px-8 pt-24 pb-14 overflow-hidden">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-royal-blue mb-2">Casos de Éxito</span>
+        <h2 class="font-display text-3xl md:text-5xl font-bold text-center mb-1">Portafolio</h2>
+        <p class="text-on-surface-variant text-sm mb-5 text-center">Proyectos en vivo y demos de referencia — así trabajamos.</p>
+        <div class="hx-marquee-wrap" data-hx-drag>
+          <div class="hx-marquee"><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="Edén"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>eden-ensaladas.com</span></div><div class="hx-winbody"><img src="/assets/portfolio/eden.png" alt="Edén" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="Repara Tu Maleta"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>reparatumaleta.com</span></div><div class="hx-winbody"><img src="/assets/portfolio/reparatumaleta.png" alt="Repara Tu Maleta" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="JM Nutriólogo"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>jm-nutriologo.com</span></div><div class="hx-winbody"><img src="/assets/portfolio/jm-nutriologo.png" alt="JM Nutriólogo" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="Soka Sushi"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>demo-soka-sushi.vercel.app</span></div><div class="hx-winbody"><img src="/assets/portfolio/soka-sushi.png" alt="Soka Sushi" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="Club Azulejo"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>club-azulejo-web.vercel.app</span></div><div class="hx-winbody"><img src="/assets/portfolio/club-azulejo.png" alt="Club Azulejo" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="SmoothMic"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>smoothmic.vercel.app</span></div><div class="hx-winbody"><img src="/assets/portfolio/smoothmic.png" alt="SmoothMic" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="Body Work Gym"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>gym-body-work-web.vercel.app</span></div><div class="hx-winbody"><img src="/assets/portfolio/gym-body-work.png" alt="Body Work Gym" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="IL Preciso Beauty"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>demo-preciso-beauty.vercel.app</span></div><div class="hx-winbody"><img src="/assets/portfolio/preciso-beauty.png" alt="IL Preciso Beauty" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="Edén" aria-hidden="true" tabindex="-1"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>eden-ensaladas.com</span></div><div class="hx-winbody"><img src="/assets/portfolio/eden.png" alt="Edén" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="Repara Tu Maleta" aria-hidden="true" tabindex="-1"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>reparatumaleta.com</span></div><div class="hx-winbody"><img src="/assets/portfolio/reparatumaleta.png" alt="Repara Tu Maleta" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="JM Nutriólogo" aria-hidden="true" tabindex="-1"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>jm-nutriologo.com</span></div><div class="hx-winbody"><img src="/assets/portfolio/jm-nutriologo.png" alt="JM Nutriólogo" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="Soka Sushi" aria-hidden="true" tabindex="-1"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>demo-soka-sushi.vercel.app</span></div><div class="hx-winbody"><img src="/assets/portfolio/soka-sushi.png" alt="Soka Sushi" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="Club Azulejo" aria-hidden="true" tabindex="-1"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>club-azulejo-web.vercel.app</span></div><div class="hx-winbody"><img src="/assets/portfolio/club-azulejo.png" alt="Club Azulejo" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="SmoothMic" aria-hidden="true" tabindex="-1"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>smoothmic.vercel.app</span></div><div class="hx-winbody"><img src="/assets/portfolio/smoothmic.png" alt="SmoothMic" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="Body Work Gym" aria-hidden="true" tabindex="-1"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>gym-body-work-web.vercel.app</span></div><div class="hx-winbody"><img src="/assets/portfolio/gym-body-work.png" alt="Body Work Gym" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a><a href="nosotros.html#portafolio" rel="noopener noreferrer" class="hx-pcard group" aria-label="IL Preciso Beauty" aria-hidden="true" tabindex="-1"><div class="hx-winframe"><div class="hx-winbar"><span class="hx-windot hx-windot--r"></span><span class="hx-windot hx-windot--y"></span><span class="hx-windot hx-windot--g"></span><span class="hx-winurl"><svg width="11" height="11" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" class="hx-winurl__ico"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Z"/></svg>demo-preciso-beauty.vercel.app</span></div><div class="hx-winbody"><img src="/assets/portfolio/preciso-beauty.png" alt="IL Preciso Beauty" loading="lazy" class="transition-transform duration-500 group-hover:scale-[1.03]"/></div></div></a></div>
+        </div>
+      </div>
+    
+    
+    </section>
+
+    <section class="sp-panel" data-panel data-col="1" data-row="0" data-url="hummingxbi.com/afiliate" data-label="Afíliate">
+      <div class="relative w-full px-5 sm:px-8 pt-24 pb-20 text-pure-white">
+        <div class="relative z-10 w-full max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+          <div data-reveal class="lg:sticky lg:top-24 self-start text-center lg:text-left">
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-glow">Ecosistema de Lealtad</span>
+            <h2 class="font-display text-3xl md:text-4xl 2xl:text-5xl font-bold mt-2 leading-tight">Afíliate a <span class="hx-neon-text">HummingX</span></h2>
+            <p class="font-display font-semibold text-lg md:text-2xl text-white/85 mt-2 tracking-wide">Recomienda. Gana. Crece.</p>
+            <p class="text-sm md:text-base text-white/60 max-w-md mt-4 mx-auto lg:mx-0 leading-relaxed">Recomienda empresas a HummingX. Si se vuelve proyecto, ganas Créditos HX para usar en nuestros servicios.</p>
+            <a href="afiliate.html" class="hx-aff-cta">Conoce el programa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="hx-aff-cards">
+            <div class="mb-1 text-center lg:text-left">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-glow/80">Dinámica del programa</span>
+              <h3 class="font-display font-bold text-xl md:text-2xl mt-1">¿Cómo funciona?</h3>
+            </div>
+            <article data-reveal class="hx-aff-card hx-aff-card--glass"><span class="hx-aff-card__num">01</span><div class="hx-aff-card__body"><h4 class="hx-aff-card__t">Desarrolla con nosotros</h4><p class="hx-aff-card__d">Con un proyecto activo, ya estás afiliado. Sin trámites extra.</p><span class="hx-aff-card__chip">Sin trámites</span></div></article><article data-reveal class="hx-aff-card hx-aff-card--teal"><span class="hx-aff-card__num">02</span><div class="hx-aff-card__body"><h4 class="hx-aff-card__t">Recomienda</h4><p class="hx-aff-card__d">Comparte HummingX con una empresa que lo necesite.</p><span class="hx-aff-card__chip">1 referido basta</span></div></article><article data-reveal class="hx-aff-card hx-aff-card--glass"><span class="hx-aff-card__num">03</span><div class="hx-aff-card__body"><h4 class="hx-aff-card__t">Nosotros hacemos el resto</h4><p class="hx-aff-card__d">Contactamos a la empresa y le damos seguimiento completo.</p><span class="hx-aff-card__chip">Cero esfuerzo</span></div></article><article data-reveal class="hx-aff-card hx-aff-card--teal"><span class="hx-aff-card__num">04</span><div class="hx-aff-card__body"><h4 class="hx-aff-card__t">Gana Créditos HX</h4><p class="hx-aff-card__d">Si la recomendación se vuelve proyecto, ganas Créditos HX.</p><span class="hx-aff-card__chip">Recompensa real</span></div></article><article data-reveal class="hx-aff-card hx-aff-card--glass"><span class="hx-aff-card__num">05</span><div class="hx-aff-card__body"><h4 class="hx-aff-card__t">Sigue creciendo</h4><p class="hx-aff-card__d">Úsalos en los servicios HummingX elegibles.</p><span class="hx-aff-card__chip">Reinvierte</span></div></article>
+            <p class="text-[11px] text-white/35 mt-1 leading-snug text-center lg:text-left">Según tu nivel, el servicio y las condiciones vigentes del programa.</p>
+          </div>
+        </div>
+      </div>
+    
+    </section>
+
+    <section class="sp-panel" data-panel data-col="2" data-row="0" data-nav="false" data-url="hummingxbi.com/preguntas" data-label="Preguntas">
+      <div class="w-full h-full flex flex-col items-center justify-center text-pure-white px-5 sm:px-8 pt-24 pb-14">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-glow mb-3">Certidumbre Total</span>
+        <h2 data-reveal class="font-display text-3xl md:text-5xl font-bold text-center mb-6">Preguntas Frecuentes</h2>
+        <div data-reveal class="max-w-5xl w-full space-y-2.5">
+          <details name="faq" class="hx-faq rounded-xl border border-white/10 bg-white/5 px-5 py-4"><summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-white"><span>¿Cómo se cotiza un proyecto en HummingX BI?</span><svg viewBox="0 0 24 24" class="hx-faq__chev w-4 h-4 shrink-0 text-white/40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="text-sm text-white/60 leading-relaxed mt-3">En una sesión de diagnóstico evaluamos integración, volumen e infraestructura. Cotizamos por hitos o capacidad dedicada, sin costos ocultos.</p></details>
+          <details name="faq" class="hx-faq rounded-xl border border-white/10 bg-white/5 px-5 py-4"><summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-white"><span>¿Trabajan con empresas medianas o solo grandes corporativos?</span><svg viewBox="0 0 24 24" class="hx-faq__chev w-4 h-4 shrink-0 text-white/40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="text-sm text-white/60 leading-relaxed mt-3">Sí: desde empresas medianas que automatizan su operación hasta corporativos que modernizan sus sistemas.</p></details>
+          <details name="faq" class="hx-faq rounded-xl border border-white/10 bg-white/5 px-5 py-4"><summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-white"><span>¿Pueden integrarse con nuestros sistemas y bases de datos actuales?</span><svg viewBox="0 0 24 24" class="hx-faq__chev w-4 h-4 shrink-0 text-white/40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="text-sm text-white/60 leading-relaxed mt-3">Es nuestra especialidad: conectamos ERPs (SAP, Oracle, NetSuite), CRMs (Salesforce, HubSpot), pagos y bases legacy sin frenar tu operación.</p></details>
+          <details name="faq" class="hx-faq rounded-xl border border-white/10 bg-white/5 px-5 py-4"><summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-white"><span>¿Cuánto tiempo toma desarrollar una solución típica?</span><svg viewBox="0 0 24 24" class="hx-faq__chev w-4 h-4 shrink-0 text-white/40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="text-sm text-white/60 leading-relaxed mt-3">Un MVP o automatización: 6 a 10 semanas. Sistemas integrales o BI: 3 a 5 meses, con entregas quincenales.</p></details>
+          <details name="faq" class="hx-faq rounded-xl border border-white/10 bg-white/5 px-5 py-4"><summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-white"><span>¿Ofrecen acompañamiento y soporte posterior al lanzamiento?</span><svg viewBox="0 0 24 24" class="hx-faq__chev w-4 h-4 shrink-0 text-white/40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="text-sm text-white/60 leading-relaxed mt-3">Sí. Soporte continuo con SLA, monitoreo preventivo y horas evolutivas para mejoras constantes.</p></details>
+          <div id="hx-faq-extra" class="space-y-2.5" hidden>
+          <details name="faq" class="hx-faq rounded-xl border border-white/10 bg-white/5 px-5 py-4"><summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-white"><span>¿Cómo protegen la seguridad y confidencialidad de nuestros datos?</span><svg viewBox="0 0 24 24" class="hx-faq__chev w-4 h-4 shrink-0 text-white/40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="text-sm text-white/60 leading-relaxed mt-3">Firmamos NDA desde el primer contacto. Ciframos datos en tránsito y en reposo, usamos accesos por roles y respaldos automáticos; tu información nunca se comparte con terceros.</p></details>
+          <details name="faq" class="hx-faq rounded-xl border border-white/10 bg-white/5 px-5 py-4"><summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-white"><span>¿Cómo medimos el impacto o el retorno de la inversión?</span><svg viewBox="0 0 24 24" class="hx-faq__chev w-4 h-4 shrink-0 text-white/40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="text-sm text-white/60 leading-relaxed mt-3">Definimos contigo indicadores claros desde el inicio —horas ahorradas, ventas, errores evitados— y los conectamos a un tablero de Business Intelligence para que midas el impacto en datos reales, no en promesas.</p></details>
+          <details name="faq" class="hx-faq rounded-xl border border-white/10 bg-white/5 px-5 py-4"><summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-white"><span>¿Cómo empieza un proyecto con HummingX BI?</span><svg viewBox="0 0 24 24" class="hx-faq__chev w-4 h-4 shrink-0 text-white/40" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p class="text-sm text-white/60 leading-relaxed mt-3">Con una sesión de diagnóstico sin costo: entendemos tu operación, definimos alcance y objetivos, y te entregamos una propuesta con hitos y tiempos antes de comprometerte a nada.</p></details>
+          </div>
+          <button type="button" id="hx-faq-toggle" aria-expanded="false" aria-controls="hx-faq-extra" class="mx-auto mt-2 flex items-center gap-2 text-sm font-semibold text-cyan-glow hover:text-white transition"><span data-faq-label>Ver más preguntas</span><svg viewBox="0 0 24 24" class="w-4 h-4 transition-transform" data-faq-chev fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    
+    </section>
+
+    <section class="sp-panel" data-panel data-col="2" data-row="1" data-scrolly data-url="hummingxbi.com/contacto" data-label="Contacto">
+      <div class="w-full h-full flex flex-col relative overflow-hidden">
+        <!-- El footer (selva) EMERGE del mismo fondo degradado continuo: se integra sin bloque ni costura -->
+        <div class="absolute inset-0 pointer-events-none hx-footer-bg"></div>
+        <div class="absolute inset-0 pointer-events-none hx-footer-fade"></div>
+        <div class="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center px-6 pt-20 pb-14">
+          <div data-reveal class="relative z-10 bg-white rounded-3xl shadow-[0_40px_90px_rgba(0,0,0,.55)] border border-white/70 px-8 py-12 md:px-16 md:py-16 max-w-2xl mx-auto text-center">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-royal-blue mb-4 inline-block">Diagnóstico sin costo</span>
+            <h2 class="font-display text-3xl md:text-5xl font-bold text-on-surface mb-4 leading-tight">¿Listo para evolucionar tu tecnología?</h2>
+            <p class="text-on-surface-variant max-w-lg mx-auto mb-8">Agenda una sesión con nuestros arquitectos. Evaluamos tus procesos y trazamos una ruta viable y escalable.</p>
+            <a href="https://wa.me/525575084267" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-glow to-royal-blue text-[#0b0b0e] font-display font-bold text-xs uppercase tracking-wider">Contáctanos <svg class="text-[18px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></a>
+          </div>
+        </div>
+        <footer class="relative z-10 w-full text-white/85 pt-20 pb-[250px]">
+          <div data-reveal class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10 flex flex-col gap-10">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-8">
+            <div class="col-span-2 md:col-span-1">
+              <div class="flex items-center gap-3 mb-3"><div class="w-12 h-12 rounded-xl bg-white border border-white/70 flex items-center justify-center shadow-[0_0_26px_rgba(255,255,255,.15)]"><img src="/assets/intro/hx-bird.webp" alt="HummingX" class="w-10 h-10 object-contain"/></div><span class="font-display font-bold text-pure-white text-base">HummingX <span class="text-cyan-glow">BI</span></span></div>
+              <p class="text-xs leading-relaxed text-white/50">Soluciones de software que convierten procesos complejos en sistemas simples, inteligentes y escalables.</p>
+              <div class="mt-3 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-cyan-glow/80"><svg class="text-[13px]" width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m346-60-76-130-151-31 17-147-96-112 96-111-17-147 151-31 76-131 134 62 134-62 77 131 150 31-17 147 96 111-96 112 17 147-150 31-77 130-134-62-134 62Zm27-79 107-45 110 45 67-100 117-30-12-119 81-92-81-94 12-119-117-28-69-100-108 45-110-45-67 100-117 28 12 119-81 94 81 92-12 121 117 28 70 100Zm107-341Zm-43 133 227-225-45-41-182 180-95-99-46 45 141 140Z"/></svg>Infraestructura Enterprise</div>
+            </div>
+            <div><h4 class="text-[11px] uppercase tracking-[0.15em] text-white/40 mb-3">Navegación</h4><ul class="space-y-1.5 text-xs"><li><a href="index.html" class="hover:text-cyan-glow transition-colors">Inicio</a></li><li><a href="nosotros.html" class="hover:text-cyan-glow transition-colors">Nosotros</a></li><li><a href="afiliate.html" class="hover:text-cyan-glow transition-colors">Afíliate</a></li></ul></div>
+            <div><h4 class="text-[11px] uppercase tracking-[0.15em] text-white/40 mb-3">Ecosistema</h4><ul class="space-y-1.5 text-xs"><li><a href="afiliate.html" class="hover:text-cyan-glow transition-colors">Programa Afíliate</a></li><li><a href="https://portal.hummingxbi.com" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-glow transition-colors">Portal Clientes</a></li></ul></div>
+            <div><h4 class="text-[11px] uppercase tracking-[0.15em] text-white/40 mb-3">Legal</h4><ul class="space-y-1.5 text-xs"><li><a href="aviso-de-privacidad.html" class="hover:text-cyan-glow transition-colors">Aviso de Privacidad</a></li><li><a href="terminos-y-condiciones.html" class="hover:text-cyan-glow transition-colors">Términos del Servicio</a></li></ul></div>
+            <div><h4 class="text-[11px] uppercase tracking-[0.15em] text-white/40 mb-3">Contacto</h4><p class="text-xs text-cyan-glow mb-1">hummingxbi@gmail.com</p><p class="text-[11px] text-white/50 mb-3">CDMX • Guadalajara • Global Delivery</p><div class="flex items-center gap-2"><a aria-label="Instagram" href="https://www.instagram.com/hummingx.bi/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all"><svg class="text-[16px]" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a aria-label="LinkedIn" href="https://www.linkedin.com/company/hummingx-bi/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all"><svg class="text-[16px]" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a><a aria-label="WhatsApp" href="https://wa.me/525575084267" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all"><svg class="text-[16px]" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a></div></div>
+          </div>
+            <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/40"><span>© 2026 HummingX BI. Todos los derechos reservados.</span><span class="text-cyan-glow/60">Ingeniería de Alta Precisión • Software Confiable</span></div>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<nav class="sp-nav" data-spatial-nav><a href="#" onclick="event.stopPropagation();window.__spatialJumpTo&&window.__spatialJumpTo(0);return false;" class="sp-nav__brand" aria-label="Inicio"><span class="sp-nav__logo"><img src="/assets/intro/hx-bird.webp" alt=""/></span><span class="sp-nav__brandtext">HummingX <span>BI</span></span></a><div class="sp-nav__current"><span class="sp-nav__dot"></span><span id="sp-nav-current">Inicio</span><svg viewBox="0 0 24 24" class="sp-nav__chev" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sp-nav__links" data-nav-links></div></nav>
+<div class="sp-scroll-spacer" data-spatial-spacer></div>
+
+<script>
+  /* Barra inferior compacta: refleja la sección activa en el indicador */
+  (function(){
+    var cur=document.getElementById('sp-nav-current');
+    var navEl=document.querySelector('.sp-nav');
+    if(!cur||!navEl)return;
+    function sync(){
+      var b=navEl.querySelectorAll('.sp-nav__links button');
+      for(var i=0;i<b.length;i++){ if(b[i].classList.contains('is-active')){ if(cur.textContent!==b[i].textContent) cur.textContent=b[i].textContent; break; } }
+    }
+    new MutationObserver(sync).observe(navEl,{subtree:true,attributes:true,childList:true,attributeFilter:['class']});
+    setTimeout(sync,700);
+    /* Tap: abre/cierra. Al elegir sección se cierra; la marca salta a Inicio sin togglear */
+    navEl.addEventListener('click',function(e){
+      if(e.target.closest('.sp-nav__brand'))return;
+      if(e.target.closest('.sp-nav__links')){ navEl.classList.remove('is-open'); return; }
+      navEl.classList.toggle('is-open');
+    });
+  })();
+  /* Esc o click afuera cierra el menú desplegado en táctil */
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var n=document.querySelector('.sp-nav'); n&&n.classList.remove('is-open'); } });
+  document.addEventListener('click',function(e){ var n=document.querySelector('.sp-nav'); if(n&&n.classList.contains('is-open')&&!n.contains(e.target)) n.classList.remove('is-open'); });
+  /* Navbar: el colibrí abre el overlay; los enlaces se expanden en línea (CSS hover/focus) */
+  (function(){
+    var nav=document.getElementById('hx-nav'), btn=document.getElementById('hx-nav-toggle'), menu=document.getElementById('hx-menu');
+    if(!nav||!btn||!menu)return;
+    function goTo(v){ var i=(v==='last')?(window.__spatialLast||0):parseInt(v,10); window.__spatialJumpTo&&window.__spatialJumpTo(i); }
+    function open(){ menu.hidden=false; requestAnimationFrame(function(){ menu.classList.add('is-open'); }); btn.setAttribute('aria-expanded','true'); }
+    function close(){ menu.classList.remove('is-open'); btn.setAttribute('aria-expanded','false'); setTimeout(function(){ if(!menu.classList.contains('is-open')) menu.hidden=true; },320); }
+    btn.addEventListener('click',function(e){ e.stopPropagation(); menu.hidden?open():close(); });
+    menu.addEventListener('click',function(e){
+      var jump=e.target.closest('[data-menu-jump]');
+      if(jump){ e.preventDefault(); goTo(jump.getAttribute('data-menu-jump')); close(); return; }
+      if(e.target.closest('[data-menu-close]')){ close(); return; }
+      if(e.target.closest('a')){ close(); }
+    });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!menu.hidden) close(); });
+    /* enlaces horizontales rápidos */
+    nav.querySelector('.hx-nav__links').addEventListener('click',function(e){
+      var jump=e.target.closest('[data-menu-jump]');
+      if(jump){ e.preventDefault(); goTo(jump.getAttribute('data-menu-jump')); if(document.activeElement&&document.activeElement.blur)document.activeElement.blur(); }
+    });
+  })();
+  /* Salto a sección por hash (#s0..#s4, #slast) al llegar desde otra página */
+  (function(){
+    var m=(location.hash||'').match(/^#s(\d+|last)$/);
+    if(!m)return;
+    var v=m[1]; var tries=0;
+    (function tryJump(){
+      if(window.__spatialJumpTo){ var i=(v==='last')?(window.__spatialLast||0):parseInt(v,10); window.__spatialJumpTo(i); return; }
+      if(tries++<40) setTimeout(tryJump,100);
+    })();
+  })();
+  /* Portafolio: coverflow 3D INTERACTIVO — auto-scroll + arrastre + rueda horizontal */
+  (function(){
+    var wrap=document.querySelector('.hx-marquee-wrap');
+    if(!wrap)return;
+    var track=wrap.querySelector('.hx-marquee');
+    var cards=[].slice.call(wrap.querySelectorAll('.hx-pcard'));
+    if(!track||!cards.length)return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches) return; /* scroll nativo por CSS */
+    var MAXANGLE=34, DEPTH=190, SCALEK=0.18, MINSCALE=0.74, CLAMP=2.4, AUTO=-1.2;
+    track.style.animation='none'; track.style.willChange='transform';
+    var pos=0, half=1, dragging=false, startX=0, startPos=0, lastX=0, vel=0, moved=false, hover=false;
+    function measure(){ half=track.scrollWidth/2 || 1; }
+    measure();
+    pos = wrap.clientWidth/2 - (cards[0].offsetLeft + cards[0].offsetWidth/2);
+    window.addEventListener('resize',measure);
+    function wrapPos(){ if(half>0){ while(pos<=-half) pos+=half; while(pos>0) pos-=half; } }
+    function render(){
+      wrapPos();
+      track.style.transform='translateX('+pos.toFixed(1)+'px)';
+      var W=wrap.clientWidth, center=W/2, h=W/2||1;
+      for(var i=0;i<cards.length;i++){
+        var c=cards[i];
+        var off=((pos + c.offsetLeft + c.offsetWidth/2) - center)/h;
+        if(off<-CLAMP)off=-CLAMP; else if(off>CLAMP)off=CLAMP;
+        var a=Math.abs(off);
+        var ry=-off*MAXANGLE, tz=-a*DEPTH, sc=Math.max(MINSCALE,1-a*SCALEK);
+        c.style.transform='perspective(1600px) rotateY('+ry.toFixed(1)+'deg) translateZ('+tz.toFixed(0)+'px) scale('+sc.toFixed(3)+')';
+        c.style.zIndex=String(1000-Math.round(a*100));
+        c.style.opacity=(a>1.8?Math.max(0,(CLAMP-a)/(CLAMP-1.8)):1).toFixed(2);
+      }
+    }
+    var DWELL=1100, CAPTURE=90, mode='drift', dwellUntil=0, lastIdx=-1;
+    function nearestCenter(){ var center=wrap.clientWidth/2, best=1e9, bi=-1; for(var i=0;i<cards.length;i++){ var cc=pos+cards[i].offsetLeft+cards[i].offsetWidth/2, d=cc-center; if(Math.abs(d)<Math.abs(best)){best=d;bi=i;} } return {off:best,idx:bi}; }
+    function tick(){
+      var now=(window.performance&&performance.now())||Date.now();
+      if(!dragging){
+        if(Math.abs(vel)>0.05){ pos+=vel; vel*=0.93; mode='drift'; lastIdx=-1; } /* inercia del arrastre */
+        else if(mode==='dwell'){ if(now>=dwellUntil) mode='drift'; }             /* pausa en el centro */
+        else if(mode==='settle'){ var n=nearestCenter(); if(Math.abs(n.off)<0.6){ pos-=n.off; mode='dwell'; dwellUntil=now+DWELL; lastIdx=n.idx; } else { pos-=n.off*0.18; } } /* desliza suave al centro exacto */
+        else { var nc=nearestCenter(); if(nc.idx!==lastIdx && Math.abs(nc.off)<=CAPTURE){ mode='settle'; } else { pos+=AUTO; } } /* deslizamiento continuo hasta enganchar la siguiente */
+      }
+      render();
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    wrap.addEventListener('mouseenter',function(){hover=true;});
+    wrap.addEventListener('mouseleave',function(){hover=false;});
+    wrap.addEventListener('pointerdown',function(e){ dragging=true; moved=false; startX=e.clientX; lastX=e.clientX; startPos=pos; vel=0; try{wrap.setPointerCapture(e.pointerId);}catch(_){} wrap.classList.add('is-grabbing'); });
+    wrap.addEventListener('pointermove',function(e){ if(!dragging)return; var dx=e.clientX-startX; if(Math.abs(dx)>4)moved=true; pos=startPos+dx; vel=e.clientX-lastX; lastX=e.clientX; });
+    function endDrag(){ if(!dragging)return; dragging=false; vel=0; wrap.classList.remove('is-grabbing'); }
+    wrap.addEventListener('pointerup',endDrag);
+    wrap.addEventListener('pointercancel',endDrag);
+    cards.forEach(function(a){ a.addEventListener('click',function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); } }); a.addEventListener('dragstart',function(e){ e.preventDefault(); }); });
+    wrap.addEventListener('wheel',function(e){ if(Math.abs(e.deltaX)>2){ pos-=e.deltaX; vel=0; e.preventDefault(); } },{passive:false});
+  })();
+  /* Preguntas frecuentes: mostrar 5 y desplegar el resto con "Ver más" */
+  (function(){
+    var btn=document.getElementById('hx-faq-toggle'), extra=document.getElementById('hx-faq-extra');
+    if(!btn||!extra)return;
+    var label=btn.querySelector('[data-faq-label]'), chev=btn.querySelector('[data-faq-chev]');
+    btn.addEventListener('click',function(){
+      var open=extra.hasAttribute('hidden');
+      if(open){ extra.removeAttribute('hidden'); } else { extra.setAttribute('hidden',''); }
+      btn.setAttribute('aria-expanded', open?'true':'false');
+      if(label) label.textContent = open?'Ver menos':'Ver más preguntas';
+      if(chev) chev.style.transform = open?'rotate(180deg)':'';
+    });
+  })();
+</script>
+<script type="module" src="/src/js/spatial.js"></script>
+</body></html>

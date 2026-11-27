@@ -1,0 +1,75 @@
+/* ================================================================
+   Intro de carga — el colibrí aparece en la oscuridad, da una vuelta,
+   pasa frente a la cámara (revela la página) y se acomoda como logo.
+   Lógica en src/js/intro.js. El colibrí (.hx-bird) vive en src/css/bird.css.
+   ================================================================ */
+.hx-intro {
+  --intro-black: #050507;
+  --intro-neon-cyan: #00E5FF;
+  --intro-violet: #8B3DFF;
+
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  display: none;
+  pointer-events: none;
+  contain: layout paint;
+}
+html.hx-intro-pending .hx-intro { display: block; }
+
+/* Fondo oscuro con un poco de ambiente; se retira cuando el colibrí
+   tapa la toma y deja ver la página real. */
+.hx-intro__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(45% 40% at 50% 48%, rgba(0, 229, 255, .07), transparent 70%),
+    radial-gradient(60% 50% at 30% 80%, rgba(139, 61, 255, .08), transparent 70%),
+    var(--intro-black);
+  will-change: opacity;
+}
+
+/* Destello al aparecer */
+.hx-intro__ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: 9999px;
+  border: 2px solid rgba(0, 229, 255, .7);
+  box-shadow: 0 0 24px rgba(0, 229, 255, .55), inset 0 0 24px rgba(0, 229, 255, .35);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ── Saltar ─────────────────────────────────────────────────────── */
+.hx-intro__skip {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 5;
+  padding: .55rem 1.1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 229, 255, .35);
+  background: rgba(5, 5, 7, .6);
+  color: rgba(255, 255, 255, .75);
+  font: 600 .72rem/1 'Inter Variable', Inter, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color .2s, border-color .2s, box-shadow .2s;
+}
+.hx-intro__skip:hover,
+.hx-intro__skip:focus-visible {
+  color: var(--intro-neon-cyan);
+  border-color: var(--intro-neon-cyan);
+  box-shadow: 0 0 16px rgba(0, 229, 255, .45);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-intro { display: none !important; }
+}

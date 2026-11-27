@@ -1,0 +1,149 @@
+/* ================================================================
+   Hero — negro profundo + acentos neón (paleta HummingX)
+   El colibrí descansa sobre un círculo blanco con aro neón.
+   ================================================================ */
+:root {
+  --hx-black: #050507;
+  --hx-neon-cyan: #00E5FF;
+  --hx-cyan: #00C4CC;
+  --hx-neon-violet: #8B3DFF;
+  --hx-royal: #0A58A3;
+  --hx-white: #FFFFFF;
+}
+
+/* Hero en color SÓLIDO (azul oscuro). Sin degradado interno: el degradado de la
+   landing arranca hasta la sección de Consultoría. */
+.hx-hero {
+  background:
+    radial-gradient(110% 80% at 50% -8%, rgba(10, 88, 163, .16), transparent 58%),
+    #0b1120;
+}
+
+/* Rejilla técnica sutil (plana, sin neón) — textura discreta de fondo */
+.hx-hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px);
+  background-size: 76px 76px;
+  -webkit-mask-image: radial-gradient(95% 75% at 50% 42%, #000 15%, transparent 78%);
+  mask-image: radial-gradient(95% 75% at 50% 42%, #000 15%, transparent 78%);
+  pointer-events: none;
+}
+
+.hx-hero__glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 9999px;
+  filter: blur(170px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.hx-hero__glow--cyan { top: -180px; right: -150px; background: rgba(0, 196, 204, .13); animation: hx-glow-a 24s ease-in-out infinite; }
+.hx-hero__glow--violet { bottom: -200px; left: -170px; background: rgba(10, 88, 163, .14); animation: hx-glow-b 30s ease-in-out infinite; }
+@keyframes hx-glow-a {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: .85; }
+  50% { transform: translate(-46px, 38px) scale(1.14); opacity: 1; }
+}
+@keyframes hx-glow-b {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: .8; }
+  50% { transform: translate(54px, -34px) scale(1.16); opacity: 1; }
+}
+/* Aurora muy sutil para dar profundidad (no satura: baja opacidad + screen) */
+.hx-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 30% at 22% 28%, rgba(0, 196, 204, .07), transparent 70%),
+    radial-gradient(40% 32% at 80% 72%, rgba(139, 61, 255, .055), transparent 72%);
+  mix-blend-mode: screen;
+  animation: hx-aurora 28s ease-in-out infinite;
+}
+@keyframes hx-aurora {
+  0%, 100% { transform: translate(0, 0); opacity: .9; }
+  50% { transform: translate(2%, -1.5%); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-hero__glow, .hx-hero::after { animation: none; }
+}
+
+/* Círculo blanco con aro neón detrás del colibrí */
+.hx-hero__badge {
+  --badge-s: 1;
+  --badge-o: 1;
+  position: relative;
+  width: 9.5rem;
+  height: 9.5rem;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+}
+.hx-hero__badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--hx-white);
+  box-shadow:
+    0 0 0 1px rgba(0, 196, 204, .35),
+    0 18px 50px rgba(0, 0, 0, .55);
+  transform: scale(var(--badge-s));
+  opacity: var(--badge-o);
+}
+.hx-hero__logo {
+  position: relative;
+  width: 8.5rem;
+  height: 8.5rem;
+  object-fit: contain;
+  display: block;
+}
+
+.hx-hero__title {
+  color: var(--hx-white);
+}
+.hx-hero__tag {
+  color: var(--hx-cyan);
+}
+.hx-neon-text {
+  color: var(--hx-cyan);
+}
+
+@media (min-width: 768px) {
+  .hx-hero__badge { width: 11rem; height: 11rem; }
+  .hx-hero__logo { width: 10rem; height: 10rem; }
+}
+/* Tamaño del logo por breakpoint (cortes de Tailwind) */
+@media (min-width: 1280px) {
+  .hx-hero__badge { width: 12rem; height: 12rem; }
+  .hx-hero__logo { width: 11rem; height: 11rem; }
+}
+@media (min-width: 1536px) {
+  .hx-hero__badge { width: 14.5rem; height: 14.5rem; }
+  .hx-hero__logo { width: 13.25rem; height: 13.25rem; }
+}
+/* Celular acostado: poco alto → todo más compacto para que quepa */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hx-hero__badge { width: 6.5rem; height: 6.5rem; margin-bottom: 1rem; }
+  .hx-hero__logo { width: 6rem; height: 6rem; }
+  .hx-hero__title { font-size: 2.5rem; line-height: 1.1; }
+  .hx-hero__tag { margin-top: .5rem; }
+  .hx-hero [data-hero-reveal]:last-child { margin-top: .75rem; font-size: 1rem; }
+}
+
+/* Estado previo a la intro: el contenido espera a que el colibrí aterrice */
+html.hx-intro-pending [data-hero-reveal],
+html.hx-intro-pending [data-hero-logo] { opacity: 0; }
+html.hx-intro-pending [data-hero-badge] { --badge-s: 0; --badge-o: 0; }
+html.hx-intro-pending .sp-nav,
+html.hx-intro-pending #hx-nav,
+html.hx-intro-pending .sp-hint { opacity: 0; pointer-events: none; }
+html.hx-intro-pending,
+html.hx-intro-pending body { overflow: hidden !important; }
+
+/* Durante la intro la página real no se pinta (ahorra GPU); se revela
+   justo antes del relevo, mientras el colibrí tapa la toma. */
+html.hx-intro-pending:not(.hx-intro-reveal) .sp-stage { visibility: hidden; }

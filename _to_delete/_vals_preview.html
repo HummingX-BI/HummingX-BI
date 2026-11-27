@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><style>*{margin:0;box-sizing:border-box;font-family:"Plus Jakarta Sans",system-ui,sans-serif}:root{--color-cyan-glow:#00C4CC;--font-mono:"Space Grotesk",ui-monospace,monospace}body{background:linear-gradient(180deg,#0e1526 0%,#0b0e18 55%,#0b0b0e 100%);min-height:100vh}.font-display{font-family:"Plus Jakarta Sans",sans-serif}/* ── Valores: layout editorial 2 columnas · modo oscuro (GSAP + ScrollTrigger) ── */
+.hx-vals{position:relative;width:100%;}
+.hx-vals::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(55% 45% at 80% 28%,rgba(0,196,204,.09),transparent 70%);}
+.hx-vals__inner{position:relative;z-index:1;max-width:72rem;margin:0 auto;display:grid;
+  grid-template-columns:1fr;gap:clamp(2rem,5vw,3rem);
+  padding:clamp(3.5rem,8vh,6.5rem) clamp(1.25rem,5vw,2.5rem);}
+@media (min-width:1024px){
+  .hx-vals__inner{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(3rem,6vw,6rem);}
+  .hx-vals__aside{position:sticky;top:clamp(5rem,20vh,8rem);align-self:start;}
+}
+
+/* Columna izquierda (sticky) */
+.hx-vals__kicker{display:inline-block;font-family:var(--font-mono,'Space Grotesk',monospace);
+  font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--color-cyan-glow,#00C4CC);}
+.hx-vals__title{font-weight:800;font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.05;letter-spacing:-.01em;
+  color:#fff;margin:1rem 0 0;}
+.hx-vals__title span{background:linear-gradient(90deg,#00E5FF,#00C4CC);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hx-vals__intro{margin:1.1rem 0 0;max-width:34ch;font-size:.95rem;line-height:1.6;color:rgba(255,255,255,.6);}
+.hx-vals__meter{display:flex;align-items:baseline;gap:.4rem;margin-top:2rem;
+  font-family:var(--font-mono,'Space Grotesk',monospace);line-height:1;}
+.hx-vals__index{font-size:clamp(2.6rem,4vw,3.4rem);font-weight:700;color:#fff;font-variant-numeric:tabular-nums;}
+.hx-vals__sep{font-size:1.5rem;color:rgba(255,255,255,.3);}
+.hx-vals__total{font-size:1.5rem;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums;}
+.hx-vals__rail{position:relative;margin-top:1.15rem;width:clamp(6rem,32%,11rem);height:2px;
+  background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;}
+.hx-vals__rail-fill{position:absolute;inset:0;transform-origin:left center;transform:scaleX(.2);
+  background:linear-gradient(90deg,#00E5FF,#00C4CC);border-radius:2px;
+  transition:transform .55s cubic-bezier(.16,1,.3,1);}
+.hx-vals__active-label{display:block;margin-top:.95rem;font-size:.82rem;letter-spacing:.04em;color:rgba(255,255,255,.75);}
+
+/* Columna derecha (bloques) */
+.hx-vals__list{list-style:none;margin:0;padding:0;}
+.hx-vals__item{position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(1rem,2.2vw,1.9rem);
+  padding:clamp(1.7rem,3.4vh,2.6rem) 0 clamp(1.7rem,3.4vh,2.6rem) clamp(1.1rem,2vw,1.6rem);
+  border-left:1px solid rgba(255,255,255,.1);
+  transition:border-color .45s ease,transform .45s cubic-bezier(.16,1,.3,1);}
+.hx-vals__item::before{content:'';position:absolute;left:-1px;top:50%;width:2px;height:0;
+  transform:translateY(-50%);background:linear-gradient(180deg,#00E5FF,#00C4CC);
+  box-shadow:0 0 18px rgba(0,196,204,.7);transition:height .45s cubic-bezier(.16,1,.3,1);}
+.hx-vals__item.is-active::before{height:72%;}
+.hx-vals__item.is-active{border-left-color:rgba(0,196,204,.35);}
+.hx-vals__item.is-hover{transform:translateX(4px);}
+.hx-vals__num{font-family:var(--font-mono,'Space Grotesk',monospace);font-size:.95rem;font-weight:600;
+  color:rgba(255,255,255,.34);padding-top:.3rem;font-variant-numeric:tabular-nums;transition:color .4s ease;}
+.hx-vals__item.is-active .hx-vals__num{color:var(--color-cyan-glow,#00C4CC);}
+.hx-vals__name{font-weight:700;font-size:clamp(1.25rem,2.1vw,1.6rem);line-height:1.15;
+  color:rgba(255,255,255,.62);margin:0;transition:color .4s ease;}
+.hx-vals__item.is-active .hx-vals__name{color:#fff;}
+.hx-vals__key{margin:.5rem 0 0;font-size:1rem;font-weight:600;color:rgba(255,255,255,.5);transition:color .4s ease;}
+.hx-vals__item.is-active .hx-vals__key{color:var(--color-cyan-glow,#00C4CC);}
+.hx-vals__eng{margin:.5rem 0 0;max-width:46ch;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,.42);transition:color .4s ease;}
+.hx-vals__item.is-active .hx-vals__eng{color:rgba(255,255,255,.66);}
+.hx-vals__line{position:absolute;left:0;right:0;bottom:0;height:1px;transform:scaleX(0);transform-origin:left center;
+  background:linear-gradient(90deg,rgba(0,196,204,.55),rgba(255,255,255,.05));}
+.hx-vals__item:last-child .hx-vals__line{display:none;}
+@media (prefers-reduced-motion:reduce){.hx-vals__rail-fill{transition:none;}}
+
+</style></head><body><div class="hx-vals" data-hx-values>
+        <div class="hx-vals__inner">
+          <aside class="hx-vals__aside" data-vals-aside>
+            <span class="hx-vals__kicker">Cultura de Excelencia</span>
+            <h2 class="hx-vals__title font-display">Valores que rigen nuestra <span>ingeniería</span></h2>
+            <p class="hx-vals__intro">Principios no negociables que aplicamos en cada línea de código, cada decisión de arquitectura y cada entrega.</p>
+            <div class="hx-vals__meter"><span class="hx-vals__index" data-vals-index>01</span><span class="hx-vals__sep">/</span><span class="hx-vals__total">05</span></div>
+            <div class="hx-vals__rail"><span class="hx-vals__rail-fill" data-vals-rail></span></div>
+            <span class="hx-vals__active-label" data-vals-label>Transparencia</span>
+          </aside>
+          <ol class="hx-vals__list" data-vals-list><li class="hx-vals__item" data-vals-item data-i="0"><span class="hx-vals__num">01</span><div class="hx-vals__body"><h3 class="hx-vals__name font-display">Transparencia</h3><p class="hx-vals__key">Cero cajas negras.</p><p class="hx-vals__eng">Acceso al repositorio, commits y decisiones de arquitectura documentadas desde el primer día.</p></div><span class="hx-vals__line" data-vals-line></span></li><li class="hx-vals__item is-active" data-vals-item data-i="1"><span class="hx-vals__num">02</span><div class="hx-vals__body"><h3 class="hx-vals__name font-display">Calidad de Código</h3><p class="hx-vals__key">Desacoplado y testeado.</p><p class="hx-vals__eng">Capas independientes, pruebas automatizadas y CI que frena lo que no cumple el estándar.</p></div><span class="hx-vals__line" data-vals-line></span></li><li class="hx-vals__item" data-vals-item data-i="2"><span class="hx-vals__num">03</span><div class="hx-vals__body"><h3 class="hx-vals__name font-display">Cercanía</h3><p class="hx-vals__key">Ingenieros senior contigo.</p><p class="hx-vals__eng">Hablas directo con quien escribe el código; sin intermediarios ni teléfono descompuesto.</p></div><span class="hx-vals__line" data-vals-line></span></li><li class="hx-vals__item" data-vals-item data-i="3"><span class="hx-vals__num">04</span><div class="hx-vals__body"><h3 class="hx-vals__name font-display">Innovación con ROI</h3><p class="hx-vals__key">Solo si hay retorno.</p><p class="hx-vals__eng">Adoptamos nueva tecnología cuando mueve una métrica del negocio, no por tendencia.</p></div><span class="hx-vals__line" data-vals-line></span></li><li class="hx-vals__item" data-vals-item data-i="4"><span class="hx-vals__num">05</span><div class="hx-vals__body"><h3 class="hx-vals__name font-display">Largo Plazo</h3><p class="hx-vals__key">Alianza continua.</p><p class="hx-vals__eng">Monitoreo, mantenimiento y evolución del sistema mucho después del lanzamiento.</p></div><span class="hx-vals__line" data-vals-line></span></li></ol>
+        </div>
+      </div></body></html>

@@ -2,3 +2,4 @@
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/cinzel';
 import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';

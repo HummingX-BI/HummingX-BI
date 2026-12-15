@@ -163,3 +163,6 @@ También se revisó:
   La página /socios/ sigue existiendo con los mismos pasos y niveles.
 - [ ] **Vista previa de #contacto:** usa datos ficticios ("Laura de Jugos La Huerta")
       que se reemplazan al escribir. Confirmar que el cliente está de acuerdo.
+- Pantalla de entrada (~1.5 s): el colibrí entra volando, se revela el nombre, se
+  llena la barra de cuatro colores y la pantalla sube como telón. Solo aparece en la
+  primera visita de la sesión (`sessionStorage`) y nunca con movimiento reducido.

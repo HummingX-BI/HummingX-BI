@@ -4,7 +4,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <script>document.documentElement.classList.add('js');</script>
+  <!-- "js" activa la versión con JavaScript; "intro-seen" evita repetir la pantalla de entrada en la misma sesión -->
+  <script>(function (d) { d.classList.add('js'); try { if (sessionStorage.getItem('hx-intro')) d.classList.add('intro-seen'); else sessionStorage.setItem('hx-intro', '1'); } catch (e) {} })(document.documentElement);</script>
   {{hx:head}}
   <link rel="stylesheet" href="/src/css/main.css" />
 </head>

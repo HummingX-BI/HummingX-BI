@@ -9,7 +9,9 @@
  */
 import { gsap, onMotion, SplitText } from '../utils/motion.js';
 
-const INTRO_DELAY = 0.75; // coincide con .intro (src/css/components/intro.css)
+// Coincide con el telón de .intro (src/css/components/intro.css); sin pantalla
+// de entrada (ya vista en esta sesión) la entrada del hero arranca de inmediato.
+const INTRO_DELAY = document.documentElement.classList.contains('intro-seen') ? 0 : 1.15;
 
 export const HeroModule = {
   init() {

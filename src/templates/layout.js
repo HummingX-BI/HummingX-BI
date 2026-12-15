@@ -56,10 +56,12 @@ export function head(c, { title, description, path = '/' } = {}) {
  * Solo CSS (se desvanece sola, sin JS); no aparece con movimiento reducido.
  */
 export function introScreen(c) {
+  const segments = ['teal', 'blue', 'green', 'ruby'].map((t) => `<span class="intro__seg intro__seg--${t}"></span>`).join('');
   return `<div class="intro" aria-hidden="true">
   <div class="intro__mark">
-    ${logoImg({ size: 72, className: 'intro__bird' })}
+    <span class="intro__flight">${logoImg({ size: 80, className: 'intro__bird', priority: true })}</span>
     <span class="intro__name">${esc(c.intro.label)}</span>
+    <span class="intro__bar">${segments}</span>
   </div>
 </div>`;
 }

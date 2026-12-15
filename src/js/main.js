@@ -6,6 +6,7 @@
  * ================================================================
  */
 import { BlockersModule } from './modules/blockers.js';
+import { CasesModule } from './modules/cases.js';
 import { HeroModule } from './modules/hero.js';
 import { NavbarModule } from './modules/navbar.js';
 import { ProblemModule } from './modules/problem.js';
@@ -27,6 +28,7 @@ const MODULES = [
   BlockersModule,
   ServicesModule,
   TrustModule,
+  CasesModule,
 ];
 
 MODULES.forEach((module) => module.init());

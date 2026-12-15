@@ -7,7 +7,7 @@ export function testimonials(c) {
   const total = t.items.length;
   const slides = t.items
     .map(
-      (item, i) => `<li class="testimonial" id="testimonio-${i + 1}" role="group" aria-roledescription="testimonio"
+      (item, i) => `<div class="testimonial" id="testimonio-${i + 1}" role="group" aria-roledescription="testimonio"
         aria-label="${esc(fill(t.slideLabel, { n: i + 1, total }))}" data-testimonial>
         <figure class="testimonial__figure">
           <blockquote class="testimonial__quote">
@@ -22,7 +22,7 @@ export function testimonials(c) {
             </span>
           </figcaption>
         </figure>
-      </li>`
+      </div>`
     )
     .join('\n');
   const dots = t.items
@@ -38,9 +38,9 @@ export function testimonials(c) {
   <div class="container">
     <h2 class="type-h2 testimonials__title" id="testimonials-title">${accentText(t.headline)}</h2>
     <div class="testimonials__carousel" role="region" aria-roledescription="carrusel" aria-label="${esc(t.regionLabel)}">
-      <ul class="testimonials__track" data-testimonials-track tabindex="0">
+      <div class="testimonials__track" data-testimonials-track tabindex="0">
 ${slides}
-      </ul>
+      </div>
       <div class="testimonials__dots">${dots}</div>
     </div>
   </div>

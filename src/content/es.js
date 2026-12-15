@@ -11,7 +11,7 @@
  * Reglas (docs/landing-brief.md):
  *  - Nada inventado. Cifras, testimonios y logos: solo reales.
  *  - Lo que falte va como "[PENDIENTE: ...]" (lista en docs/pendientes.md).
- *  - InariMex es confidencial y no aparece.
+ *  - El cliente confidencial no aparece en ningún lado.
  *  - En la landing no se usan "recomienda", "recomendaciones", "refiere"
  *    ni "gana créditos".
  *
@@ -64,7 +64,7 @@ const NEEDS = [
   },
 ];
 
-/* Clientes autorizados por contrato (InariMex NO aparece). */
+/* Clientes autorizados por contrato (el cliente confidencial NO aparece). */
 const CLIENT_LOGOS = [
   { name: 'Edén', src: null },
   { name: 'Tlapalería Pirámide', src: null },

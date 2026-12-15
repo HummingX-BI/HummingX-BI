@@ -401,7 +401,7 @@ const es = {
         name: 'Servicios',
         icon: 'pin',
         tone: 'green',
-        detail: 'Apareces en Google cuando te buscan en tu zona y los clientes te escriben directo por WhatsApp.',
+        detail: 'Página con botón para cotizar por WhatsApp, llamada directa y fotos de antes y después.',
       },
     ],
     otherIndustry: { title: '¿Tu industria no está aquí?', detail: 'Cuéntanos cómo trabajas hoy.', href: '#contacto' },
@@ -524,9 +524,22 @@ const es = {
         tone: 'blue',
         logo: LOGO.maleta,
         fit: 'un taller o servicio local.',
-        headline: 'Apareces en Google cuando te buscan en tu zona y los clientes te escriben directo por WhatsApp.',
-        canDo: ['Aparecer en Google cuando te buscan en tu zona.', 'Que los clientes te escriban directo por WhatsApp.'],
-        tech: '[PENDIENTE: detalle técnico]',
+        // Sin "apareces en Google": no se pudo confirmar (revisión del 15/12/2026).
+        headline: 'Tus clientes cotizan por WhatsApp desde tu página y ven tu trabajo antes de llamarte.',
+        canDo: [
+          'Que cada cliente cotice su reparación por WhatsApp.',
+          'Mostrar tu trabajo con fotos de antes y después.',
+        ],
+        // Confirmado en el sitio en producción y en su código (15/12/2026).
+        tech: [
+          'Sitio web con dominio propio',
+          'Botón para cotizar cada tipo de reparación',
+          'Llamada directa al taller',
+          'Galería interactiva de antes y después',
+          'Video animado de la marca',
+          'Ubicación del taller en Google Maps',
+          'Perfiles de Facebook y TikTok',
+        ],
         // Dato del negocio del cliente (no es un resultado nuestro).
         result: { value: 'Más de 10,000', label: 'maletas reparadas.', kind: 'client' },
         // Capturas del sitio público reparatumaleta.com (15/12/2026).

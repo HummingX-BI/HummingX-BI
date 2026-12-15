@@ -205,3 +205,16 @@ También se revisó:
 - JM Nutriólogo: 3 capturas con datos de demostración (agenda del paciente,
   calendario de las dos sedes y recap InBody).
 - Servicios: se quedaron como estaban (paneles con maqueta).
+
+## Repara tu Maleta (15/12/2026)
+
+- "Lo que construimos": 7 piezas confirmadas por el agente en el sitio en producción
+  (commit `6fe6da2`).
+- Se quitó "Apareces en Google cuando te buscan en tu zona" del caso y de la industria
+  "Servicios": no se pudo confirmar (el sitio no salió en la búsqueda y la ficha de Google
+  de esa dirección sigue como "La Valija", con otro teléfono).
+- [ ] Si la ficha de Google se publica con el nombre de Repara tu Maleta, se puede volver a
+      decir.
+- [ ] Confirmar si Instagram (@reparatumaleta) está activo para decir "Facebook, Instagram
+      y TikTok".
+

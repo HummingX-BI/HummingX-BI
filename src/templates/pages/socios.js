@@ -40,7 +40,7 @@ ${how}
   <div class="container">
     <h2 class="type-h3" id="socios-tiers-title">${esc(p.tiersTitle)}</h2>
     <ul class="tiers">
-${partnerTiers(p.tiers, { withLevel: true })}
+${partnerTiers(p.tiers, p.tierText, { withLevel: true })}
     </ul>
     <p class="type-support socios-tiers__conditions">${esc(p.conditions)}</p>
   </div>

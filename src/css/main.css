@@ -37,6 +37,7 @@
 @import './components/tiles.css';
 @import './components/tiers.css';
 @import './components/ladder.css';
+@import './components/tier-info.css';
 @import './components/wa-float.css';
 
 /* ── Sections ─────────────────────────────────────────────────── */

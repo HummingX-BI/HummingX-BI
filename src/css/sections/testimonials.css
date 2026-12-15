@@ -67,10 +67,6 @@
   color: var(--color-ink);
 }
 
-.testimonial__business {
-  color: var(--color-text-secondary);
-}
-
 .testimonials__dots {
   display: flex;
   gap: var(--space-1);

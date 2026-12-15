@@ -17,7 +17,7 @@ export function countUp(el, { duration = 1.2, start = 'top 85%' } = {}) {
     duration,
     ease: 'power2.out',
     onUpdate: () => {
-      el.textContent = String(Math.round(counter.value));
+      el.textContent = Math.round(counter.value).toLocaleString('es-MX');
     },
     scrollTrigger: { trigger: el, start, once: true },
   });

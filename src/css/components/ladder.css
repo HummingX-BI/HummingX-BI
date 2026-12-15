@@ -69,9 +69,9 @@
   color: var(--tier);
 }
 
-.ladder__benefit {
-  font-size: var(--fs-body);
-  color: var(--color-text-secondary);
+
+.ladder__info {
+  max-width: 28rem;
 }
 
 .ladder__track {
@@ -106,10 +106,6 @@
   font-size: var(--fs-display);
 }
 
-.ladder__tier:last-child .ladder__benefit {
-  font-size: var(--fs-lead);
-  color: var(--color-ink);
-}
 
 /* ── Escritorio: pilares ─────────────────────────────────────── */
 @media (min-width: 768px) {

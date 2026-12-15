@@ -59,12 +59,10 @@ Il Preciso Beauty.
 
 ## 3. Testimonios (#testimonios)
 
-- Listo (15/12/2026): 3 comentarios reales de WhatsApp (2 de Edén, 1 de Repara tu
-  Maleta), firmados con el negocio y su logo, sin nombre de persona.
-- [ ] Confirmar de quién es "Es que realmente es algo bueno. Muy contento con su trabajo,
-      en verdad." para sumarlo.
-- No se usan: la conversación sobre exclusividad de las tarjetas (es privada) ni los
-  mensajes que solo piden una llamada.
+- Listo (15/12/2026): 5 comentarios reales de WhatsApp, publicados de forma anónima
+  ("Cliente de HummingX BI"). De quién es cada uno queda en `es.js` (campo `source`, no
+  se muestra). Solo comentarios reales, con sus palabras; nunca inventados.
+- No se usan los mensajes que solo piden una llamada.
 
 ## 4. Red de Socios (#socios y /socios)
 

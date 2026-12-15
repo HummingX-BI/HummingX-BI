@@ -44,10 +44,6 @@
   color: var(--tier-accent);
 }
 
-.tier__benefit {
-  font-size: var(--fs-lead);
-  color: var(--color-text-secondary);
-}
 
 @media (min-width: 768px) {
   .tiers {

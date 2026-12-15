@@ -5,10 +5,12 @@
  *   se enciende al llegar (el texto siempre es legible).
  * - Niveles (/socios): suben escalonados, como escalones.
  * - Niveles (landing): las barras del podio crecen una tras otra
- *   (de lado en celular, hacia arriba en escritorio) y el colibrí VIP
- *   flota.
+ *   (de lado en celular, hacia arriba en escritorio), los Créditos HX
+ *   cuentan hasta su cifra, los extras aparecen uno a uno y el colibrí
+ *   VIP flota.
  * ================================================================
  */
+import { countUp } from '../utils/countUp.js';
 import { gsap, onMotion, ScrollTrigger } from '../utils/motion.js';
 
 export const PartnersModule = {
@@ -55,11 +57,17 @@ export const PartnersModule = {
                 { [vertical ? 'scaleY' : 'scaleX']: 0, duration: 0.9, ease: 'power3.out' },
                 i * 0.25 + 0.1
               )
-              .from(tier.querySelector('.ladder__benefit'), { opacity: 0, duration: 0.4 }, '<0.3');
+              .from(
+                tier.querySelectorAll('.tier-info__range, .tier-info__credits, .tier-info__perk'),
+                { opacity: 0, x: -12, duration: 0.35, stagger: 0.06, ease: 'power2.out' },
+                '<0.2'
+              );
           });
           const vip = tiersL[tiersL.length - 1]?.querySelector('.ladder__bird');
           if (vip) gsap.to(vip, { y: -8, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
         }
+
+        group.querySelectorAll('.tier-info__number[data-count-to]').forEach((el) => countUp(el, { duration: 1.4 }));
 
         const tiers = group.querySelectorAll('[data-tier]');
         if (tiers.length)

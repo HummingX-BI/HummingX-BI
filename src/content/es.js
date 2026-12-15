@@ -118,12 +118,14 @@ const PARTNER_STEPS = [
   {
     number: '02',
     title: 'Tu nivel crece contigo',
-    detail: 'La red tiene tres niveles: Member, Partner y VIP. [PENDIENTE: cómo se sube de nivel]',
+    detail:
+      'Subes de nivel según las empresas que se suman a HummingX por medio de ti: Member hasta 5, Partner de 6 a 10 y VIP desde 11.',
   },
   {
     number: '03',
     title: 'Créditos HX',
-    detail: 'Los beneficios se entregan en Créditos HX que puedes usar en servicios HummingX elegibles.',
+    detail:
+      'Por cada empresa que se suma recibes Créditos HX según tu nivel, para usar en servicios HummingX elegibles.',
   },
   {
     number: '04',
@@ -132,11 +134,46 @@ const PARTNER_STEPS = [
   },
 ];
 
+// Niveles confirmados el 15/12/2026: rango de empresas que se suman, Créditos HX
+// por cada empresa y extras (de menos a más; VIP lo tiene todo).
 const PARTNER_TIERS = [
-  { name: 'Member', level: 'Nivel 1', tone: 'teal', benefit: '[PENDIENTE: beneficio del nivel Member]' },
-  { name: 'Partner', level: 'Nivel 2', tone: 'blue', benefit: '[PENDIENTE: beneficio del nivel Partner]' },
-  { name: 'VIP', level: 'Nivel 3', tone: 'ruby', benefit: '[PENDIENTE: beneficio del nivel VIP]' },
+  {
+    name: 'Member',
+    level: 'Nivel 1',
+    tone: 'teal',
+    range: 'Hasta 5 empresas',
+    credits: 1500,
+    perks: ['Acceso anticipado a nuevas funciones'],
+  },
+  {
+    name: 'Partner',
+    level: 'Nivel 2',
+    tone: 'blue',
+    range: 'De 6 a 10 empresas',
+    credits: 3000,
+    perks: ['Atención personalizada', 'Prioridad en soporte', 'Acceso anticipado a nuevas funciones'],
+  },
+  {
+    name: 'VIP',
+    level: 'Nivel 3',
+    tone: 'ruby',
+    range: '11 empresas o más',
+    credits: 4500,
+    perks: [
+      'Atención exclusiva y personalizada',
+      'Prioridad en soporte',
+      'Sesiones estratégicas para tu empresa',
+      'Acceso anticipado a nuevas funciones',
+    ],
+  },
 ];
+
+// Textos comunes de cada nivel (landing y /socios)
+const TIER_TEXT = {
+  creditsUnit: 'Créditos HX',
+  creditsPer: 'por cada empresa que se suma',
+  perksLabel: 'Además',
+};
 
 const es = {
   meta: {
@@ -607,27 +644,21 @@ const es = {
     // Comentarios reales que los clientes mandaron por WhatsApp (capturas del
     // 15/12/2026). Solo se corrigieron acentos y puntuación. Se firman con el
     // negocio real y sin nombre de persona (decisión del 15/12/2026).
-    // [PENDIENTE: confirmar de quién es "Es que realmente es algo bueno. Muy
-    // contento con su trabajo, en verdad." antes de publicarlo]
+    // Comentarios reales que los clientes mandaron por WhatsApp (capturas del
+    // 15/12/2026), con sus palabras; solo se corrigieron acentos y puntuación.
+    // Se publican de forma anónima (decisión del 15/12/2026). `source` es solo
+    // para control interno: NO se muestra en la página.
+    author: 'Cliente de HummingX BI',
     items: [
+      { source: 'JM Nutriólogo', quote: 'Es que realmente es algo bueno. Muy contento con su trabajo, en verdad.' },
+      { source: 'Edén', quote: 'Quedó muy padre la página. Me encantó.' },
       {
-        quote: 'Quedó muy padre la página. Me encantó.',
-        business: 'Edén',
-        detail: 'Barra de ensaladas y jugos',
-        logo: LOGO.eden,
+        source: 'JM Nutriólogo', // mensajes seguidos del mismo chat, sin cambiar sus palabras
+        quote:
+          'Si existe algún costo para que no ofrezcas lo que a mí me ofreciste, estoy dispuesto a pagarlo para que no se ofrezca a otro nutriólogo.',
       },
-      {
-        quote: 'No manches, Juan. ¡Quedó padrísima!',
-        business: 'Repara tu Maleta',
-        detail: 'Reparación de maletas',
-        logo: LOGO.maleta,
-      },
-      {
-        quote: 'Les quedó bien, bro.',
-        business: 'Edén',
-        detail: 'Barra de ensaladas y jugos',
-        logo: LOGO.eden,
-      },
+      { source: 'Repara tu Maleta', quote: 'No manches, Juan. ¡Quedó padrísima!' },
+      { source: 'Edén', quote: 'Les quedó bien, bro.' },
     ],
   },
 
@@ -641,6 +672,7 @@ const es = {
     how: PARTNER_STEPS,
     tiersTitle: 'Niveles',
     tiers: PARTNER_TIERS,
+    tierText: TIER_TEXT,
     conditions:
       'Los beneficios dependen de tu nivel, del tipo de servicio y de las condiciones vigentes del programa. [PENDIENTE: enlace a condiciones del programa]',
   },
@@ -746,6 +778,7 @@ const es = {
     how: PARTNER_STEPS,
     tiersTitle: 'Niveles',
     tiers: PARTNER_TIERS,
+    tierText: TIER_TEXT,
     conditions:
       'Los beneficios dependen de tu nivel, del tipo de servicio y de las condiciones vigentes del programa. [PENDIENTE: enlace a condiciones del programa]',
     portal: {

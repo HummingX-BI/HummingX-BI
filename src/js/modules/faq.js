@@ -1,45 +1,33 @@
 /**
  * ================================================================
- * MÓDULO: FAQ SMOOTH ACCORDION — CSS grid-template-rows transition
- * The CSS already uses grid-template-rows: 0fr → 1fr.
- * We only need to ensure --transition-normal is defined.
- * We also add a transition fix for browsers that need it.
+ * MÓDULO: Preguntas frecuentes — acordeón, una abierta a la vez.
+ * La altura se anima en CSS (.collapse); las cerradas quedan inert
+ * para que el teclado no entre en ellas.
  * ================================================================
  */
-export const FaqSmoothModule = (() => {
-  function init() {
-    // The CSS handles the animation via grid-template-rows.
-    // We patch the transition variable if it's missing.
-    const rootStyle = getComputedStyle(document.documentElement);
-    const hasNormalTransition = rootStyle.getPropertyValue('--transition-normal').trim();
+export const FaqModule = {
+  init() {
+    const root = document.querySelector('[data-faq]');
+    if (!root) return;
+    const items = [...root.querySelectorAll('[data-faq-item]')].map((item) => ({
+      trigger: item.querySelector('[data-faq-trigger]'),
+      panel: item.querySelector('[data-faq-panel]'),
+    }));
 
-    if (!hasNormalTransition) {
-      document.documentElement.style.setProperty(
-        '--transition-normal',
-        '350ms cubic-bezier(0.25, 1, 0.5, 1)'
-      );
-    }
+    const setOpen = (target, open) => {
+      target.trigger.setAttribute('aria-expanded', String(open));
+      target.panel.classList.toggle('is-open', open);
+      target.panel.querySelector('.collapse__inner').inert = !open;
+    };
 
-    // Enhance: also update border color on open
-    const faqHeaders = document.querySelectorAll('.faq-item__header');
-    faqHeaders.forEach(header => {
-      header.addEventListener('click', () => {
-        const faqItem = header.closest('.faq-item');
-        // Estado real ANTES de cerrar los demás (aria-expanded no es la fuente de verdad)
-        const isExpanding = !faqItem.classList.contains('is-open');
-        // Close all siblings
-        faqHeaders.forEach(h => {
-          h.closest('.faq-item')?.classList.remove('is-open');
-          h.setAttribute('aria-expanded', 'false');
-        });
-        if (isExpanding) {
-          faqItem?.classList.add('is-open');
-        }
-        // a11y: refleja el estado (sin basar la lógica en este atributo)
-        header.setAttribute('aria-expanded', String(isExpanding));
+    items.forEach((item) => setOpen(item, false));
+
+    items.forEach((item) => {
+      item.trigger.addEventListener('click', () => {
+        const willOpen = item.trigger.getAttribute('aria-expanded') !== 'true';
+        items.forEach((other) => setOpen(other, false));
+        if (willOpen) setOpen(item, true);
       });
     });
-  }
-
-  return { init };
-})();
+  },
+};

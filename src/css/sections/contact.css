@@ -1,0 +1,66 @@
+/* ================================================================
+   #contacto — formulario que abre WhatsApp
+   ================================================================ */
+.contact__inner {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.contact__support {
+  margin-top: var(--space-4);
+  max-width: 30rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.contact-form__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.contact-form__actions {
+  gap: var(--space-4);
+}
+
+.contact-form__privacy {
+  font-size: var(--fs-body);
+  color: var(--color-text-secondary);
+}
+
+.contact-form__privacy a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-form__status {
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent-green);
+}
+
+.contact-form__status:empty {
+  display: none;
+}
+
+.contact-form__status.is-error {
+  color: var(--color-accent-ruby);
+}
+
+@media (min-width: 1024px) {
+  .contact__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .contact__head {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-8));
+  }
+}

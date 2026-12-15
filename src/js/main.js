@@ -8,6 +8,8 @@
 import { BlockersModule } from './modules/blockers.js';
 import { TestimonialsCarouselModule } from './modules/carousel.js';
 import { CasesModule } from './modules/cases.js';
+import { FaqModule } from './modules/faq.js';
+import { ContactFormModule } from './modules/form.js';
 import { HeroModule } from './modules/hero.js';
 import { MethodModule } from './modules/method.js';
 import { NavbarModule } from './modules/navbar.js';
@@ -35,6 +37,8 @@ const MODULES = [
   MethodModule,
   TestimonialsCarouselModule,
   PartnersModule,
+  FaqModule,
+  ContactFormModule,
 ];
 
 MODULES.forEach((module) => module.init());

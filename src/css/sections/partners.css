@@ -1,0 +1,11 @@
+/* ================================================================
+   #socios — Red de Socios HummingX
+   ================================================================ */
+.partners__support {
+  margin-top: var(--space-4);
+  max-width: 40rem;
+}
+
+.partners__cta {
+  margin-top: var(--space-10);
+}

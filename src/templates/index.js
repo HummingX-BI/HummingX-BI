@@ -5,12 +5,15 @@
  */
 import { getContent } from '../content/index.js';
 import { head, progressBar, siteFooter, siteHeader, skipLink, whatsappFloat } from './layout.js';
+import { sociosPage } from './pages/socios.js';
 import { blockers } from './sections/blockers.js';
 import { cases } from './sections/cases.js';
 import { hero } from './sections/hero.js';
 import { method } from './sections/method.js';
+import { partners } from './sections/partners.js';
 import { problem } from './sections/problem.js';
 import { services } from './sections/services.js';
+import { testimonials } from './sections/testimonials.js';
 import { trust } from './sections/trust.js';
 
 /* Secciones aún sin construir: contenedor vacío con su id (esqueleto). */
@@ -18,7 +21,7 @@ const stub = (id) => () => `<section id="${id}" class="section" aria-label="${id
 
 /* Orden de la landing: inicio, problema, frenos, servicios, confianza,
    casos, metodo, testimonios, socios, faq, contacto. */
-const LANDING_SECTIONS = [hero, problem, blockers, services, trust, cases, method, stub('testimonios'), stub('socios'), stub('faq'), stub('contacto')];
+const LANDING_SECTIONS = [hero, problem, blockers, services, trust, cases, method, testimonials, partners, stub('faq'), stub('contacto')];
 
 function chrome(c, main, opts = {}) {
   return [
@@ -35,6 +38,10 @@ const PAGES = {
   landing: (c) => ({
     head: head(c),
     body: chrome(c, LANDING_SECTIONS.map((section) => section(c)).join('\n')),
+  }),
+  socios: (c) => ({
+    head: head(c, { title: c.partnersPage.meta.title, description: c.partnersPage.meta.description, path: '/socios/' }),
+    body: chrome(c, sociosPage(c), { base: '/' }),
   }),
 };
 

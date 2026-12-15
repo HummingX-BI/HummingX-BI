@@ -6,10 +6,12 @@
  * ================================================================
  */
 import { BlockersModule } from './modules/blockers.js';
+import { TestimonialsCarouselModule } from './modules/carousel.js';
 import { CasesModule } from './modules/cases.js';
 import { HeroModule } from './modules/hero.js';
 import { MethodModule } from './modules/method.js';
 import { NavbarModule } from './modules/navbar.js';
+import { PartnersModule } from './modules/partners.js';
 import { ProblemModule } from './modules/problem.js';
 import { ProgressBarModule } from './modules/progressBar.js';
 import { ServicesModule } from './modules/services.js';
@@ -31,6 +33,8 @@ const MODULES = [
   TrustModule,
   CasesModule,
   MethodModule,
+  TestimonialsCarouselModule,
+  PartnersModule,
 ];
 
 MODULES.forEach((module) => module.init());

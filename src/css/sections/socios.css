@@ -1,0 +1,73 @@
+/* ================================================================
+   Página /socios/ — Red de Socios HummingX
+   ================================================================ */
+.socios-hero__back {
+  margin-bottom: var(--space-10);
+}
+
+.socios-hero__label {
+  color: var(--color-accent-blue);
+}
+
+.socios-hero__title {
+  margin-top: var(--space-3);
+}
+
+.socios-hero__intro {
+  margin-top: var(--space-6);
+  max-width: 40rem;
+}
+
+.socios-how__list {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+
+.socios-step {
+  padding-top: var(--space-6);
+  border-top: var(--border-hairline);
+}
+
+.socios-step__number {
+  font-size: var(--fs-h3);
+  font-weight: var(--font-weight-light);
+  color: var(--color-accent-blue);
+}
+
+.socios-step__title {
+  margin-top: var(--space-2);
+  font-size: var(--fs-h4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink);
+}
+
+.socios-step__detail {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.socios-tiers__conditions {
+  margin-top: var(--space-6);
+  max-width: 44rem;
+  font-size: var(--fs-body);
+}
+
+.socios-portal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .socios-how__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .socios-how__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

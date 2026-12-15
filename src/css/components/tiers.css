@@ -1,0 +1,69 @@
+/* ================================================================
+   NIVELES DE LA RED DE SOCIOS — una franja, líneas finas, sin sombras
+   ================================================================ */
+.tiers {
+  display: grid;
+  margin-top: var(--space-10);
+  border-top: var(--border-hairline);
+}
+
+.tier {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-8);
+  border-bottom: var(--border-hairline);
+}
+
+.tier--teal { --tier-accent: var(--color-accent-teal); }
+.tier--blue { --tier-accent: var(--color-accent-blue); }
+.tier--ruby { --tier-accent: var(--color-accent-ruby); }
+
+.tier__level {
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.tier__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-h2);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--tier-accent);
+}
+
+.tier__name::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--tier-accent);
+}
+
+.tier__benefit {
+  font-size: var(--fs-lead);
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) {
+  .tiers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: var(--border-hairline);
+  }
+
+  .tier {
+    padding: var(--space-10) var(--space-8);
+    border-bottom: 0;
+    border-left: var(--border-hairline);
+  }
+
+  .tier:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+}

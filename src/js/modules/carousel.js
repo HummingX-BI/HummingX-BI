@@ -1,77 +1,98 @@
 /**
  * ================================================================
- * MÓDULO: ENHANCED CAROUSEL
- * - Keyboard navigation (arrow keys)
- * - Touch swipe support (native scroll-snap + touch events)
- * - Auto-width scroll calculation based on actual card width
- * - Smooth progress bar updates
- * - Peek effect: first/last card fade to indicate more content
+ * MÓDULO: Carrusel de testimonios
+ * - Celular: se desliza con el pulgar (scroll-snap) + puntos.
+ * - Escritorio: avanza solo cada 6 s y se detiene con el cursor
+ *   o el foco encima. Sin autoavance con movimiento reducido.
  * ================================================================
  */
-import { REDUCED_MOTION } from '../utils/reducedMotion.js';
+import { prefersReducedMotion } from '../utils/reducedMotion.js';
 
-export const EnhancedCarouselModule = (() => {
-  function initCarousel(wrapper) {
-    const container = wrapper.querySelector('.carousel-container');
-    const prevBtn   = wrapper.querySelector('.carousel-prev');
-    const nextBtn   = wrapper.querySelector('.carousel-next');
-    const progressBar = wrapper.querySelector('.carousel-progress-bar');
+const AUTOPLAY_MS = 6000;
 
-    if (!container) return;
-
-    /* ── Progress bar update ────────────────────────── */
-    function updateProgress() {
-      if (!progressBar) return;
-      const maxScroll = container.scrollWidth - container.clientWidth;
-      const progress  = maxScroll > 0 ? (container.scrollLeft / maxScroll) * 100 : 0;
-      // Min 8% width so bar is always visible
-      progressBar.style.width = Math.max(8, Math.min(100, progress)) + '%';
+export const TestimonialsCarouselModule = {
+  init() {
+    const root = document.querySelector('[data-testimonials]');
+    if (!root) return;
+    const track = root.querySelector('[data-testimonials-track]');
+    const slides = [...root.querySelectorAll('[data-testimonial]')];
+    const dots = [...root.querySelectorAll('[data-testimonial-dot]')];
+    if (slides.length < 2) {
+      dots.forEach((dot) => dot.remove());
+      return;
     }
 
-    container.addEventListener('scroll', updateProgress, { passive: true });
+    let index = 0;
+    const setCurrent = (i) => {
+      index = i;
+      dots.forEach((dot, k) => {
+        if (k === i) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+    const goTo = (i) => {
+      const next = (i + slides.length) % slides.length;
+      track.scrollTo({ left: next * track.clientWidth });
+      setCurrent(next);
+    };
 
-    /* ── Button navigation ──────────────────────────── */
-    function scrollByCard(direction) {
-      // Use actual card width for precise snapping
-      const firstCard = container.querySelector('.solution-card, .project-card');
-      const cardWidth = firstCard
-        ? firstCard.getBoundingClientRect().width + 24 // 24 = gap
-        : 320;
-      container.scrollBy({ left: direction * cardWidth, behavior: REDUCED_MOTION ? 'instant' : 'smooth' });
-    }
+    let scrollTick = false;
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (scrollTick) return;
+        scrollTick = true;
+        requestAnimationFrame(() => {
+          scrollTick = false;
+          setCurrent(Math.round(track.scrollLeft / track.clientWidth));
+        });
+      },
+      { passive: true }
+    );
 
-    if (prevBtn) prevBtn.addEventListener('click', () => scrollByCard(-1));
-    if (nextBtn) nextBtn.addEventListener('click', () => scrollByCard(1));
+    dots.forEach((dot) => dot.addEventListener('click', () => goTo(Number(dot.dataset.testimonialDot))));
 
-    /* ── Keyboard navigation ────────────────────────── */
-    container.setAttribute('tabindex', '0');
-    container.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft')  { e.preventDefault(); scrollByCard(-1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); scrollByCard(1);  }
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') goTo(index + 1);
+      if (event.key === 'ArrowLeft') goTo(index - 1);
     });
 
-    /* ── Button state: disable at edges ─────────────── */
-    function updateBtnState() {
-      if (!prevBtn || !nextBtn) return;
-      const atStart = container.scrollLeft <= 2;
-      const atEnd   = container.scrollLeft >= container.scrollWidth - container.clientWidth - 2;
-      prevBtn.style.opacity = atStart ? '0.3' : '1';
-      nextBtn.style.opacity = atEnd   ? '0.3' : '1';
-    }
+    /* ── Autoavance solo en escritorio ──────────────────────────── */
+    const desktop = window.matchMedia('(min-width: 768px)');
+    let timer = null;
+    let hovered = false;
+    let visible = false;
 
-    container.addEventListener('scroll', updateBtnState, { passive: true });
+    const stop = () => {
+      clearInterval(timer);
+      timer = null;
+    };
+    const start = () => {
+      stop();
+      if (!desktop.matches || prefersReducedMotion() || hovered || !visible) return;
+      timer = setInterval(() => goTo(index + 1), AUTOPLAY_MS);
+    };
 
-    /* ── Init ─────────────────────────────────────── */
-    setTimeout(() => {
-      updateProgress();
-      updateBtnState();
-    }, 150);
-  }
-
-  function init() {
-    const wrappers = document.querySelectorAll('.carousel-wrapper');
-    wrappers.forEach(initCarousel);
-  }
-
-  return { init };
-})();
+    root.addEventListener('mouseenter', () => {
+      hovered = true;
+      stop();
+    });
+    root.addEventListener('mouseleave', () => {
+      hovered = false;
+      start();
+    });
+    root.addEventListener('focusin', () => {
+      hovered = true;
+      stop();
+    });
+    root.addEventListener('focusout', () => {
+      hovered = false;
+      start();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      start();
+    }).observe(root);
+    desktop.addEventListener('change', start);
+  },
+};

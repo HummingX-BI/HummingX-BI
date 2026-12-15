@@ -30,6 +30,7 @@
 @import './components/logo-mark.css';
 @import './components/marquee.css';
 @import './components/media.css';
+@import './components/tiers.css';
 @import './components/wa-float.css';
 
 /* ── Sections ─────────────────────────────────────────────────── */
@@ -40,3 +41,6 @@
 @import './sections/trust.css';
 @import './sections/cases.css';
 @import './sections/method.css';
+@import './sections/testimonials.css';
+@import './sections/partners.css';
+@import './sections/socios.css';

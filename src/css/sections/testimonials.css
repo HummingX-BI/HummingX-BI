@@ -1,0 +1,104 @@
+/* ================================================================
+   #testimonios — una cita grande a la vez, deslizable con el pulgar
+   ================================================================ */
+.testimonials__carousel {
+  margin-top: var(--space-10);
+}
+
+.testimonials__track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.testimonials__track::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonials__track:focus-visible {
+  outline-offset: 6px;
+}
+
+.testimonial {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.testimonial__figure {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 52rem;
+}
+
+.testimonial__quote {
+  position: relative;
+  font-size: var(--fs-h3);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+}
+
+.testimonial__mark {
+  display: block;
+  height: 0.6em;
+  font-size: 4em;
+  line-height: 1;
+  color: var(--color-accent-teal);
+}
+
+.testimonial__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+}
+
+.testimonial__who {
+  display: grid;
+}
+
+.testimonial__author {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink);
+}
+
+.testimonial__business {
+  color: var(--color-text-secondary);
+}
+
+.testimonials__dots {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: var(--space-8);
+}
+
+.testimonials__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.testimonials__dot span {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.testimonials__dot[aria-current='true'] span {
+  background-color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .testimonials__track {
+    scroll-behavior: smooth;
+  }
+}

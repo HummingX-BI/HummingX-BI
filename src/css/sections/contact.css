@@ -11,15 +11,85 @@
   max-width: 30rem;
 }
 
+/* Qué pasa después */
+.contact-next__title {
+  margin-top: var(--space-8);
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.contact-next {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.contact-next__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-body);
+  color: var(--color-ink);
+}
+
+.contact-next__n {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-teal-soft);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-teal);
+}
+
+.contact-next__step:nth-child(2) .contact-next__n { background-color: var(--color-accent-blue-soft); color: var(--color-accent-blue); }
+.contact-next__step:nth-child(3) .contact-next__n { background-color: var(--color-accent-green-soft); color: var(--color-accent-green); }
+
+/* Vista previa en el celular (solo escritorio: en celular el formulario es la vista) */
+.contact-preview {
+  display: none;
+}
+
+.contact-preview__title {
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.contact-preview__phone {
+  width: 280px;
+  min-height: 240px;
+  margin-top: var(--space-4);
+  font-size: var(--fs-body);
+}
+
+.contact-preview__bubble {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* El formulario, en una hoja blanca */
+.contact-form {
+  padding: var(--space-6) var(--space-5);
+  border: var(--border-hairline);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+}
+
 .contact-form {
   display: grid;
   gap: var(--space-6);
 }
 
-.contact-form__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+.contact-form__tiles {
   margin-top: var(--space-1);
 }
 
@@ -62,5 +132,14 @@
   .contact__head {
     position: sticky;
     top: calc(var(--nav-h) + var(--space-8));
+  }
+
+  .contact-form {
+    padding: var(--space-10);
+  }
+
+  .contact-preview {
+    display: block;
+    margin-top: var(--space-10);
   }
 }

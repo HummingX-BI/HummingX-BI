@@ -1,33 +1,60 @@
-/** #confianza — logos reales, cifras con contador e industrias. */
-import { accentText, esc } from '../html.js';
+/** #confianza — logos reales ("y más negocios") e industrias con lo que construimos en cada una. */
+import { accentText, esc, tone } from '../html.js';
+import { icons } from '../icons.js';
 import { logoMark, marquee } from '../parts.js';
 
 export function trust(c) {
   const t = c.trust;
-  const logos = t.logos.map((logo) => `<li class="trust__logo" data-trust-logo>${logoMark(logo, t.logoPending)}</li>`).join('\n');
-  const stats = t.stats
+  const logos = t.logos.map((logo) => `<li class="trust__logo" data-trust-logo>${logoMark(logo, t.logoPending)}</li>`);
+  logos.push(
+    `<li class="trust__logo trust__logo--more" data-trust-logo><span class="logo-mark logo-mark--more">${icons.plus}<span>${esc(
+      t.more
+    )}</span></span></li>`
+  );
+
+  // Franja grande de nombres (decorativa: la lista accesible son las tarjetas)
+  const band = t.industries.map(
+    (ind) => `<span class="industry-band__item industry-band__item--${tone(ind.tone)}">${icons[ind.icon] ?? ''}${esc(ind.name)}</span>`
+  );
+
+  const cards = t.industries
     .map(
-      (s) => `<li class="trust__stat">
-        <span class="trust__stat-value" data-count-to="${esc(s.value)}">${esc(s.value)}</span>
-        <span class="trust__stat-label">${esc(s.label)}</span>
-        ${s.note ? `<span class="trust__stat-note">${esc(s.note)}</span>` : ''}
+      (ind) => `<li class="industry industry--${tone(ind.tone)}" data-industry>
+        <span class="industry__icon">${icons[ind.icon] ?? ''}</span>
+        <h4 class="industry__name">${esc(ind.name)}</h4>
+        <p class="industry__detail">${esc(ind.detail)}</p>
+        ${
+          ind.clients.length
+            ? `<p class="industry__clients"><span class="sr-only">${esc(t.clientsLabel)}: </span>${ind.clients.map(esc).join(' · ')}</p>`
+            : ''
+        }
       </li>`
     )
     .join('\n');
-  const tags = t.industries.map((name) => `<span class="tag">${esc(name)}</span>`);
 
   return `<section class="trust section section--alt" id="confianza" aria-labelledby="trust-title" data-trust>
   <div class="container">
     <h2 class="type-h2 trust__title" id="trust-title">${accentText(t.headline)}</h2>
     <ul class="trust__logos" aria-label="${esc(t.logosLabel)}">
-${logos}
-    </ul>
-    <ul class="trust__stats">
-${stats}
+${logos.join('\n')}
     </ul>
     <p class="trust__location">${esc(t.location)}</p>
   </div>
-  <h3 class="sr-only">${esc(t.industriesLabel)}</h3>
-  ${marquee(tags, { reverse: true, className: 'trust__industries' })}
+  <div class="trust__industries">
+    <div aria-hidden="true">${marquee(band, { className: 'industry-band' })}</div>
+    <div class="container">
+      <h3 class="type-h3 trust__industries-title">${accentText(t.industriesTitle)}</h3>
+      <ul class="industries" aria-label="${esc(t.industriesLabel)}" data-industries>
+${cards}
+        <li class="industry industry--other">
+          <a class="industry__link" href="${esc(t.otherIndustry.href)}">
+            <span class="industry__name">${esc(t.otherIndustry.title)}</span>
+            <span class="industry__detail">${esc(t.otherIndustry.detail)}</span>
+            <span class="industry__arrow">${icons.arrow}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
 </section>`;
 }

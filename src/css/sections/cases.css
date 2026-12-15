@@ -142,11 +142,11 @@
 }
 
 /* Minicasos de presencia digital */
-.cases__digital {
+.cases__more {
   margin-top: var(--space-20);
 }
 
-.cases__digital-title {
+.cases__more-title {
   font-size: var(--fs-body);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--tracking-label);
@@ -171,16 +171,15 @@
   align-items: flex-start;
 }
 
+.case-mini .logo-mark__name,
+.case-mini .logo-mark__note {
+  white-space: normal;
+}
+
 .case-mini__line {
   max-width: 44rem;
   font-size: var(--fs-lead);
   color: var(--color-ink);
-}
-
-.case-mini__fact {
-  margin-top: var(--space-2);
-  font-size: var(--fs-body);
-  color: var(--color-text-secondary);
 }
 
 @media (min-width: 1024px) {
@@ -196,7 +195,8 @@
   }
 
   .case-mini {
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 240px 1fr;
+    gap: var(--space-8);
     align-items: center;
   }
 }

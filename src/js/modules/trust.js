@@ -1,10 +1,9 @@
 /**
  * ================================================================
- * MÓDULO: #confianza — logos escalonados y cifras que cuentan
- * (la franja de industrias es solo CSS).
+ * MÓDULO: #confianza — logos y tarjetas de industria escalonados
+ * (la franja grande de industrias es solo CSS).
  * ================================================================
  */
-import { countUp } from '../utils/countUp.js';
 import { gsap, onMotion } from '../utils/motion.js';
 
 export const TrustModule = {
@@ -12,9 +11,9 @@ export const TrustModule = {
     const section = document.querySelector('[data-trust]');
     if (!section) return;
     const logos = section.querySelectorAll('[data-trust-logo]');
-    const counters = section.querySelectorAll('[data-count-to]');
+    const cards = section.querySelectorAll('[data-industries] > li');
 
-    onMotion(() => {
+    onMotion(({ isMobile }) => {
       gsap.from(logos, {
         opacity: 0,
         y: 16,
@@ -22,7 +21,14 @@ export const TrustModule = {
         stagger: 0.06,
         scrollTrigger: { trigger: section.querySelector('.trust__logos'), start: 'top 85%', once: true },
       });
-      counters.forEach((el) => countUp(el, { duration: 1.2 }));
+      // En celular las tarjetas se deslizan de lado: solo un fundido corto.
+      gsap.from(cards, {
+        opacity: 0,
+        y: isMobile ? 0 : 24,
+        duration: 0.5,
+        stagger: isMobile ? 0.04 : 0.07,
+        scrollTrigger: { trigger: section.querySelector('[data-industries]'), start: 'top 85%', once: true },
+      });
     });
   },
 };

@@ -1,24 +1,37 @@
 /** #contacto — formulario corto que arma el mensaje y abre WhatsApp. Nada se guarda en servidor. */
-import { accentText, esc } from '../html.js';
+import { accentText, esc, fill } from '../html.js';
 import { icons } from '../icons.js';
+import { optionTile } from '../parts.js';
 
 export function contact(c) {
   const k = c.contact;
   const f = k.form;
-  const chips = c.blockers.options
-    .map(
-      (o) => `<li><label class="chip chip--radio">
-          <input class="chip__input" type="radio" name="necesidad" value="${esc(o.id)}" data-label="${esc(o.label)}" />
-          <span class="chip__text">${esc(o.label)}</span>
-        </label></li>`
-    )
+  const tiles = c.blockers.options
+    .map((o) => `<li>${optionTile(o, { as: 'radio', attrs: `name="necesidad" value="${esc(o.id)}" data-label="${esc(o.label)}"` })}</li>`)
     .join('\n');
+
+  const next = k.next.map((step, i) => `<li class="contact-next__step"><span class="contact-next__n" aria-hidden="true">${i + 1}</span>${esc(step)}</li>`).join('');
+  const previewText = fill(f.messageTemplate, { nombre: k.preview.name, empresa: k.preview.company, opcion: '', mensaje: '' });
 
   return `<section class="contact section section--alt" id="contacto" aria-labelledby="contact-title">
   <div class="container contact__inner">
     <div class="contact__head">
       <h2 class="type-h2 contact__title" id="contact-title">${accentText(k.headline)}</h2>
       <p class="type-lead contact__support">${esc(k.support)}</p>
+      <h3 class="contact-next__title">${esc(k.nextTitle)}</h3>
+      <ol class="contact-next">${next}</ol>
+      <div class="contact-preview" aria-hidden="true">
+        <p class="contact-preview__title">${esc(k.preview.title)}</p>
+        <div class="ill ill-phone contact-preview__phone">
+          <div class="ill-phone__notch"></div>
+          <div class="ill-phone__head">${icons.whatsapp}<span>${esc(k.preview.contact)}</span></div>
+          <div class="ill-phone__chat">
+            <p class="ill-bubble ill-bubble--out contact-preview__bubble" data-form-preview data-name="${esc(k.preview.name)}" data-company="${esc(
+              k.preview.company
+            )}">${esc(previewText)}</p>
+          </div>
+        </div>
+      </div>
     </div>
     <form class="contact-form" novalidate aria-label="${esc(f.ariaLabel)}" data-contact-form
       data-wa-url="${esc(c.brand.whatsappUrl)}"
@@ -40,8 +53,8 @@ export function contact(c) {
       </div>
       <fieldset class="field field--group" data-field>
         <legend class="field__label">${esc(f.need.legend)}</legend>
-        <ul class="contact-form__chips">
-${chips}
+        <ul class="tiles contact-form__tiles">
+${tiles}
         </ul>
       </fieldset>
       <div class="field" data-field>

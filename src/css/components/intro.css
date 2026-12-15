@@ -1,0 +1,55 @@
+/* ================================================================
+   PANTALLA DE ENTRADA — el colibrí y la marca, menos de 1 s.
+   Solo CSS: se desvanece sola y deja de recibir clics.
+   Con movimiento reducido no existe.
+   ================================================================ */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  display: grid;
+  place-items: center;
+  background-color: var(--color-bg);
+  pointer-events: none;
+  animation: intro-out 0.45s var(--ease-out) 0.75s forwards;
+}
+
+.intro__mark {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  animation: intro-mark 0.7s var(--ease-out) both;
+}
+
+.intro__bird {
+  width: 72px;
+  height: 72px;
+  animation: intro-bird 0.7s var(--ease-out) both;
+}
+
+.intro__name {
+  font-size: var(--fs-lead);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+}
+
+@keyframes intro-mark {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes intro-bird {
+  from { transform: translate(-24px, 12px) rotate(-8deg); }
+  to { transform: none; }
+}
+
+@keyframes intro-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}

@@ -25,6 +25,14 @@
   --color-accent-ruby: #8E1B3D;   /* Rubí */
   --color-accent: var(--color-accent-teal);
 
+  /* Tintes suaves de los acentos: fondos de ilustraciones, mosaicos y tarjetas */
+  --color-surface: #FFFFFF;
+  --color-accent-teal-soft: #E5F0F0;
+  --color-accent-blue-soft: #E6ECF3;
+  --color-accent-green-soft: #E6EFEA;
+  --color-accent-ruby-soft: #F4E7EC;
+  --color-whatsapp-bubble: #DCF3E4;    /* Burbuja de mensaje enviado (ilustración) */
+
   /* ── Tipografía ──────────────────────────────────────────────── */
   --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
@@ -97,6 +105,7 @@
   --z-menu: 45;
   --z-progress: 60;
   --z-skip: 70;
+  --z-intro: 80;                /* Pantalla de entrada (<1 s) */
 }
 
 /* ── Escritorio ───────────────────────────────────────────────── */

@@ -1,0 +1,446 @@
+/* ================================================================
+   ILUSTRACIONES DE PRODUCTO (HTML + CSS, decorativas)
+   Filetes finos y tintes suaves; sin sombras genéricas ni cifras.
+   ================================================================ */
+.ill {
+  --ill-r: var(--radius-xl);
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: var(--ill-r);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  user-select: none;
+}
+
+.ill__line {
+  display: block;
+  height: 7px;
+  width: 70%;
+  border-radius: var(--radius-full);
+  background-color: var(--color-line);
+}
+
+.ill__line:nth-child(5n + 1) { width: 82%; }
+.ill__line:nth-child(5n + 2) { width: 64%; }
+.ill__line:nth-child(5n + 3) { width: 74%; }
+.ill__line:nth-child(5n + 4) { width: 52%; }
+
+.ill__check {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* ── Ventana (tablero, punto de venta) ────────────────────────── */
+.ill-window {
+  overflow: hidden;
+}
+
+.ill-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+  background-color: var(--color-bg-alt);
+}
+
+.ill-window__bar > span {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-line);
+}
+
+.ill-window__bar b {
+  margin-left: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ill-window__body {
+  display: grid;
+}
+
+.ill-dash__side {
+  display: none;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3);
+  border-right: 1px solid var(--color-line);
+}
+
+.ill-dash__main {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.ill-dash__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.ill__kpi {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--kpi-soft);
+}
+
+.ill__kpi--teal { --kpi: var(--color-accent-teal); --kpi-soft: var(--color-accent-teal-soft); }
+.ill__kpi--blue { --kpi: var(--color-accent-blue); --kpi-soft: var(--color-accent-blue-soft); }
+.ill__kpi--green { --kpi: var(--color-accent-green); --kpi-soft: var(--color-accent-green-soft); }
+
+.ill__kpi-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--kpi);
+}
+
+.ill__kpi-meter {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.ill__kpi-fill {
+  display: block;
+  height: 100%;
+  width: 72%;
+  border-radius: inherit;
+  background-color: var(--kpi);
+  transform-origin: left center;
+}
+
+.ill__kpi:nth-child(2) .ill__kpi-fill { width: 58%; }
+.ill__kpi:nth-child(3) .ill__kpi-fill { width: 84%; }
+
+.ill-dash__chart {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.ill-dash__chart-title {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.ill-dash__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6%;
+  height: 96px;
+}
+
+.ill__bar {
+  flex: 1;
+  height: 40%;
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  background-color: var(--color-accent-teal-soft);
+  transform-origin: center bottom;
+}
+
+.ill__bar:nth-child(2) { height: 52%; }
+.ill__bar:nth-child(3) { height: 46%; }
+.ill__bar:nth-child(4) { height: 64%; }
+.ill__bar:nth-child(5) { height: 58%; }
+.ill__bar:nth-child(6) { height: 76%; }
+.ill__bar:nth-child(7) { height: 70%; }
+.ill__bar:nth-child(8) { height: 92%; background-color: var(--color-accent-teal); }
+
+/* ── Celular ──────────────────────────────────────────────────── */
+.ill-phone {
+  --ill-r: 28px;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  width: 220px;
+  padding: var(--space-6) var(--space-3) var(--space-4);
+  border: 6px solid var(--color-ink);
+}
+
+.ill-phone__notch {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 56px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-ink);
+  transform: translateX(-50%);
+}
+
+.ill-phone__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ill-phone__head .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-accent-green);
+}
+
+.ill-phone__chat {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ill-bubble {
+  max-width: 88%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+}
+
+.ill-bubble--in {
+  justify-self: start;
+  border-bottom-left-radius: var(--radius-xs);
+  background-color: var(--color-bg-alt);
+}
+
+.ill-bubble--out {
+  justify-self: end;
+  border-bottom-right-radius: var(--radius-xs);
+  background-color: var(--color-whatsapp-bubble);
+}
+
+.ill-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-teal);
+  color: var(--color-on-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ── Ticket ───────────────────────────────────────────────────── */
+.ill-ticket {
+  display: grid;
+  gap: var(--space-2);
+  width: 180px;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border-bottom-style: dashed;
+}
+
+.ill-ticket__title {
+  font-weight: var(--font-weight-semibold);
+}
+
+.ill-ticket__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-green);
+}
+
+/* ── Flujo automático ─────────────────────────────────────────── */
+.ill-flow {
+  padding: var(--space-8) var(--space-6);
+  background-color: var(--color-bg-alt);
+}
+
+.ill-flow__steps {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+}
+
+.ill-flow__steps::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 19px;
+  border-left: 2px dashed var(--color-line);
+}
+
+.ill-flow__step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ill-flow__step--teal { --step: var(--color-accent-teal); }
+.ill-flow__step--blue { --step: var(--color-accent-blue); }
+.ill-flow__step--green { --step: var(--color-accent-green); }
+
+.ill-flow__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--step);
+  color: var(--color-on-accent);
+}
+
+.ill-flow__dot .icon,
+.ill-flow__dot .ill__check {
+  width: 18px;
+  height: 18px;
+}
+
+.ill-flow__label {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ── Página web en el celular ─────────────────────────────────── */
+.ill-web__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+}
+
+.ill-web__pin {
+  width: 10px;
+  height: 10px;
+  border-radius: 50% 50% 50% 0;
+  background-color: var(--color-accent-ruby);
+  transform: rotate(-45deg);
+}
+
+.ill-web__hero {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-blue-soft);
+}
+
+.ill-web__hero b {
+  font-size: var(--fs-body);
+  color: var(--color-accent-blue);
+}
+
+.ill-web__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.ill-web__grid span {
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-alt);
+}
+
+.ill-web__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-green);
+  color: var(--color-on-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ill-web__cta .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Punto de venta ───────────────────────────────────────────── */
+.ill-pos__offline {
+  margin-left: auto;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-teal-soft);
+  color: var(--color-accent-teal);
+  font-style: normal;
+  font-weight: var(--font-weight-semibold);
+}
+
+.ill-pos__body {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.ill-pos__list {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-right: 1px solid var(--color-line);
+}
+
+.ill-pos__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ill-pos__thumb {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-teal-soft);
+}
+
+.ill-pos__qty {
+  flex-shrink: 0;
+  width: 26px;
+  height: 18px;
+  margin-left: auto;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg-alt);
+}
+
+.ill-pos__total {
+  display: grid;
+  align-content: end;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--color-bg-alt);
+}
+
+.ill-pos__cta {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-ink);
+  color: var(--color-on-accent);
+  text-align: center;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ── Tableta en adelante: barra lateral del tablero ───────────── */
+@media (min-width: 768px) {
+  .ill-window__body {
+    grid-template-columns: 22% 1fr;
+  }
+
+  .ill-dash__side {
+    display: grid;
+  }
+}

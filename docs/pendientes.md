@@ -11,17 +11,20 @@ Regla que sigue vigente: nada inventado. Cifras, testimonios y logos solo reales
 
 ## 1. Casos de clientes (#casos) — prioridad alta
 
-Contenido cargado el 14/12/2026 en `cases` de `src/content/es.js`. Cada caso abre con
+Ajuste del 14/12/2026: los casos destacados son los que mejor se ven hoy. Cada caso abre con
 "Si tu negocio es…", sigue con lo que el visitante podría hacer y deja lo técnico al final, en gris.
 
 **Casos destacados** (uno por pantalla, en este orden):
 
-| # | Cliente | Logo | Capturas (3) | Resultado |
-|---|---------|------|--------------|-----------|
-| 1 | Tlapalería Pirámide | falta | faltan | `[PENDIENTE: dato real]` |
-| 2 | Edén | falta | faltan | `[PENDIENTE: dato real]` |
-| 3 | JM Nutriólogo | falta | faltan | listo: ~598 citas migradas desde Google Calendar el día del arranque |
-| 4 | Soluciones en Vidrio Zammir | falta | faltan | **sin cifra, a propósito** |
+| # | Cliente | Logo | Capturas (3) | Resultado / dato | Detalle técnico |
+|---|---------|------|--------------|------------------|-----------------|
+| 1 | JM Nutriólogo | falta | faltan | listo: ~598 citas migradas desde Google Calendar el día del arranque | listo |
+| 2 | Edén | falta | faltan | `[PENDIENTE: dato real]` | listo |
+| 3 | Repara tu Maleta | falta | faltan | "Dato del cliente: más de 10,000 maletas reparadas" | `[PENDIENTE: detalle técnico]` |
+
+**También construimos** (una línea con logo, debajo de los casos): Tlapalería Pirámide,
+Soluciones en Vidrio Zammir y Soka Sushi & Bowls. El texto completo de Pirámide y Zammir
+(con su detalle técnico) quedó guardado en el commit `88f71` por si vuelven a casos destacados.
 
 Reglas de Zammir (también anotadas en `es.js`):
 - PROHIBIDO publicar números de uso, o decir que factura, lleva inventario, tiene portal
@@ -29,17 +32,8 @@ Reglas de Zammir (también anotadas en `es.js`):
 - Capturas SOLO de grabaciones con datos inventados y montos difuminados: sin nombres,
   RFC, precios ni la dirección del sistema.
 
-**Minicasos de presencia digital** (una línea con logo, debajo de los casos):
-
-| Cliente | Logo | Texto |
-|---------|------|-------|
-| Repara tu Maleta | falta | listo (incluye "Dato del cliente: más de 10,000 maletas reparadas") |
-| Soka Sushi & Bowls | falta | listo |
-
 **Solo logo** (sin caso ni descripción hasta nuevo aviso): Pupilentes AGO, SAV Medical,
 Il Preciso Beauty.
-
-Los resultados numéricos (`value: 598`) se animan solos con un conteo.
 
 ## 2. Logos de clientes (#inicio, #confianza y #casos)
 
@@ -47,7 +41,8 @@ Los resultados numéricos (`value: 598`) se animan solos con un conteo.
       JM Nutriólogo, Soluciones en Vidrio Zammir, Repara tu Maleta, Soka Sushi & Bowls,
       Pupilentes AGO, SAV Medical, Il Preciso Beauty. Hoy se muestra el nombre con
       `[PENDIENTE: logo]`. Dónde: `CLIENT_LOGOS` (campo `src`) y el campo `logo` de cada
-      caso y minicaso en `es.js`. Un mismo archivo sirve para todos.
+      caso y de "También construimos" en `es.js`. Un mismo archivo sirve para todos.
+      Al final de la franja de logos aparece "+ y más negocios".
 
 ## 3. Testimonios (#testimonios)
 
@@ -64,16 +59,21 @@ Los resultados numéricos (`value: 598`) se animan solos con un conteo.
 
 ## 5. Cifras y textos por confirmar
 
-- [ ] **"9 industrias distintas"** en #confianza: confirmar el número (`trust.stats`). Ojo:
-      la lista de industrias acordada tiene 7 etiquetas.
+- [ ] **Industrias sin caso publicado** (#confianza): validar la descripción de **Belleza** y
+      de **Comercio en línea** (`trust.industries`). Las otras cinco salen de proyectos reales.
+- Ya no se muestran cifras de tamaño ("10 empresas", "9 industrias", "2 estados") ni
+  "CDMX y Estado de México" en el hero ni en #confianza (decisión del 14/12/2026).
 - [ ] FAQ "¿Cuánto tardan?": rango real de entrega por tipo de proyecto (`faq.items`).
 
 ## 6. Imágenes y marca
 
 - [ ] **Capturas reales** para los 4 servicios (sistema, tablero, flujo/agente, página).
-- [ ] **SVG de líneas del colibrí** para la animación de trazo del hero. El `public/logo.svg`
-      actual es un trazo rellenado con 1,043 partes (150 KB), no sirve para dibujarse.
-      Mientras tanto el hero muestra el logo con una entrada suave.
+      Mientras tanto cada panel muestra una ilustración de producto hecha en HTML/CSS
+      (sin cifras); se reemplaza poniendo `image` en `services.items`.
+- [ ] **Fotos reales** (equipo trabajando, un cliente en su negocio, alguien revisando un
+      tablero). Mejor fotos propias que de banco; si no hay, decidir si se generan.
+- El hero ya no muestra el logo: muestra una escena de producto (tablero, pedido por
+      WhatsApp y corte de caja). Ya no hace falta el SVG de líneas del colibrí.
 - [ ] **Imagen para compartir (Open Graph) final**, 1200×630. Hoy hay una provisional
       (`public/brand/og-hummingx.png`: logo sobre fondo claro).
 
@@ -94,6 +94,14 @@ Los resultados numéricos (`value: 598`) se animan solos con un conteo.
       apruebe la landing nueva.
 
 ## 9. Decisiones que tomé y conviene revisar
+
+- **Pantalla de entrada** de menos de 1 s (colibrí + marca), solo en la landing y solo con
+  movimiento activado. Se quita borrando `introScreen` en `src/templates/index.js`.
+- **Colibríes de la Red de Socios**: el mismo logo en los 4 tonos de la marca
+  (`public/brand/colibri-{teal,blue,green,ruby}-{160,320}.webp`). Member = turquesa,
+  Partner = azul, VIP = rubí; el verde solo aparece en la bandada.
+- **Compromisos del hero** (en lugar de cifras): "Te respondemos en menos de 24 horas",
+  "El código y los datos son tuyos", "Soporte después de entregar" (salen de #faq y #contacto).
 
 - **Palabras de acento** donde el brief no lo indicaba: "trabaje por ti" (servicios),
   "construimos" (casos), "ya trabajan" (testimonios), "Red de Socios" (socios),

@@ -1,6 +1,7 @@
-/** #servicios — cuatro paneles grandes (apilados en celular, horizontal en escritorio). */
+/** #servicios — cuatro paneles grandes (apilados en celular, horizontal en escritorio).
+ *  Mientras no hay capturas reales, cada panel muestra una ilustración del producto. */
 import { accentText, esc, tone } from '../html.js';
-import { mediaPlaceholder } from '../parts.js';
+import { serviceIllustration } from '../illustrations.js';
 
 export function services(c) {
   const s = c.services;
@@ -11,11 +12,13 @@ export function services(c) {
         ? `<img class="service-panel__img" src="${esc(item.image.src)}" alt="${esc(item.image.alt)}" width="${
             item.image.width
           }" height="${item.image.height}" loading="lazy" decoding="async" />`
-        : mediaPlaceholder(s.imagePending);
+        : serviceIllustration(item.illustration, c);
       return `<li class="service-panel service-panel--${t}" data-service-panel>
         <article class="service-panel__card" aria-labelledby="service-${esc(item.id)}">
           <div class="service-panel__text">
-            <p class="service-panel__number" aria-hidden="true">${esc(item.number)}</p>
+            <p class="service-panel__number" aria-hidden="true">${esc(item.number)}<span class="service-panel__total"> / ${String(
+              s.items.length
+            ).padStart(2, '0')}</span></p>
             <h3 class="service-panel__title type-h3" id="service-${esc(item.id)}">${esc(item.title)}</h3>
             <div class="service-panel__change">
               <p class="service-panel__before">

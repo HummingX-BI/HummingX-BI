@@ -32,13 +32,15 @@ export function problem(c) {
     )
     .join(' ');
 
+  const TONES = ['teal', 'blue', 'green', 'ruby'];
   const rows = p.rows
     .map(
-      (r) => `<li class="problem__row" data-problem-row>
-        <p class="problem__today"><span class="sr-only">${esc(p.todayTitle)}: </span><span class="problem__today-text">${esc(
-        r.today
-      )}<span class="problem__strike" aria-hidden="true" data-problem-strike></span></span></p>
-        <p class="problem__withus"><span class="sr-only">${esc(p.withUsTitle)}: </span>${esc(r.withUs)}</p>
+      (r, i) => `<li class="problem-card problem-card--${TONES[i % TONES.length]}" data-problem-row>
+        <p class="problem-card__number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p>
+        <p class="problem__today"><span class="problem-card__label">${esc(p.todayTitle)}<span class="sr-only">:</span></span>
+          <span class="problem__today-text">${esc(r.today)}<span class="problem__strike" aria-hidden="true" data-problem-strike></span></span></p>
+        <p class="problem__withus"><span class="problem-card__label">${esc(p.withUsTitle)}<span class="sr-only">:</span></span>
+          <span class="problem__withus-text">${esc(r.withUs)}</span></p>
       </li>`
     )
     .join('\n');
@@ -48,15 +50,9 @@ export function problem(c) {
     <h2 class="problem__title type-h2" id="problem-title" aria-label="${esc(p.headline.text)}">
       <span aria-hidden="true">${title}</span>
     </h2>
-    <div class="problem__compare">
-      <div class="problem__heads" aria-hidden="true">
-        <p class="problem__head problem__head--today">${esc(p.todayTitle)}</p>
-        <p class="problem__head problem__head--withus">${esc(p.withUsTitle)}</p>
-      </div>
-      <ol class="problem__rows">
+    <ol class="problem__cards">
 ${rows}
-      </ol>
-    </div>
+    </ol>
   </div>
 </section>`;
 }

@@ -28,36 +28,48 @@ const PORTAL_URL = 'https://portal.hummingxbi.com';
 const NEEDS = [
   {
     id: 'papel',
+    icon: 'paper',
+    tone: 'teal',
     label: 'Todo está en papel',
     answer: 'Lo pasamos a un sistema donde se captura una vez y queda guardado.',
     service: 'Software a la medida',
   },
   {
     id: 'excel',
+    icon: 'sheet',
+    tone: 'blue',
     label: 'Vivo en Excel',
     answer: 'Convertimos tus hojas en un sistema con reportes que se generan solos.',
     service: 'Datos e inteligencia de negocios',
   },
   {
     id: 'whatsapp',
+    icon: 'chat',
+    tone: 'green',
     label: 'Los pedidos llegan por WhatsApp y se pierden',
     answer: 'Un flujo que recibe, ordena y avisa, con un asistente que responde por ti.',
     service: 'Automatización e IA',
   },
   {
     id: 'utilidad',
+    icon: 'chart',
+    tone: 'ruby',
     label: 'No sé cuánto gano realmente',
     answer: 'Un tablero con tus ventas, costos y utilidad en tiempo real.',
     service: 'Datos e inteligencia de negocios',
   },
   {
     id: 'en-linea',
+    icon: 'globe',
+    tone: 'teal',
     label: 'Mis clientes no me encuentran en línea',
     answer: 'Página, reservas o pedidos en línea conectados a tu operación.',
     service: 'Presencia digital',
   },
   {
     id: 'otra',
+    icon: 'dots',
+    tone: 'blue',
     label: 'Otra cosa',
     answer: 'Cuéntanos en el diagnóstico sin costo.',
     service: null,
@@ -124,6 +136,21 @@ const es = {
     newTab: '(se abre en una pestaña nueva)',
   },
 
+  // Ilustraciones de producto (decorativas). Sin cifras: nada inventado.
+  illustrations: {
+    dashboard: { title: 'Tablero del negocio', kpis: ['Ventas', 'Pedidos', 'Inventario'], chart: 'Ventas por semana' },
+    order: {
+      contact: 'Cliente',
+      message: 'Hola, quiero hacer un pedido para recoger.',
+      reply: 'Recibido. Te avisamos cuando esté listo.',
+      status: 'Pedido registrado',
+    },
+    ticket: { title: 'Corte de caja', status: 'Cuadrado' },
+    flow: { steps: ['Llega un mensaje', 'Se registra solo', 'Te avisa'] },
+    web: { title: 'Tu negocio', search: 'Apareces en Google', cta: 'Escríbenos por WhatsApp' },
+    pos: { title: 'Punto de venta', cta: 'Cobrar', offline: 'Sin internet' },
+  },
+
   // #inicio
   hero: {
     label: 'Software a la medida · Automatización · Datos e IA',
@@ -136,19 +163,18 @@ const es = {
       'Diseñamos el sistema que tu operación necesita: a la medida, con tus datos a la vista y procesos que se hacen solos.',
     primaryCta: { label: 'Diagnóstico sin costo', href: '#contacto' },
     secondaryCta: { label: 'Ver cómo trabajamos', href: '#metodo' },
-    // [PENDIENTE: SVG de líneas del colibrí para animar el trazo; hoy se muestra el logo]
-    visualAlt: '',
     trust: {
-      label: 'Empresas que ya trabajan con nosotros',
+      label: 'Algunos de los negocios que ya trabajan con nosotros',
       logos: CLIENT_LOGOS,
       logoPending: '[PENDIENTE: logo]',
-      stats: [
-        { value: '10', label: 'empresas atendidas' },
-        { value: 'CDMX y Edomex', label: '' },
-        { value: 'Diagnóstico sin costo', label: '' },
-      ],
+      more: 'y más negocios',
+      // Sin cifras de tamaño: solo compromisos reales (ver #faq).
+      points: ['Te respondemos en menos de 24 horas', 'El código y los datos son tuyos', 'Soporte después de entregar'],
     },
   },
+
+  // Pantalla de entrada (menos de 1 s; no aparece con movimiento reducido)
+  intro: { label: 'HummingX BI' },
 
   // #problema — "Así trabajas hoy" contra "Con HummingX"
   problem: {
@@ -186,6 +212,7 @@ const es = {
     items: [
       {
         id: 'software',
+        illustration: 'pos', // ilustración mientras llega la captura real
         number: '01',
         tone: 'teal',
         title: 'Software a la medida',
@@ -195,6 +222,7 @@ const es = {
       },
       {
         id: 'datos',
+        illustration: 'dashboard', // ilustración mientras llega la captura real
         number: '02',
         tone: 'blue',
         title: 'Datos e inteligencia de negocios',
@@ -204,6 +232,7 @@ const es = {
       },
       {
         id: 'automatizacion',
+        illustration: 'flow', // ilustración mientras llega la captura real
         number: '03',
         tone: 'green',
         title: 'Automatización e IA',
@@ -213,6 +242,7 @@ const es = {
       },
       {
         id: 'presencia',
+        illustration: 'web', // ilustración mientras llega la captura real
         number: '04',
         tone: 'ruby',
         title: 'Presencia digital',
@@ -221,7 +251,6 @@ const es = {
         image: null, // [PENDIENTE: captura real de una página o pantalla]
       },
     ],
-    imagePending: '[PENDIENTE: captura real de un sistema]',
   },
 
   // #confianza
@@ -230,23 +259,67 @@ const es = {
     logosLabel: 'Clientes de HummingX BI',
     logos: CLIENT_LOGOS,
     logoPending: '[PENDIENTE: logo]',
-    stats: [
-      { value: 10, label: 'empresas atendidas', note: '' },
-      { value: 9, label: 'industrias distintas', note: '[PENDIENTE: confirmar número]' },
-      { value: 2, label: 'estados: CDMX y Estado de México', note: '' },
-    ],
+    more: 'y más negocios',
+    // Sin número de clientes ni de estados (decisión del 14/12/2026).
     location:
-      'Trabajamos con empresas en Lindavista, Gustavo A. Madero, Tláhuac, Nezahualcóyotl, Cuautitlán Izcalli, Otumba, Teotihuacán y más zonas de CDMX y Estado de México.',
+      'Trabajamos con empresas en Lindavista, Gustavo A. Madero, Tláhuac, Nezahualcóyotl, Cuautitlán Izcalli, Otumba, Teotihuacán y más.',
+    industriesTitle: { text: 'Industrias donde ya trabajamos.', accent: ['ya trabajamos'], tone: 'teal' },
     industriesLabel: 'Industrias',
+    clientsLabel: 'Clientes',
+    // Descripciones basadas en proyectos reales. Belleza y Comercio en línea
+    // no tienen caso publicado: [PENDIENTE: validar descripción].
     industries: [
-      'Restaurantes',
-      'Ferreterías y comercio',
-      'Salud y nutrición',
-      'Vidrio y aluminio',
-      'Belleza',
-      'Comercio en línea',
-      'Servicios',
+      {
+        name: 'Restaurantes',
+        icon: 'food',
+        tone: 'ruby',
+        detail: 'Menú digital, pedidos desde el celular, puntos para los clientes que regresan y pantallas en el local.',
+        clients: ['Edén', 'Soka Sushi & Bowls'],
+      },
+      {
+        name: 'Ferreterías y comercio',
+        icon: 'tool',
+        tone: 'teal',
+        detail: 'Punto de venta que funciona sin internet, cotizaciones, inventario y corte de caja.',
+        clients: ['Tlapalería Pirámide'],
+      },
+      {
+        name: 'Salud y nutrición',
+        icon: 'pulse',
+        tone: 'green',
+        detail: 'Agenda en línea que no choca entre sedes, expediente y seguimiento de cada paciente.',
+        clients: ['JM Nutriólogo'],
+      },
+      {
+        name: 'Vidrio y aluminio',
+        icon: 'window',
+        tone: 'blue',
+        detail: 'Cotizaciones en casa del cliente con PDF por WhatsApp y órdenes de trabajo con anticipo y fecha.',
+        clients: ['Soluciones en Vidrio Zammir'],
+      },
+      {
+        name: 'Belleza',
+        icon: 'sparkle',
+        tone: 'ruby',
+        detail: 'Agenda de citas, clientes frecuentes y presencia en Google.',
+        clients: [],
+      },
+      {
+        name: 'Comercio en línea',
+        icon: 'bag',
+        tone: 'teal',
+        detail: 'Tienda en línea y pedidos conectados a tu operación.',
+        clients: [],
+      },
+      {
+        name: 'Servicios',
+        icon: 'pin',
+        tone: 'green',
+        detail: 'Apareces en Google cuando te buscan en tu zona y los clientes te escriben directo por WhatsApp.',
+        clients: ['Repara tu Maleta'],
+      },
     ],
+    otherIndustry: { title: '¿Tu industria no está aquí?', detail: 'Cuéntanos cómo trabajas hoy.', href: '#contacto' },
   },
 
   // #casos — cada caso abre con "Si tu negocio es…", sigue con lo que el
@@ -259,24 +332,26 @@ const es = {
     resultLabel: 'Resultado',
     techLabel: 'Detalle técnico',
     clientLabel: 'Caso real',
+    clientFactLabel: 'Dato del cliente',
     screenshotPending: '[PENDIENTE: capturas]',
+    // Casos destacados elegidos el 14/12/2026: JM Nutriólogo, Edén y Repara tu Maleta.
     featured: [
       {
-        id: 'piramide',
-        client: 'Tlapalería Pirámide',
-        industry: 'Ferretería · Teotihuacán, Edomex',
-        tone: 'teal',
+        id: 'jm',
+        client: 'JM Nutriólogo',
+        industry: 'Consultorio de nutrición · dos sedes',
+        tone: 'green',
         logo: null, // [PENDIENTE: logo]
-        fit: 'una ferretería, tlapalería o comercio de mostrador.',
-        headline: 'Vende, cotiza y cierra caja aunque se caiga el internet.',
+        fit: 'un consultorio, clínica o cualquier negocio que vive de citas.',
+        headline: 'Tus pacientes agendan solos y tu agenda no choca, aunque tengas dos sedes.',
         canDo: [
-          'Vender y cobrar sin internet.',
-          'Cotizar en segundos.',
-          'Saber qué hay en inventario.',
-          'Cerrar caja sin cuentas a mano.',
+          'Que el paciente agende solo.',
+          'Que la agenda no se cruce entre sedes.',
+          'Que cada paciente reciba su seguimiento sin capturar todo a mano.',
         ],
-        tech: 'Punto de venta con impresora de tickets, lector de códigos de barras, inventario, cotizaciones, devoluciones, corte de caja y reportes. Funcionando desde el 1 de agosto de 2026.',
-        result: { value: '[PENDIENTE: dato real]', label: '' },
+        tech: 'Landing, portales del nutriólogo y su asistente, agenda conectada a Google Calendar, historia clínica y reporte por link, lectura automática de reportes InBody y tienda de suplementos para apartar.',
+        // Dato real confirmado por el cliente.
+        result: { prefix: '~', value: 598, label: 'citas migradas desde Google Calendar el día del arranque.' },
         screenshots: [null, null, null], // [PENDIENTE: capturas]
       },
       {
@@ -298,64 +373,43 @@ const es = {
         screenshots: [null, null, null], // [PENDIENTE: capturas]
       },
       {
-        id: 'jm',
-        client: 'JM Nutriólogo',
-        industry: 'Consultorio de nutrición · dos sedes',
-        tone: 'green',
-        logo: null, // [PENDIENTE: logo]
-        fit: 'un consultorio, clínica o cualquier negocio que vive de citas.',
-        headline: 'Tus pacientes agendan solos y tu agenda no choca, aunque tengas dos sedes.',
-        canDo: [
-          'Que el paciente agende solo.',
-          'Que la agenda no se cruce entre sedes.',
-          'Que cada paciente reciba su seguimiento sin capturar todo a mano.',
-        ],
-        tech: 'Landing, portales del nutriólogo y su asistente, agenda conectada a Google Calendar, historia clínica y reporte por link, lectura automática de reportes InBody y tienda de suplementos para apartar.',
-        // Dato real confirmado por el cliente.
-        result: { prefix: '~', value: 598, label: 'citas migradas desde Google Calendar el día del arranque.' },
-        screenshots: [null, null, null], // [PENDIENTE: capturas]
-      },
-      {
-        id: 'zammir',
-        client: 'Soluciones en Vidrio Zammir',
-        industry: 'Vidrio y aluminio · Otumba, Edomex',
+        id: 'maleta',
+        client: 'Repara tu Maleta',
+        industry: 'Reparación de maletas',
         tone: 'blue',
         logo: null, // [PENDIENTE: logo]
-        fit: 'una vidriería, aluminio, herrería o cualquier negocio que mide, fabrica e instala.',
-        headline: 'Cotiza en casa del cliente y mándale el PDF por WhatsApp antes de irte.',
-        canDo: [
-          'Cotizar con medidas aunque no haya señal.',
-          'Convertir la cotización en orden de trabajo con anticipo, fecha y responsables.',
-          'Ver las órdenes atrasadas.',
-          'Cerrar caja y saber quién debe y cuánto.',
-          'Que cada persona entre con su PIN y quede registrado quién hizo qué.',
-        ],
-        tech: 'App instalable para tablet con cotizador, órdenes de trabajo, mostrador con corte de caja, cuentas por cobrar, reportes y catálogo. Entregado el 29 de noviembre de 2026.',
-        // SIN cifra. PROHIBIDO publicar números de uso o decir que factura, lleva
-        // inventario, tiene portal para clientes o imprime tickets.
-        result: null,
-        // Capturas SOLO de grabaciones con datos inventados y montos difuminados:
-        // sin nombres, RFC, precios ni la dirección del sistema.
+        fit: 'un taller o servicio local.',
+        headline: 'Apareces en Google cuando te buscan en tu zona y los clientes te escriben directo por WhatsApp.',
+        canDo: ['Aparecer en Google cuando te buscan en tu zona.', 'Que los clientes te escriban directo por WhatsApp.'],
+        tech: '[PENDIENTE: detalle técnico]',
+        // Dato del negocio del cliente (no es un resultado nuestro).
+        result: { value: 'Más de 10,000', label: 'maletas reparadas.', kind: 'client' },
         screenshots: [null, null, null], // [PENDIENTE: capturas]
       },
     ],
-    // Minicasos de presencia digital: una línea cada uno, con logo.
-    digitalLabel: 'Presencia digital',
-    clientFactLabel: 'Dato del cliente',
-    digital: [
+    // Otros proyectos: una línea cada uno, con logo. El texto completo de
+    // Tlapalería Pirámide y Zammir está en el commit 88f71.
+    moreLabel: 'También construimos',
+    more: [
       {
-        id: 'maleta',
-        client: 'Repara tu Maleta',
+        id: 'piramide',
+        client: 'Tlapalería Pirámide',
         logo: null, // [PENDIENTE: logo]
-        line: 'Si tienes un taller o servicio local: apareces en Google cuando te buscan en tu zona y los clientes te escriben directo por WhatsApp.',
-        fact: 'más de 10,000 maletas reparadas.',
+        line: 'Si tienes una ferretería o comercio de mostrador: vendes, cotizas y cierras caja aunque se caiga el internet.',
+      },
+      {
+        // PROHIBIDO publicar números de uso o decir que factura, lleva
+        // inventario, tiene portal para clientes o imprime tickets.
+        id: 'zammir',
+        client: 'Soluciones en Vidrio Zammir',
+        logo: null, // [PENDIENTE: logo]
+        line: 'Si mides, fabricas e instalas: cotizas en casa del cliente y le mandas el PDF por WhatsApp antes de irte.',
       },
       {
         id: 'soka',
         client: 'Soka Sushi & Bowls',
         logo: null, // [PENDIENTE: logo]
         line: 'Si tienes un restaurante: tu menú y tu marca en línea, y reseñas con solo acercar el celular a una base en la mesa.',
-        fact: '',
       },
     ],
   },
@@ -472,6 +526,10 @@ const es = {
   contact: {
     headline: { text: 'Cuéntanos qué te está frenando.', accent: ['frenando'], tone: 'ruby' },
     support: 'Te respondemos por WhatsApp en menos de 24 horas. El diagnóstico no tiene costo.',
+    // Apoyo visual: qué pasa después y vista previa del mensaje (se arma al escribir).
+    nextTitle: 'Qué pasa después',
+    next: ['Te respondemos por WhatsApp en menos de 24 horas.', 'Agendamos tu diagnóstico sin costo.', 'Recibes una propuesta por escrito.'],
+    preview: { title: 'Así llega tu mensaje', contact: 'HummingX BI', name: 'tu nombre', company: 'tu empresa' },
     form: {
       ariaLabel: 'Formulario de contacto por WhatsApp',
       name: { label: 'Nombre', placeholder: 'Tu nombre', error: 'Escribe tu nombre.' },

@@ -1,7 +1,8 @@
 /**
  * Piezas pequeñas reutilizadas por varias secciones.
  */
-import { esc } from './html.js';
+import { esc, tone } from './html.js';
+import { icons } from './icons.js';
 
 /**
  * Logo de cliente. Si aún no hay archivo, muestra el nombre real y el
@@ -35,4 +36,24 @@ export function marquee(itemsHtml, { label = '', reverse = false, className = ''
 /** Marcador visible para una captura o imagen que falta. */
 export function mediaPlaceholder(text, { className = '' } = {}) {
   return `<div class="media-placeholder ${className}"><span class="media-placeholder__text">${esc(text)}</span></div>`;
+}
+
+/**
+ * Mosaico de opción (ícono + texto). `as: 'button'` para #frenos (aria-pressed)
+ * o `as: 'radio'` para el formulario. `attrs` se agrega al botón o al input.
+ */
+export function optionTile(option, { as = 'button', attrs = '' } = {}) {
+  const inner = `<span class="tile__icon">${icons[option.icon] ?? icons.dots}</span>
+          <span class="tile__label">${esc(option.label)}</span>
+          <span class="tile__check" aria-hidden="true">${icons.check}</span>`;
+  const t = tone(option.tone);
+  if (as === 'radio') {
+    return `<label class="tile tile--${t} tile--radio">
+          <input class="tile__input" type="radio" ${attrs} />
+          ${inner}
+        </label>`;
+  }
+  return `<button class="tile tile--${t}" type="button" aria-pressed="false" ${attrs}>
+          ${inner}
+        </button>`;
 }

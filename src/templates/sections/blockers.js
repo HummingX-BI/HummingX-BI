@@ -1,21 +1,17 @@
 /** #frenos — el visitante elige su problema y ve cómo lo resolvemos. */
-import { accentText, esc } from '../html.js';
+import { accentText, esc, tone } from '../html.js';
 import { icons } from '../icons.js';
+import { optionTile } from '../parts.js';
 
 export function blockers(c) {
   const b = c.blockers;
-  const chips = b.options
-    .map(
-      (o) =>
-        `<li><button class="chip" type="button" aria-pressed="false" aria-controls="blockers-answer" data-need="${esc(
-          o.id
-        )}">${esc(o.label)}</button></li>`
-    )
+  const tiles = b.options
+    .map((o) => `<li>${optionTile(o, { attrs: `aria-controls="blockers-answer" data-need="${esc(o.id)}"` })}</li>`)
     .join('\n');
 
   const panels = b.options
     .map(
-      (o) => `<div class="blockers__panel" data-need-panel="${esc(o.id)}" hidden>
+      (o) => `<div class="blockers__panel blockers__panel--${tone(o.tone)}" data-need-panel="${esc(o.id)}" hidden>
           <p class="blockers__answer-text">${esc(o.answer)}</p>
           ${
             o.service
@@ -30,8 +26,8 @@ export function blockers(c) {
   <div class="container blockers__inner">
     <h2 class="type-h2 blockers__title" id="blockers-title">${accentText(b.headline)}</h2>
     <p class="type-support blockers__support">${esc(b.support)}</p>
-    <ul class="blockers__chips" role="list" aria-label="${esc(b.groupLabel)}" data-blockers-chips>
-${chips}
+    <ul class="tiles blockers__tiles" role="list" aria-label="${esc(b.groupLabel)}" data-blockers-tiles>
+${tiles}
     </ul>
     <div class="collapse blockers__answer" id="blockers-answer" data-blockers-answer aria-live="polite">
       <div class="collapse__inner">

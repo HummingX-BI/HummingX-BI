@@ -48,3 +48,18 @@
     color: var(--color-ink);
   }
 }
+
+/* "+ y más negocios": cierra la franja de logos */
+.logo-mark--more {
+  flex-direction: row;
+  gap: var(--space-2);
+  font-size: var(--fs-lead);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-teal);
+  white-space: nowrap;
+}
+
+.logo-mark--more .icon {
+  width: 22px;
+  height: 22px;
+}

@@ -27,6 +27,30 @@ export const ContactFormModule = {
     preselect(getNeed());
     onNeedChange(preselect);
 
+    /* ── Vista previa del mensaje (decorativa, se arma al escribir) ── */
+    const preview = document.querySelector('[data-form-preview]');
+    const buildText = (forPreview = false) => {
+      const need = form.querySelector('input[name="necesidad"]:checked');
+      const message = form.elements.mensaje.value.trim();
+      const nombre = form.elements.nombre.value.trim();
+      const empresa = form.elements.empresa.value.trim();
+      return fill(form.dataset.template, {
+        nombre: nombre || (forPreview ? preview.dataset.name : ''),
+        empresa: empresa || (forPreview ? preview.dataset.company : ''),
+        opcion: need ? fill(form.dataset.needTemplate, { opcion: need.dataset.label }) : '',
+        mensaje: message ? ` ${message}` : '',
+      });
+    };
+    if (preview) {
+      const update = () => {
+        preview.textContent = buildText(true);
+      };
+      form.addEventListener('input', update);
+      form.addEventListener('change', update);
+      onNeedChange(update);
+      update();
+    }
+
     /* ── Validación ─────────────────────────────────────────────── */
     const showError = (input, show) => {
       const error = document.getElementById(input.getAttribute('aria-describedby'));
@@ -52,14 +76,7 @@ export const ContactFormModule = {
         return;
       }
 
-      const need = form.querySelector('input[name="necesidad"]:checked');
-      const message = form.elements.mensaje.value.trim();
-      const text = fill(form.dataset.template, {
-        nombre: form.elements.nombre.value.trim(),
-        empresa: form.elements.empresa.value.trim(),
-        opcion: need ? fill(form.dataset.needTemplate, { opcion: need.dataset.label }) : '',
-        mensaje: message ? ` ${message}` : '',
-      });
+      const text = buildText();
       const url = `${form.dataset.waUrl}?text=${encodeURIComponent(text)}`;
 
       status.classList.remove('is-error');

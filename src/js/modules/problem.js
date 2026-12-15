@@ -2,10 +2,11 @@
  * ================================================================
  * MÓDULO: #problema
  * La sección se fija (máx. 1.5 pantallas). Primero la frase se
- * "enciende" palabra por palabra (scrub); después cada línea de
- * "hoy" aparece, se tacha y se reemplaza por su línea "con HummingX".
+ * "enciende" palabra por palabra (scrub); después entra cada tarjeta:
+ * su línea de "hoy" se tacha y aparece la frase "con HummingX".
+ * En celular las tarjetas se apilan como un mazo.
  * Solo se anima opacity/transform (la palabra encendida es una capa
- * encima de la apagada). Sin movimiento: dos columnas completas.
+ * encima de la apagada). Sin movimiento: tarjetas completas.
  * ================================================================
  */
 import { gsap, onMotion, ScrollTrigger } from '../utils/motion.js';
@@ -45,17 +46,20 @@ export const ProblemModule = {
 
       tl.to(words, { '--lit': 1, duration: 0.25, stagger: 0.08 });
 
-      rows.forEach((row) => {
-        const today = row.querySelector('.problem__today');
+      rows.forEach((row, i) => {
         const strike = row.querySelector('[data-problem-strike]');
         const withUs = row.querySelector('.problem__withus');
-        tl.from(today, { opacity: 0, y: 14, duration: 0.3, ease: 'power2.out' })
-          .from(strike, { scaleX: 0, duration: 0.3 });
-        if (isMobile) {
-          tl.to(today, { opacity: 0, y: -10, duration: 0.25 }).from(withUs, { opacity: 0, y: 14, duration: 0.3 }, '<');
+        if (isMobile && i > 0) {
+          // Mazo: la tarjeta nueva sube y la anterior se hace un poco atrás
+          tl.from(row, { yPercent: 115, opacity: 0, duration: 0.4, ease: 'power2.out' }).to(
+            rows[i - 1],
+            { scale: 0.94, y: -14, duration: 0.4 },
+            '<'
+          );
         } else {
-          tl.from(withUs, { opacity: 0, x: -18, duration: 0.3, ease: 'power2.out' });
+          tl.from(row, { opacity: 0, y: 28, scale: 0.97, duration: 0.3, ease: 'power2.out' });
         }
+        tl.from(strike, { scaleX: 0, duration: 0.3 }).from(withUs, { opacity: 0, y: 14, duration: 0.3, ease: 'power2.out' });
       });
       tl.to({}, { duration: 0.3 }); // respiro final antes de soltar la sección
 

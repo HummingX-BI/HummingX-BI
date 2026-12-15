@@ -4,7 +4,7 @@
  * {{hx:nombre}} que se reemplazan aquí. Lo usa el plugin de vite.config.mjs.
  */
 import { getContent } from '../content/index.js';
-import { head, progressBar, siteFooter, siteHeader, skipLink, whatsappFloat } from './layout.js';
+import { head, introScreen, progressBar, siteFooter, siteHeader, skipLink, whatsappFloat } from './layout.js';
 import { sociosPage } from './pages/socios.js';
 import { blockers } from './sections/blockers.js';
 import { cases } from './sections/cases.js';
@@ -24,19 +24,22 @@ const LANDING_SECTIONS = [hero, problem, blockers, services, trust, cases, metho
 
 function chrome(c, main, opts = {}) {
   return [
+    opts.intro ? introScreen(c) : '',
     skipLink(c),
     progressBar(),
     siteHeader(c, opts),
     `<main id="contenido" tabindex="-1">\n${main}\n</main>`,
     siteFooter(c),
     whatsappFloat(c),
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 const PAGES = {
   landing: (c) => ({
     head: head(c),
-    body: chrome(c, LANDING_SECTIONS.map((section) => section(c)).join('\n')),
+    body: chrome(c, LANDING_SECTIONS.map((section) => section(c)).join('\n'), { intro: true }),
   }),
   socios: (c) => ({
     head: head(c, { title: c.partnersPage.meta.title, description: c.partnersPage.meta.description, path: '/socios/' }),

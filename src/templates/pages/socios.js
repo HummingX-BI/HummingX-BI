@@ -1,7 +1,7 @@
 /** Página /socios/ — explicación completa de la Red de Socios HummingX. */
 import { accentText, esc } from '../html.js';
 import { icons } from '../icons.js';
-import { partnerTiers } from '../sections/partners.js';
+import { flock, partnerTiers } from '../sections/partners.js';
 
 export function sociosPage(c) {
   const p = c.partnersPage;
@@ -18,9 +18,14 @@ export function sociosPage(c) {
   return `<section class="socios-hero section" aria-labelledby="socios-title">
   <div class="container">
     <a class="btn btn--text socios-hero__back" href="/">${icons.arrowLeft}<span>${esc(p.back)}</span></a>
-    <p class="type-label socios-hero__label">${esc(p.label)}</p>
-    <h1 class="type-display socios-hero__title" id="socios-title">${accentText(p.headline)}</h1>
-    <p class="type-lead socios-hero__intro">${esc(p.intro)}</p>
+    <div class="socios-hero__inner">
+      <div>
+        <p class="type-label socios-hero__label">${esc(p.label)}</p>
+        <h1 class="type-display socios-hero__title" id="socios-title">${accentText(p.headline)}</h1>
+        <p class="type-lead socios-hero__intro">${esc(p.intro)}</p>
+      </div>
+      ${flock()}
+    </div>
   </div>
 </section>
 <section class="socios-how section section--alt" aria-labelledby="socios-how-title">

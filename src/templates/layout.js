@@ -51,6 +51,19 @@ export function head(c, { title, description, path = '/' } = {}) {
   ]);
 }
 
+/**
+ * Pantalla de entrada: el colibrí y la marca por menos de un segundo.
+ * Solo CSS (se desvanece sola, sin JS); no aparece con movimiento reducido.
+ */
+export function introScreen(c) {
+  return `<div class="intro" aria-hidden="true">
+  <div class="intro__mark">
+    ${logoImg({ size: 72, className: 'intro__bird' })}
+    <span class="intro__name">${esc(c.intro.label)}</span>
+  </div>
+</div>`;
+}
+
 export function skipLink(c) {
   return `<a class="skip-link" href="#contenido">${esc(c.a11y.skipToContent)}</a>`;
 }

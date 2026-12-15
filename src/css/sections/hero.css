@@ -1,23 +1,16 @@
 /* ================================================================
    #inicio — HERO
-   Celular: colibrí pequeño arriba del titular. Escritorio: a la derecha.
+   Celular: texto y debajo la escena de producto.
+   Escritorio: texto a la izquierda, escena a la derecha.
    ================================================================ */
 .hero {
-  padding-top: var(--space-6);
+  padding-top: var(--space-8);
+  overflow: hidden;
 }
 
 .hero__inner {
   display: grid;
-  gap: var(--space-4);
-}
-
-.hero__visual {
-  width: 88px;
-}
-
-.hero__bird {
-  width: 100%;
-  height: auto;
+  gap: var(--space-12);
 }
 
 .hero__label {
@@ -42,9 +35,75 @@
   margin-top: var(--space-6);
 }
 
+/* Compromisos (en lugar de cifras) */
+.hero__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.hero__point {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-body);
+  color: var(--color-text-secondary);
+}
+
+.hero__point::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-teal);
+}
+
+.hero__point:nth-child(2)::before { background-color: var(--color-accent-blue); }
+.hero__point:nth-child(3)::before { background-color: var(--color-accent-green); }
+
+/* ── Escena de producto ───────────────────────────────────────── */
+.hero__visual {
+  position: relative;
+}
+
+.hero-scene {
+  position: relative;
+  padding: var(--space-6) 0 var(--space-24) 0;
+}
+
+/* Fondo: bloque de color suave que agrupa las piezas */
+.hero-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(var(--container-pad) * -1) var(--space-8) var(--space-12);
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+  background-color: var(--color-accent-teal-soft);
+}
+
+.hero-scene__dash {
+  position: relative;
+  width: 100%;
+}
+
+.hero-scene__phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 188px;
+  font-size: 0.75rem;
+}
+
+.hero-scene__ticket {
+  position: absolute;
+  left: 0;
+  bottom: var(--space-4);
+  width: 150px;
+}
+
 /* ── Franja de confianza ──────────────────────────────────────── */
 .hero__trust {
-  margin-top: var(--space-16);
+  margin-top: var(--space-12);
   padding-block: var(--space-8) var(--space-10);
   border-top: var(--border-hairline);
 }
@@ -56,38 +115,7 @@
 }
 
 .hero__logos {
-  margin-block: var(--space-6);
-}
-
-.hero__stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-8);
-}
-
-.hero__stat {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  font-size: var(--fs-body);
-  color: var(--color-text-secondary);
-}
-
-.hero__stat::before {
-  content: '';
-  align-self: center;
-  width: 6px;
-  height: 6px;
-  border-radius: var(--radius-full);
-  background-color: var(--color-accent-teal);
-}
-
-.hero__stat:nth-child(2)::before { background-color: var(--color-accent-blue); }
-.hero__stat:nth-child(3)::before { background-color: var(--color-accent-green); }
-
-.hero__stat-value {
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-ink);
+  margin-top: var(--space-6);
 }
 
 /* ── Tableta ──────────────────────────────────────────────────── */
@@ -97,7 +125,16 @@
   }
 
   .hero__visual {
-    width: 160px;
+    max-width: 640px;
+  }
+
+  .hero-scene__phone {
+    width: 220px;
+    font-size: 0.8125rem;
+  }
+
+  .hero-scene__ticket {
+    width: 180px;
   }
 }
 
@@ -108,19 +145,28 @@
   }
 
   .hero__inner {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: center;
-    gap: var(--space-16);
+    gap: var(--space-12);
   }
 
   .hero__visual {
-    order: 2;
-    width: 100%;
-    max-width: 420px;
-    justify-self: end;
+    max-width: none;
+  }
+
+  .hero-scene {
+    padding: var(--space-10) 0 var(--space-20) var(--space-8);
+  }
+
+  .hero-scene__dash {
+    width: 92%;
+  }
+
+  .hero-scene__ticket {
+    left: calc(var(--space-8) * -1);
   }
 
   .hero__trust {
-    margin-top: var(--space-20);
+    margin-top: var(--space-16);
   }
 }

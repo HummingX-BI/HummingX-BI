@@ -5,6 +5,19 @@
   margin-bottom: var(--space-10);
 }
 
+.socios-hero__inner {
+  display: grid;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .socios-hero__inner {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--space-16);
+  }
+}
+
 .socios-hero__label {
   color: var(--color-accent-blue);
 }

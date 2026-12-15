@@ -1,5 +1,5 @@
 /**
- * #casos — casos destacados (una pantalla cada uno) y minicasos de presencia digital.
+ * #casos — casos destacados (una pantalla cada uno) y otros proyectos en una línea.
  * Orden de lectura de cada caso: "Si tu negocio es…" → titular → lo que podrías
  * hacer → resultado (si hay) → cliente y detalle técnico al final, en gris.
  */
@@ -15,9 +15,13 @@ function device(shot, index, pendingText) {
   return `<figure class="device device--${index + 1}" data-parallax="${[0.6, 1, 1.4][index] ?? 1}">${content}</figure>`;
 }
 
-/** Resultado: cifra real (se anima si es número) o marcador pendiente. Sin resultado, no se pinta. */
-function result(res, label) {
+/**
+ * Resultado: cifra real (se anima si es número) o marcador pendiente. Sin resultado, no se pinta.
+ * kind: 'client' = dato del negocio del cliente (no un resultado nuestro).
+ */
+function result(res, k) {
   if (!res) return '';
+  const label = res.kind === 'client' ? k.clientFactLabel : k.resultLabel;
   const numeric = typeof res.value === 'number';
   const value = numeric
     ? `${res.prefix ? `<span class="case__result-prefix">${esc(res.prefix)}</span>` : ''}<span data-count-to="${res.value}">${res.value.toLocaleString('es-MX')}</span>`
@@ -40,7 +44,7 @@ function featured(cs, k, pendingLogo) {
         <p class="case__label">${esc(k.canDoLabel)}</p>
         <ul class="case__lines">${lines}</ul>
       </div>
-      ${result(cs.result, k.resultLabel)}
+      ${result(cs.result, k)}
       <div class="case__tech">
         <div class="case__client">
           ${logoMark({ name: cs.client, src: cs.logo }, pendingLogo, { className: 'case__logo' })}
@@ -55,13 +59,10 @@ function featured(cs, k, pendingLogo) {
   </article>`;
 }
 
-function digital(d, k, pendingLogo) {
+function more(d, pendingLogo) {
   return `<li class="case-mini">
         ${logoMark({ name: d.client, src: d.logo }, pendingLogo, { className: 'case-mini__logo' })}
-        <div class="case-mini__body">
-          <p class="case-mini__line">${esc(d.line)}</p>
-          ${d.fact ? `<p class="case-mini__fact">${esc(k.clientFactLabel)}: ${esc(d.fact)}</p>` : ''}
-        </div>
+        <p class="case-mini__line">${esc(d.line)}</p>
       </li>`;
 }
 
@@ -74,10 +75,10 @@ export function cases(c) {
   <div class="container cases__list">
     ${k.featured.map((cs) => featured(cs, k, c.trust.logoPending)).join('\n')}
   </div>
-  <div class="container cases__digital">
-    <h3 class="cases__digital-title">${esc(k.digitalLabel)}</h3>
+  <div class="container cases__more">
+    <h3 class="cases__more-title">${esc(k.moreLabel)}</h3>
     <ul class="cases__minis">
-${k.digital.map((d) => digital(d, k, c.trust.logoPending)).join('\n')}
+${k.more.map((d) => more(d, c.trust.logoPending)).join('\n')}
     </ul>
   </div>
 </section>`;

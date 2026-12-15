@@ -1,0 +1,34 @@
+/* ================================================================
+   BANDADA — los cuatro colibríes de la familia HummingX
+   (misma marca, un color por nivel). Flotan suave; quietos con
+   movimiento reducido.
+   ================================================================ */
+.flock {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  margin-inline: auto;
+}
+
+.flock__bird {
+  position: absolute;
+  height: auto;
+  animation: flock-float 6s ease-in-out infinite;
+}
+
+.flock__bird--ruby { width: 45%; left: 4%; bottom: 4%; }
+.flock__bird--blue { width: 36%; left: 46%; top: 30%; animation-delay: -1.5s; }
+.flock__bird--teal { width: 29%; left: 26%; top: 2%; animation-delay: -3s; }
+.flock__bird--green { width: 23%; right: 2%; top: 0; animation-delay: -4.5s; }
+
+@keyframes flock-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flock__bird {
+    animation: none;
+  }
+}

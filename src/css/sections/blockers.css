@@ -1,14 +1,11 @@
 /* ================================================================
-   #frenos — chips y respuesta
+   #frenos — mosaicos y respuesta
    ================================================================ */
 .blockers__support {
   margin-top: var(--space-4);
 }
 
-.blockers__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+.blockers__tiles {
   margin-top: var(--space-8);
 }
 
@@ -19,9 +16,11 @@
 .blockers__answer-body {
   display: grid;
   justify-items: start;
-  gap: var(--space-5);
-  padding: var(--space-6) 0 var(--space-2) var(--space-6);
-  border-left: 3px solid var(--color-accent-teal);
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border: var(--border-hairline);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
 }
 
 .blockers__panel[hidden] {
@@ -47,12 +46,30 @@
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--color-accent-teal);
+  color: var(--panel, var(--color-accent-teal));
 }
+
+.blockers__panel {
+  padding-left: var(--space-5);
+  border-left: 3px solid var(--panel);
+}
+
+.blockers__panel--teal { --panel: var(--color-accent-teal); }
+.blockers__panel--blue { --panel: var(--color-accent-blue); }
+.blockers__panel--green { --panel: var(--color-accent-green); }
+.blockers__panel--ruby { --panel: var(--color-accent-ruby); }
 
 /* Sin JS: no hay selección posible; se oculta la respuesta vacía */
 html:not(.js) .blockers__answer {
   display: none;
+}
+
+@media (min-width: 768px) {
+  .blockers__answer-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: var(--space-8);
+  }
 }
 
 @media (min-width: 1024px) {

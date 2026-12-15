@@ -1,0 +1,137 @@
+/* ================================================================
+   MOSAICOS DE OPCIÓN — ícono + texto en un recuadro amplio
+   (botones con aria-pressed en #frenos; radios en el formulario).
+   Cada opción tiene su tono; al elegirla se tiñe y muestra la palomita.
+   ================================================================ */
+.tile {
+  --tile: var(--color-accent-teal);
+  --tile-soft: var(--color-accent-teal-soft);
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  height: 100%;
+  min-height: 7.5rem;
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.tile--teal { --tile: var(--color-accent-teal); --tile-soft: var(--color-accent-teal-soft); }
+.tile--blue { --tile: var(--color-accent-blue); --tile-soft: var(--color-accent-blue-soft); }
+.tile--green { --tile: var(--color-accent-green); --tile-soft: var(--color-accent-green-soft); }
+.tile--ruby { --tile: var(--color-accent-ruby); --tile-soft: var(--color-accent-ruby-soft); }
+
+.tile__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--tile-soft);
+  color: var(--tile);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.tile__icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.tile__check {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background-color: var(--tile);
+  color: var(--color-on-accent);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.tile__check .icon {
+  width: 14px;
+  height: 14px;
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    border-color: var(--tile);
+    transform: translateY(-2px);
+  }
+}
+
+/* Elegido */
+.tile[aria-pressed='true'],
+.tile--radio:has(.tile__input:checked) {
+  border-color: var(--tile);
+  background-color: var(--tile-soft);
+  box-shadow: inset 0 0 0 1px var(--tile);
+}
+
+.tile[aria-pressed='true'] .tile__icon,
+.tile--radio:has(.tile__input:checked) .tile__icon {
+  background-color: var(--tile);
+  color: var(--color-on-accent);
+}
+
+.tile[aria-pressed='true'] .tile__check,
+.tile--radio:has(.tile__input:checked) .tile__check {
+  opacity: 1;
+  transform: none;
+}
+
+/* Variante radio (formulario): el input queda accesible pero invisible */
+.tile__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.tile--radio:has(.tile__input:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Rejilla de mosaicos */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .tile {
+    min-height: 8.5rem;
+    padding: var(--space-5);
+  }
+}

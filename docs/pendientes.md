@@ -11,41 +11,43 @@ Regla que sigue vigente: nada inventado. Cifras, testimonios y logos solo reales
 
 ## 1. Casos de clientes (#casos) — prioridad alta
 
-En total son **10 casos**. Hoy solo se muestran 3 (Tlapalería Pirámide y Edén como destacados,
-JM Nutriólogo como caso corto). Los otros 7 ya están en `es.js` con `pending: true` y **no se
-muestran** hasta que tengan su descripción.
+Contenido cargado el 14/12/2026 en `cases` de `src/content/es.js`. Cada caso abre con
+"Si tu negocio es…", sigue con lo que el visitante podría hacer y deja lo técnico al final, en gris.
 
-Para **cada uno de los 10** hace falta:
+**Casos destacados** (uno por pantalla, en este orden):
 
-- [ ] **Logo** (de preferencia SVG o PNG con fondo transparente).
-- [ ] **Descripción de lo que le hicimos** (2 o 3 líneas).
-- [ ] Si es destacado: **resultado real** (una cifra) y **2 o 3 capturas** del sistema.
+| # | Cliente | Logo | Capturas (3) | Resultado |
+|---|---------|------|--------------|-----------|
+| 1 | Tlapalería Pirámide | falta | faltan | `[PENDIENTE: dato real]` |
+| 2 | Edén | falta | faltan | `[PENDIENTE: dato real]` |
+| 3 | JM Nutriólogo | falta | faltan | listo: ~598 citas migradas desde Google Calendar el día del arranque |
+| 4 | Soluciones en Vidrio Zammir | falta | faltan | **sin cifra, a propósito** |
 
-| # | Cliente | Logo | Descripción | Resultado / capturas |
-|---|---------|------|-------------|----------------------|
-| 1 | Tlapalería Pirámide (destacado) | falta | lista | falta cifra real y 3 capturas; confirmar si funciona sin internet |
-| 2 | Edén (destacado) | falta | lista | falta cifra real y 3 capturas |
-| 3 | JM Nutriólogo | falta | lista | — |
-| 4 | Pupilentes AGO | falta | falta | — |
-| 5 | Repara tu Maleta | falta | falta | — |
-| 6 | Soka Sushi Bowls | falta | falta | — |
-| 7 | SAV Medical | falta | falta | — |
-| 8 | Soluciones en Vidrio Zammir | falta | falta | — |
-| 9 | Il Preciso Beauty | falta | falta | — |
-| 10 | **¿Quién es el caso 10?** | falta | falta | — |
+Reglas de Zammir (también anotadas en `es.js`):
+- PROHIBIDO publicar números de uso, o decir que factura, lleva inventario, tiene portal
+  para clientes o imprime tickets.
+- Capturas SOLO de grabaciones con datos inventados y montos difuminados: sin nombres,
+  RFC, precios ni la dirección del sistema.
 
-> El caso 10 no puede ser el cliente confidencial. Si el décimo es ese cliente, quitamos la fila
-> y el contador "10 empresas atendidas" se queda como está (cuenta clientes, no casos públicos).
+**Minicasos de presencia digital** (una línea con logo, debajo de los casos):
 
-Dónde: `cases` en `src/content/es.js`. Para mostrar un caso, llena `summary` y quita `pending: true`.
-Las cifras numéricas (por ejemplo `value: 40`) se animan solas con un conteo.
+| Cliente | Logo | Texto |
+|---------|------|-------|
+| Repara tu Maleta | falta | listo (incluye "Dato del cliente: más de 10,000 maletas reparadas") |
+| Soka Sushi & Bowls | falta | listo |
 
-## 2. Logos de clientes (#inicio y #confianza)
+**Solo logo** (sin caso ni descripción hasta nuevo aviso): Pupilentes AGO, SAV Medical,
+Il Preciso Beauty.
 
-- [ ] Archivos de logo de los 9 clientes autorizados: Edén, Tlapalería Pirámide, JM Nutriólogo,
-      Pupilentes AGO, Repara tu Maleta, Soka Sushi Bowls, SAV Medical, Soluciones en Vidrio Zammir,
-      Il Preciso Beauty. Hoy se muestra el nombre con `[PENDIENTE: logo]`.
-      Dónde: `CLIENT_LOGOS` en `es.js` (campo `src`).
+Los resultados numéricos (`value: 598`) se animan solos con un conteo.
+
+## 2. Logos de clientes (#inicio, #confianza y #casos)
+
+- [ ] Archivos de logo de los 9 clientes, en este orden: Edén, Tlapalería Pirámide,
+      JM Nutriólogo, Soluciones en Vidrio Zammir, Repara tu Maleta, Soka Sushi & Bowls,
+      Pupilentes AGO, SAV Medical, Il Preciso Beauty. Hoy se muestra el nombre con
+      `[PENDIENTE: logo]`. Dónde: `CLIENT_LOGOS` (campo `src`) y el campo `logo` de cada
+      caso y minicaso en `es.js`. Un mismo archivo sirve para todos.
 
 ## 3. Testimonios (#testimonios)
 
@@ -62,7 +64,8 @@ Las cifras numéricas (por ejemplo `value: 40`) se animan solas con un conteo.
 
 ## 5. Cifras y textos por confirmar
 
-- [ ] **"9 industrias distintas"** en #confianza: confirmar el número (`trust.stats`).
+- [ ] **"9 industrias distintas"** en #confianza: confirmar el número (`trust.stats`). Ojo:
+      la lista de industrias acordada tiene 7 etiquetas.
 - [ ] FAQ "¿Cuánto tardan?": rango real de entrega por tipo de proyecto (`faq.items`).
 
 ## 6. Imágenes y marca

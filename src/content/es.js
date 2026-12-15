@@ -64,16 +64,18 @@ const NEEDS = [
   },
 ];
 
-/* Clientes autorizados por contrato (el cliente confidencial NO aparece). */
+/* Clientes autorizados por contrato (el cliente confidencial NO aparece).
+   Orden acordado. Pupilentes AGO, SAV Medical e Il Preciso Beauty van solo
+   como logo (sin caso ni descripción) hasta nuevo aviso. */
 const CLIENT_LOGOS = [
   { name: 'Edén', src: null },
   { name: 'Tlapalería Pirámide', src: null },
   { name: 'JM Nutriólogo', src: null },
-  { name: 'Pupilentes AGO', src: null },
-  { name: 'Repara tu Maleta', src: null },
-  { name: 'Soka Sushi Bowls', src: null },
-  { name: 'SAV Medical', src: null },
   { name: 'Soluciones en Vidrio Zammir', src: null },
+  { name: 'Repara tu Maleta', src: null },
+  { name: 'Soka Sushi & Bowls', src: null },
+  { name: 'Pupilentes AGO', src: null },
+  { name: 'SAV Medical', src: null },
   { name: 'Il Preciso Beauty', src: null },
 ];
 
@@ -234,81 +236,127 @@ const es = {
       { value: 2, label: 'estados: CDMX y Estado de México', note: '' },
     ],
     location:
-      'Trabajamos con empresas en Lindavista, Nezahualcóyotl, Cuautitlán Izcalli, Otumba y más zonas de CDMX y Estado de México.',
+      'Trabajamos con empresas en Lindavista, Gustavo A. Madero, Tláhuac, Nezahualcóyotl, Cuautitlán Izcalli, Otumba, Teotihuacán y más zonas de CDMX y Estado de México.',
     industriesLabel: 'Industrias',
     industries: [
       'Restaurantes',
       'Ferreterías y comercio',
       'Salud y nutrición',
+      'Vidrio y aluminio',
       'Belleza',
-      'Vidrio y construcción',
       'Comercio en línea',
       'Servicios',
     ],
   },
 
-  // #casos — 10 casos en total; hoy solo se muestran los que tienen contenido.
+  // #casos — cada caso abre con "Si tu negocio es…", sigue con lo que el
+  // visitante podría hacer y deja lo técnico al final, en gris.
+  // No inventar cifras, testimonios ni funciones.
   cases: {
     headline: { text: 'Lo que ya construimos.', accent: ['construimos'], tone: 'teal' },
-    whatWeDidLabel: 'Qué hicimos',
+    fitLead: 'Si tu negocio es',
+    canDoLabel: 'Lo que podrías hacer',
     resultLabel: 'Resultado',
-    screenshotPending: '[PENDIENTE: captura]',
+    techLabel: 'Detalle técnico',
+    clientLabel: 'Caso real',
+    screenshotPending: '[PENDIENTE: capturas]',
     featured: [
       {
         id: 'piramide',
         client: 'Tlapalería Pirámide',
-        industry: 'Comercio',
+        industry: 'Ferretería · Teotihuacán, Edomex',
         tone: 'teal',
         logo: null, // [PENDIENTE: logo]
-        headline: 'De la libreta a un sistema que cotiza, vende y reporta.',
-        whatWeDid: [
-          'Sistema de gestión que va más allá de un punto de venta.',
-          'Ventas, inventario y reportes del negocio.',
-          'Cotizaciones de productos de ferretería.',
-          '[PENDIENTE: confirmar si incluye operación sin internet]',
+        fit: 'una ferretería, tlapalería o comercio de mostrador.',
+        headline: 'Vende, cotiza y cierra caja aunque se caiga el internet.',
+        canDo: [
+          'Vender y cobrar sin internet.',
+          'Cotizar en segundos.',
+          'Saber qué hay en inventario.',
+          'Cerrar caja sin cuentas a mano.',
         ],
-        result: {
-          value: '[PENDIENTE: dato real]',
-          label: '[PENDIENTE: por ejemplo, cotizaciones al mes o tiempo por cotización antes y después]',
-        },
+        tech: 'Punto de venta con impresora de tickets, lector de códigos de barras, inventario, cotizaciones, devoluciones, corte de caja y reportes. Funcionando desde el 1 de agosto de 2026.',
+        result: { value: '[PENDIENTE: dato real]', label: '' },
         screenshots: [null, null, null], // [PENDIENTE: capturas]
       },
       {
         id: 'eden',
         client: 'Edén',
-        industry: 'Restaurante',
+        industry: 'Barra de ensaladas y jugos',
         tone: 'ruby',
         logo: null, // [PENDIENTE: logo]
-        headline: 'Un restaurante con pedidos en línea, lealtad y pantallas propias.',
-        whatWeDid: [
-          'Programa de lealtad con acceso por código.',
-          'Pedidos en línea: en el local, para recoger o para llevar.',
-          'Integración con Google Maps y Loyverse, y panel de comandas.',
-          'Menú digital y tres pantallas de señalización en el local.',
+        fit: 'un restaurante, cafetería o barra de comida.',
+        headline: 'Tus clientes piden desde su celular y regresan por sus puntos.',
+        canDo: [
+          'Recibir pedidos desde el celular del cliente.',
+          'Premiar a los que regresan.',
+          'Tener las comandas en orden.',
+          'Vender con pantallas en el local.',
         ],
-        result: {
-          value: '[PENDIENTE: dato real]',
-          label: '[PENDIENTE: por ejemplo, pedidos en línea al mes o clientes en el programa de lealtad]',
-        },
+        tech: 'Menú digital, pedidos en línea (comer ahí, recoger o para llevar), lealtad con código, integración con Loyverse y Google Maps, panel de comandas, 3 pantallas de 32" y llaveros NFC. Nuestro primer cliente.',
+        result: { value: '[PENDIENTE: dato real]', label: '' },
         screenshots: [null, null, null], // [PENDIENTE: capturas]
       },
-    ],
-    short: [
       {
         id: 'jm',
         client: 'JM Nutriólogo',
-        industry: 'Salud',
+        industry: 'Consultorio de nutrición · dos sedes',
+        tone: 'green',
         logo: null, // [PENDIENTE: logo]
-        summary: 'Sistema web de nutrición para un consultorio con dos sedes.',
+        fit: 'un consultorio, clínica o cualquier negocio que vive de citas.',
+        headline: 'Tus pacientes agendan solos y tu agenda no choca, aunque tengas dos sedes.',
+        canDo: [
+          'Que el paciente agende solo.',
+          'Que la agenda no se cruce entre sedes.',
+          'Que cada paciente reciba su seguimiento sin capturar todo a mano.',
+        ],
+        tech: 'Landing, portales del nutriólogo y su asistente, agenda conectada a Google Calendar, historia clínica y reporte por link, lectura automática de reportes InBody y tienda de suplementos para apartar.',
+        // Dato real confirmado por el cliente.
+        result: { prefix: '~', value: 598, label: 'citas migradas desde Google Calendar el día del arranque.' },
+        screenshots: [null, null, null], // [PENDIENTE: capturas]
       },
-      // Casos 4–10: se publican cuando estén su logo y su descripción.
-      { id: 'ago', client: 'Pupilentes AGO', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
-      { id: 'maleta', client: 'Repara tu Maleta', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
-      { id: 'soka', client: 'Soka Sushi Bowls', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
-      { id: 'sav', client: 'SAV Medical', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
-      { id: 'zammir', client: 'Soluciones en Vidrio Zammir', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
-      { id: 'preciso', client: 'Il Preciso Beauty', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
-      { id: 'caso-10', client: '[PENDIENTE: caso 10]', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
+      {
+        id: 'zammir',
+        client: 'Soluciones en Vidrio Zammir',
+        industry: 'Vidrio y aluminio · Otumba, Edomex',
+        tone: 'blue',
+        logo: null, // [PENDIENTE: logo]
+        fit: 'una vidriería, aluminio, herrería o cualquier negocio que mide, fabrica e instala.',
+        headline: 'Cotiza en casa del cliente y mándale el PDF por WhatsApp antes de irte.',
+        canDo: [
+          'Cotizar con medidas aunque no haya señal.',
+          'Convertir la cotización en orden de trabajo con anticipo, fecha y responsables.',
+          'Ver las órdenes atrasadas.',
+          'Cerrar caja y saber quién debe y cuánto.',
+          'Que cada persona entre con su PIN y quede registrado quién hizo qué.',
+        ],
+        tech: 'App instalable para tablet con cotizador, órdenes de trabajo, mostrador con corte de caja, cuentas por cobrar, reportes y catálogo. Entregado el 29 de noviembre de 2026.',
+        // SIN cifra. PROHIBIDO publicar números de uso o decir que factura, lleva
+        // inventario, tiene portal para clientes o imprime tickets.
+        result: null,
+        // Capturas SOLO de grabaciones con datos inventados y montos difuminados:
+        // sin nombres, RFC, precios ni la dirección del sistema.
+        screenshots: [null, null, null], // [PENDIENTE: capturas]
+      },
+    ],
+    // Minicasos de presencia digital: una línea cada uno, con logo.
+    digitalLabel: 'Presencia digital',
+    clientFactLabel: 'Dato del cliente',
+    digital: [
+      {
+        id: 'maleta',
+        client: 'Repara tu Maleta',
+        logo: null, // [PENDIENTE: logo]
+        line: 'Si tienes un taller o servicio local: apareces en Google cuando te buscan en tu zona y los clientes te escriben directo por WhatsApp.',
+        fact: 'más de 10,000 maletas reparadas.',
+      },
+      {
+        id: 'soka',
+        client: 'Soka Sushi & Bowls',
+        logo: null, // [PENDIENTE: logo]
+        line: 'Si tienes un restaurante: tu menú y tu marca en línea, y reseñas con solo acercar el celular a una base en la mesa.',
+        fact: '',
+      },
     ],
   },
 

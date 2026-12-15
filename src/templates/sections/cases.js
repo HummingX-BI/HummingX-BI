@@ -1,4 +1,8 @@
-/** #casos — casos destacados (una pantalla cada uno) y casos cortos. */
+/**
+ * #casos — casos destacados (una pantalla cada uno) y minicasos de presencia digital.
+ * Orden de lectura de cada caso: "Si tu negocio es…" → titular → lo que podrías
+ * hacer → resultado (si hay) → cliente y detalle técnico al final, en gris.
+ */
 import { accentText, esc, isPending, tone } from '../html.js';
 import { logoMark, mediaPlaceholder } from '../parts.js';
 
@@ -11,58 +15,69 @@ function device(shot, index, pendingText) {
   return `<figure class="device device--${index + 1}" data-parallax="${[0.6, 1, 1.4][index] ?? 1}">${content}</figure>`;
 }
 
-function featured(cs, labels, pendingLogo) {
+/** Resultado: cifra real (se anima si es número) o marcador pendiente. Sin resultado, no se pinta. */
+function result(res, label) {
+  if (!res) return '';
+  const numeric = typeof res.value === 'number';
+  const value = numeric
+    ? `${res.prefix ? `<span class="case__result-prefix">${esc(res.prefix)}</span>` : ''}<span data-count-to="${res.value}">${res.value.toLocaleString('es-MX')}</span>`
+    : esc(res.value);
+  return `<div class="case__result">
+        <p class="case__label">${esc(label)}</p>
+        <p class="case__result-value${isPending(res.value) ? ' case__result-value--pending' : ''}">${value}</p>
+        ${res.label ? `<p class="case__result-label">${esc(res.label)}</p>` : ''}
+      </div>`;
+}
+
+function featured(cs, k, pendingLogo) {
   const t = tone(cs.tone);
-  const numeric = /^\d+(\.\d+)?$/.test(String(cs.result.value).replace(/[,%+]/g, ''));
-  const lines = cs.whatWeDid.map((line) => `<li class="case__line">${esc(line)}</li>`).join('');
+  const lines = cs.canDo.map((line) => `<li class="case__line">${esc(line)}</li>`).join('');
   return `<article class="case case--${t}" aria-labelledby="case-${esc(cs.id)}" data-case>
     <div class="case__text">
-      <div class="case__client">
-        ${logoMark({ name: cs.client, src: cs.logo }, pendingLogo, { className: 'case__logo' })}
-        <p class="case__industry">${esc(cs.industry)}</p>
-      </div>
+      <p class="case__fit">${esc(k.fitLead)} <strong class="case__fit-what">${esc(cs.fit)}</strong></p>
       <h3 class="case__title type-h3" id="case-${esc(cs.id)}">${esc(cs.headline)}</h3>
-      <div class="case__did">
-        <p class="case__label">${esc(labels.whatWeDidLabel)}</p>
+      <div class="case__can">
+        <p class="case__label">${esc(k.canDoLabel)}</p>
         <ul class="case__lines">${lines}</ul>
       </div>
-      <div class="case__result">
-        <p class="case__label">${esc(labels.resultLabel)}</p>
-        <p class="case__result-value${isPending(cs.result.value) ? ' case__result-value--pending' : ''}"${
-    numeric ? ` data-count-to="${esc(cs.result.value)}"` : ''
-  }>${esc(cs.result.value)}</p>
-        <p class="case__result-label">${esc(cs.result.label)}</p>
+      ${result(cs.result, k.resultLabel)}
+      <div class="case__tech">
+        <div class="case__client">
+          ${logoMark({ name: cs.client, src: cs.logo }, pendingLogo, { className: 'case__logo' })}
+          <p class="case__industry"><span class="sr-only">${esc(k.clientLabel)}: ${esc(cs.client)}. </span>${esc(cs.industry)}</p>
+        </div>
+        <p class="case__tech-text"><span class="case__tech-label">${esc(k.techLabel)}:</span> ${esc(cs.tech)}</p>
       </div>
     </div>
     <div class="case__media" aria-hidden="${cs.screenshots.every((s) => !s) ? 'true' : 'false'}">
-      ${cs.screenshots.map((shot, i) => device(shot, i, labels.screenshotPending)).join('\n')}
+      ${cs.screenshots.map((shot, i) => device(shot, i, k.screenshotPending)).join('\n')}
     </div>
   </article>`;
 }
 
+function digital(d, k, pendingLogo) {
+  return `<li class="case-mini">
+        ${logoMark({ name: d.client, src: d.logo }, pendingLogo, { className: 'case-mini__logo' })}
+        <div class="case-mini__body">
+          <p class="case-mini__line">${esc(d.line)}</p>
+          ${d.fact ? `<p class="case-mini__fact">${esc(k.clientFactLabel)}: ${esc(d.fact)}</p>` : ''}
+        </div>
+      </li>`;
+}
+
 export function cases(c) {
   const k = c.cases;
-  const short = k.short
-    .filter((s) => !s.pending)
-    .map(
-      (s) => `<li class="case-short">
-        ${logoMark({ name: s.client, src: s.logo }, c.trust.logoPending, { className: 'case-short__logo' })}
-        <div class="case-short__body">
-          <p class="case-short__client">${esc(s.client)}${s.industry ? ` <span class="case-short__industry">· ${esc(s.industry)}</span>` : ''}</p>
-          <p class="case-short__summary">${esc(s.summary)}</p>
-        </div>
-      </li>`
-    )
-    .join('\n');
-
   return `<section class="cases section" id="casos" aria-labelledby="cases-title">
   <div class="container">
     <h2 class="type-h2 cases__title" id="cases-title">${accentText(k.headline)}</h2>
   </div>
   <div class="container cases__list">
     ${k.featured.map((cs) => featured(cs, k, c.trust.logoPending)).join('\n')}
-    <ul class="cases__short">
-${short}
+  </div>
+  <div class="container cases__digital">
+    <h3 class="cases__digital-title">${esc(k.digitalLabel)}</h3>
+    <ul class="cases__minis">
+${k.digital.map((d) => digital(d, k, c.trust.logoPending)).join('\n')}
     </ul>
   </div>
 </section>`;

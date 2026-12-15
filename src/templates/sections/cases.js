@@ -5,6 +5,7 @@
  */
 import { accentText, esc, isPending, tone } from '../html.js';
 import { logoMark, mediaPlaceholder } from '../parts.js';
+import { icons } from '../icons.js';
 
 function device(shot, index, pendingText) {
   const content = shot
@@ -79,6 +80,14 @@ export function cases(c) {
     <h3 class="cases__more-title">${esc(k.moreLabel)}</h3>
     <ul class="cases__minis">
 ${k.more.map((d) => more(d, c.trust.logoPending)).join('\n')}
+      <li class="case-mini case-mini--invite">
+        <span class="case-mini__plus" aria-hidden="true">${icons.plus}</span>
+        <div class="case-mini__invite">
+          <p class="case-mini__invite-title">${esc(k.moreInvite.title)}</p>
+          <p class="case-mini__line">${esc(k.moreInvite.line)}</p>
+          <a class="btn btn--primary case-mini__cta" href="${esc(k.moreInvite.href)}"><span>${esc(k.moreInvite.cta)}</span>${icons.arrow}</a>
+        </div>
+      </li>
     </ul>
   </div>
 </section>`;

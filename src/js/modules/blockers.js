@@ -1,7 +1,7 @@
 /**
  * ================================================================
  * MÓDULO: #frenos — elegir un problema y ver cómo lo resolvemos
- * - Mosaicos = botones reales con aria-pressed; una opción activa.
+ * - Renglones = botones reales con aria-pressed; una opción activa.
  * - La respuesta aparece con transición de altura + opacidad (CSS).
  * - "Quiero resolver esto" lleva a #contacto con la opción
  *   preseleccionada (?necesidad=).
@@ -42,11 +42,13 @@ export const BlockersModule = {
     });
 
     onMotion(() => {
+      // Los renglones entran desde la izquierda, uno tras otro
       gsap.from(tiles, {
         opacity: 0,
-        y: 16,
-        duration: 0.4,
-        stagger: 0.05,
+        x: -40,
+        duration: 0.6,
+        ease: 'power3.out',
+        stagger: 0.07,
         scrollTrigger: { trigger: section.querySelector('[data-blockers-tiles]'), start: 'top 85%', once: true },
       });
     });

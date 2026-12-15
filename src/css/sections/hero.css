@@ -82,6 +82,40 @@
   margin-top: var(--space-6);
 }
 
+/* Logos más grandes y con más aire que en el resto de la página: es la
+   primera prueba que ve el visitante. */
+.hero__logos .marquee__item {
+  padding-inline: var(--space-8);
+}
+
+.hero__logos .logo-mark {
+  min-height: 72px;
+}
+
+.hero__logos .logo-mark__img {
+  height: 48px;
+  max-width: 190px;
+}
+
+.hero__logos .logo-mark--tall .logo-mark__img {
+  height: 64px;
+}
+
+@media (min-width: 1024px) {
+  .hero__logos .marquee__item {
+    padding-inline: var(--space-12);
+  }
+
+  .hero__logos .logo-mark__img {
+    height: 56px;
+    max-width: 220px;
+  }
+
+  .hero__logos .logo-mark--tall .logo-mark__img {
+    height: 76px;
+  }
+}
+
 /* ── Tableta ──────────────────────────────────────────────────── */
 @media (min-width: 768px) {
   .hero {

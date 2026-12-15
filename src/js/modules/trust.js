@@ -1,11 +1,11 @@
 /**
  * ================================================================
- * MÓDULO: #confianza — logos y tarjetas de industria escalonados
- * (la franja grande de industrias es solo CSS). En celular, los puntos
- * bajo las tarjetas siguen el deslizamiento horizontal.
+ * MÓDULO: #confianza — logos escalonados e industrias que se
+ * "encienden" al pasar por el centro de la pantalla (la franja grande
+ * de industrias es solo CSS). Sin movimiento: todo encendido.
  * ================================================================
  */
-import { gsap, onMotion } from '../utils/motion.js';
+import { gsap, onMotion, ScrollTrigger } from '../utils/motion.js';
 
 export const TrustModule = {
   init() {
@@ -13,20 +13,9 @@ export const TrustModule = {
     if (!section) return;
     const logos = section.querySelectorAll('[data-trust-logo]');
     const list = section.querySelector('[data-industries]');
-    const cards = section.querySelectorAll('[data-industries] > li');
-    const dots = [...section.querySelectorAll('[data-industries-dot]')];
+    const rows = section.querySelectorAll('[data-industry]');
 
-    if (list && dots.length) {
-      const sync = () => {
-        const max = list.scrollWidth - list.clientWidth;
-        const i = max > 0 ? Math.round((list.scrollLeft / max) * (dots.length - 1)) : 0;
-        dots.forEach((d, n) => d.classList.toggle('is-active', n === i));
-      };
-      list.addEventListener('scroll', sync, { passive: true });
-      sync();
-    }
-
-    onMotion(({ isMobile }) => {
+    onMotion(() => {
       gsap.from(logos, {
         opacity: 0,
         y: 16,
@@ -34,14 +23,27 @@ export const TrustModule = {
         stagger: 0.06,
         scrollTrigger: { trigger: section.querySelector('.trust__logos'), start: 'top 85%', once: true },
       });
-      // En celular las tarjetas se deslizan de lado: solo un fundido corto.
-      gsap.from(cards, {
+
+      if (!list) return undefined;
+      list.classList.add('is-scrolling');
+      // Entrada: los renglones suben uno tras otro
+      gsap.from(rows, {
         opacity: 0,
-        y: isMobile ? 0 : 24,
-        duration: 0.5,
-        stagger: isMobile ? 0.04 : 0.07,
-        scrollTrigger: { trigger: section.querySelector('[data-industries]'), start: 'top 85%', once: true },
+        y: 32,
+        duration: 0.6,
+        ease: 'power3.out',
+        stagger: 0.08,
+        scrollTrigger: { trigger: list, start: 'top 85%', once: true },
       });
+      // Cada renglón se enciende en la franja central de la pantalla
+      const triggers = [...rows].map((row) =>
+        ScrollTrigger.create({ trigger: row, start: 'top 62%', end: 'bottom 38%', toggleClass: 'is-on' })
+      );
+      return () => {
+        list.classList.remove('is-scrolling');
+        triggers.forEach((t) => t.kill());
+        rows.forEach((row) => row.classList.remove('is-on'));
+      };
     });
   },
 };

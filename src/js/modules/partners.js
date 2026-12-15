@@ -3,7 +3,10 @@
  * MÓDULO: Red de Socios (en #socios y en la página /socios/)
  * - "Cómo funciona": la línea se llena al bajar y el círculo de cada paso
  *   se enciende al llegar (el texto siempre es legible).
- * - Niveles: suben escalonados, como escalones.
+ * - Niveles (/socios): suben escalonados, como escalones.
+ * - Niveles (landing): las barras del podio crecen una tras otra
+ *   (de lado en celular, hacia arriba en escritorio) y el colibrí VIP
+ *   flota.
  * ================================================================
  */
 import { gsap, onMotion, ScrollTrigger } from '../utils/motion.js';
@@ -36,15 +39,38 @@ export const PartnersModule = {
           });
         }
 
+        const ladder = group.querySelector('[data-ladder]');
+        if (ladder) {
+          const tiersL = ladder.querySelectorAll('[data-ladder-tier]');
+          const vertical = isDesktop;
+          const tl = gsap.timeline({ scrollTrigger: { trigger: ladder, start: 'top 80%', once: true } });
+          tiersL.forEach((tier, i) => {
+            tl.from(
+              tier.querySelector('.ladder__head'),
+              { opacity: 0, y: 24, duration: 0.5, ease: 'power3.out' },
+              i * 0.25
+            )
+              .from(
+                tier.querySelector('[data-ladder-fill]'),
+                { [vertical ? 'scaleY' : 'scaleX']: 0, duration: 0.9, ease: 'power3.out' },
+                i * 0.25 + 0.1
+              )
+              .from(tier.querySelector('.ladder__benefit'), { opacity: 0, duration: 0.4 }, '<0.3');
+          });
+          const vip = tiersL[tiersL.length - 1]?.querySelector('.ladder__bird');
+          if (vip) gsap.to(vip, { y: -8, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        }
+
         const tiers = group.querySelectorAll('[data-tier]');
-        gsap.from(tiers, {
-          opacity: 0,
-          y: isDesktop ? 80 : 32,
-          duration: 0.7,
-          ease: 'power3.out',
-          stagger: 0.15,
-          scrollTrigger: { trigger: group.querySelector('.tiers'), start: 'top 85%', once: true },
-        });
+        if (tiers.length)
+          gsap.from(tiers, {
+            opacity: 0,
+            y: isDesktop ? 80 : 32,
+            duration: 0.7,
+            ease: 'power3.out',
+            stagger: 0.15,
+            scrollTrigger: { trigger: group.querySelector('.tiers'), start: 'top 85%', once: true },
+          });
       });
       return () => journeys.forEach((j) => j.classList.remove('journey--motion'));
     });

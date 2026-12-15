@@ -218,7 +218,7 @@ const es = {
     support: 'Diseñamos el sistema a la medida de tu operación.',
     primaryCta: { label: 'Diagnóstico sin costo', href: '#contacto' },
     trust: {
-      label: 'Algunos de los negocios que ya trabajan con nosotros',
+      label: 'Algunas de las empresas que ya trabajan con nosotros',
       logos: CLIENT_LOGOS,
       logoPending: '[PENDIENTE: logo]',
       more: 'negocios',
@@ -321,8 +321,6 @@ const es = {
       'Trabajamos con empresas en Lindavista, Gustavo A. Madero, Tláhuac, Nezahualcóyotl, Cuautitlán Izcalli, Otumba, Teotihuacán y más.',
     industriesTitle: { text: 'Industrias donde ya trabajamos.', accent: ['ya trabajamos'], tone: 'teal' },
     industriesLabel: 'Industrias',
-    swipeHint: 'Desliza para ver más',
-    clientsLabel: 'Clientes',
     // Descripciones basadas en proyectos reales. Belleza y Comercio en línea
     // no tienen caso publicado: [PENDIENTE: validar descripción].
     industries: [
@@ -331,49 +329,42 @@ const es = {
         icon: 'food',
         tone: 'ruby',
         detail: 'Menú digital, pedidos desde el celular, puntos para los clientes que regresan y pantallas en el local.',
-        clients: ['Edén', 'Soka Sushi & Bowls'],
       },
       {
         name: 'Ferreterías y comercio',
         icon: 'tool',
         tone: 'teal',
         detail: 'Punto de venta que funciona sin internet, cotizaciones, inventario y corte de caja.',
-        clients: ['Tlapalería Pirámide'],
       },
       {
         name: 'Salud y nutrición',
         icon: 'pulse',
         tone: 'green',
         detail: 'Agenda en línea que no choca entre sedes, expediente y seguimiento de cada paciente.',
-        clients: ['JM Nutriólogo'],
       },
       {
         name: 'Vidrio y aluminio',
         icon: 'window',
         tone: 'blue',
         detail: 'Cotizaciones en casa del cliente con PDF por WhatsApp y órdenes de trabajo con anticipo y fecha.',
-        clients: ['Soluciones en Vidrio Zammir'],
       },
       {
         name: 'Belleza',
         icon: 'sparkle',
         tone: 'ruby',
         detail: 'Agenda de citas, clientes frecuentes y presencia en Google.',
-        clients: [],
       },
       {
         name: 'Comercio en línea',
         icon: 'bag',
         tone: 'teal',
         detail: 'Tienda en línea y pedidos conectados a tu operación.',
-        clients: [],
       },
       {
         name: 'Servicios',
         icon: 'pin',
         tone: 'green',
         detail: 'Apareces en Google cuando te buscan en tu zona y los clientes te escriben directo por WhatsApp.',
-        clients: ['Repara tu Maleta'],
       },
     ],
     otherIndustry: { title: '¿Tu industria no está aquí?', detail: 'Cuéntanos cómo trabajas hoy.', href: '#contacto' },
@@ -409,7 +400,13 @@ const es = {
         tech: 'Landing, portales del nutriólogo y su asistente, agenda conectada a Google Calendar, historia clínica y reporte por link, lectura automática de reportes InBody y tienda de suplementos para apartar.',
         // Dato real confirmado por el cliente.
         result: { prefix: '~', value: 598, label: 'citas migradas desde Google Calendar el día del arranque.' },
-        screenshots: [null, null, null], // [PENDIENTE: capturas]
+        // [PENDIENTE: capturas] Los textos alternativos ya están listos; falta
+        // copiar los PNG (2560×1600) a esta PC y convertirlos a
+        // /cases/jm-{1-agenda-paciente,2-agenda-sedes,3-reporte}-1280.webp:
+        // 1 "Pantalla donde el paciente elige sede, día y hora de su cita antes de confirmarla."
+        // 2 "Calendario semanal del nutriólogo con las citas de las dos sedes; las de la Sede 2 llevan una franja azul."
+        // 3 "Recap personal del paciente con su puntuación InBody, masa grasa y gasto en reposo."
+        screenshots: [null, null, null],
       },
       {
         id: 'eden',
@@ -425,9 +422,34 @@ const es = {
           'Tener las comandas en orden.',
           'Vender con pantallas en el local.',
         ],
-        tech: 'Menú digital, pedidos en línea (comer ahí, recoger o para llevar), lealtad con código, integración con Loyverse y Google Maps, panel de comandas, 3 pantallas de 32" y llaveros NFC. Nuestro primer cliente.',
-        result: { value: '[PENDIENTE: dato real]', label: '' },
-        screenshots: [null, null, null], // [PENDIENTE: capturas]
+        tech: 'Menú digital, pedidos en línea (para recoger, comer ahí o envío a domicilio), programa de lealtad Edén Pass con QR, integración con Loyverse y Google Maps, panel de comandas, 3 pantallas de 32" y llaveros NFC. Nuestro primer cliente.',
+        // Dato real de la base de producción, consultado el 15/12/2026: solo clientes
+        // reales y pedidos entregados (sin dueño, cajeros, cancelados ni incompletos).
+        // 56 de 163 clientes con compra hicieron 2 o más pedidos (34.4%).
+        result: {
+          value: 56,
+          label: 'de los 163 clientes que compraron ya regresaron por otro pedido (34%), de julio a diciembre de 2026.',
+        },
+        screenshots: [
+          {
+            src: '/cases/eden-1-menu-1280.webp',
+            width: 1280,
+            height: 800,
+            alt: 'Menú digital de Edén con sus categorías (ensaladas, wraps, jugos, smoothies, bowls y embotellados) y los platillos con foto y precio.',
+          },
+          {
+            src: '/cases/eden-2-pedido-1280.webp',
+            width: 1280,
+            height: 800,
+            alt: 'Carrito de un pedido desde el celular: el cliente elige recoger, comer ahí o envío, y ve los puntos que suma en su Edén Pass.',
+          },
+          {
+            src: '/cases/eden-3-lealtad-1280.webp',
+            width: 1280,
+            height: 800,
+            alt: 'Programa de lealtad Edén Pass: credencial de socio con QR, cómo se acumulan puntos y los niveles Estándar, Plata, Oro y Diamante.',
+          },
+        ],
       },
       {
         id: 'maleta',
@@ -441,7 +463,27 @@ const es = {
         tech: '[PENDIENTE: detalle técnico]',
         // Dato del negocio del cliente (no es un resultado nuestro).
         result: { value: 'Más de 10,000', label: 'maletas reparadas.', kind: 'client' },
-        screenshots: [null, null, null], // [PENDIENTE: capturas]
+        // Capturas del sitio público reparatumaleta.com (15/12/2026).
+        screenshots: [
+          {
+            src: '/cases/maleta-1-portada-1280.webp',
+            width: 1280,
+            height: 800,
+            alt: 'Portada de reparatumaleta.com: "tu maleta tiene otro viaje", reparación de maletas en CDMX y Estado de México, con botón para cotizar por WhatsApp.',
+          },
+          {
+            src: '/cases/maleta-2-servicios-1280.webp',
+            width: 1280,
+            height: 800,
+            alt: 'Sección "¿qué le pasó a tu maleta?" con los servicios: ruedas, bastón, roturas, cierres y asas, cada uno con su botón para cotizar.',
+          },
+          {
+            src: '/cases/maleta-3-whatsapp-1280.webp',
+            width: 1280,
+            height: 800,
+            alt: 'Sección de contacto "escríbenos y empezamos" con los botones de WhatsApp y llamada, horario, taller y cobertura.',
+          },
+        ],
       },
     ],
     // Otros proyectos: una línea cada uno, con logo. El texto completo de
@@ -469,6 +511,13 @@ const es = {
         line: 'Si tienes un restaurante: tu menú y tu marca en línea, y reseñas con solo acercar el celular a una base en la mesa.',
       },
     ],
+    // Último renglón de "También construimos": invita a llenar el formulario
+    moreInvite: {
+      title: '¿Tienes otra empresa?',
+      line: 'Si tienes otra empresa y quieres que trabaje así, cuéntanos cómo la llevas hoy y te decimos qué podríamos construir.',
+      cta: 'Cuéntanos de tu empresa',
+      href: '#contacto',
+    },
   },
 
   // #metodo

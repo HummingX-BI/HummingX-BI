@@ -1,7 +1,8 @@
 /* ================================================================
    #problema — la frase se enciende y "hoy" se vuelve "con HummingX"
    Estado base (sin JS o movimiento reducido): todo legible,
-   tarjetas completas y las líneas de "hoy" tachadas.
+   la lista completa y las líneas de "hoy" tachadas. Sin tarjetas:
+   renglones con número, raya de color y flecha.
    ================================================================ */
 .problem {
   padding-block: var(--section-pad);
@@ -45,38 +46,60 @@
   color: var(--color-accent-ruby);
 }
 
-/* ── Tarjetas grandes: "hoy" tachado y la frase con HummingX ── */
-.problem__cards {
+/* ── Lista editorial: número, raya de color, "hoy" tachado → con HummingX ── */
+.problem__list {
   display: grid;
-  gap: var(--space-4);
 }
 
-.problem-card {
+.problem-row {
   position: relative;
   display: grid;
-  align-content: start;
-  gap: var(--space-5);
-  padding: var(--space-6);
-  border-radius: var(--radius-xl);
-  background-color: var(--card-soft);
-  transform-origin: center top;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-5);
+  padding-block: var(--space-6);
 }
 
-.problem-card--teal { --card: var(--color-accent-teal); --card-soft: var(--color-accent-teal-soft); }
-.problem-card--blue { --card: var(--color-accent-blue); --card-soft: var(--color-accent-blue-soft); }
-.problem-card--green { --card: var(--color-accent-green); --card-soft: var(--color-accent-green-soft); }
-.problem-card--ruby { --card: var(--color-accent-ruby); --card-soft: var(--color-accent-ruby-soft); }
-
-.problem-card__number {
-  font-size: var(--fs-body);
-  font-weight: var(--font-weight-semibold);
-  color: var(--card);
+.problem-row--teal {
+  --row: var(--color-accent-teal);
+}
+.problem-row--blue {
+  --row: var(--color-accent-blue);
+}
+.problem-row--green {
+  --row: var(--color-accent-green);
+}
+.problem-row--ruby {
+  --row: var(--color-accent-ruby);
 }
 
-.problem-card__label {
+/* Raya superior: hairline gris con un tramo de color que se dibuja */
+.problem-row__rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-image: linear-gradient(to right, var(--row) 0 30%, var(--color-line) 30% 100%);
+  transform-origin: left center;
+}
+
+.problem-row__number {
+  font-size: var(--fs-h2);
+  font-weight: var(--font-weight-light);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--row);
+}
+
+.problem-row__body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.problem-row__label {
   display: block;
   margin-bottom: var(--space-1);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
@@ -107,12 +130,30 @@
   pointer-events: none;
 }
 
-.problem__withus .problem-card__label {
-  color: var(--card);
+.problem__withus {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.problem-row__arrow {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-top: 0.15em;
+  border-radius: var(--radius-full);
+  background-color: var(--row);
+  color: var(--color-on-accent);
+}
+
+.problem-row__arrow .icon {
+  width: 16px;
+  height: 16px;
 }
 
 .problem__withus-text {
-  display: block;
   font-size: var(--fs-h4);
   font-weight: var(--font-weight-semibold);
   line-height: var(--lh-snug);
@@ -120,36 +161,32 @@
   color: var(--color-ink);
 }
 
-/* Celular animado: las tarjetas se apilan como un mazo, una encima de otra */
+/* Celular animado: cada renglón toma el lugar del anterior */
 @media (max-width: 767px) {
-  .problem.is-animated .problem__cards {
-    grid-template-areas: 'deck';
+  .problem.is-animated .problem__list {
+    grid-template-areas: 'row';
   }
 
-  .problem.is-animated .problem-card {
-    grid-area: deck;
-    min-height: 15rem;
-  }
-}
-
-/* ── Tableta: cuadrícula 2 × 2 ────────────────────────────────── */
-@media (min-width: 768px) {
-  .problem__cards {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-5);
-  }
-
-  .problem-card {
-    padding: var(--space-8);
+  .problem.is-animated .problem-row {
+    grid-area: row;
   }
 }
 
-/* ── Escritorio: frase a la izquierda, tarjetas a la derecha ──── */
+/* ── Escritorio: frase a la izquierda, lista a la derecha ─────── */
 @media (min-width: 1024px) {
   .problem__inner {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     align-items: center;
     gap: var(--space-16);
+  }
+
+  .problem-row {
+    column-gap: var(--space-8);
+    padding-block: var(--space-5);
+  }
+
+  .problem-row__number {
+    min-width: 2.2ch;
   }
 
   .problem__withus-text {

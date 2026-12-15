@@ -1,5 +1,5 @@
 /** #socios — Red de Socios HummingX (tono de exclusividad), explicada aquí mismo:
- *  recorrido de 4 pasos y niveles en escalera. Cada nivel tiene su colibrí:
+ *  recorrido de 4 pasos y niveles como podio de barras que crecen. Cada nivel tiene su colibrí:
  *  la misma marca en otro color, una familia. */
 import { accentText, esc, tone } from '../html.js';
 
@@ -25,6 +25,29 @@ export function partnerTiers(tiers, { withLevel = false } = {}) {
         ${withLevel && t.level ? `<p class="tier__level">${esc(t.level)}</p>` : ''}
         <p class="tier__name">${esc(t.name)}</p>
         <p class="tier__benefit">${esc(t.benefit)}</p>
+      </li>`
+    )
+    .join('\n');
+}
+
+/**
+ * Niveles en #socios (solo la landing): podio de barras que crecen.
+ * Celular: barras horizontales cada vez más largas y gruesas (VIP la mayor).
+ * Escritorio: pilares de altura creciente. /socios sigue usando partnerTiers.
+ */
+function tierLadder(tiers) {
+  return tiers
+    .map(
+      (t, i) => `<li class="ladder__tier ladder__tier--${tone(t.tone)}" data-ladder-tier>
+        <div class="ladder__head">
+          ${familyBird(t.tone, { size: 88, className: 'ladder__bird' })}
+          <div>
+            ${t.level ? `<p class="ladder__level">${esc(t.level)}</p>` : ''}
+            <p class="ladder__name">${esc(t.name)}</p>
+          </div>
+        </div>
+        <p class="ladder__benefit">${esc(t.benefit)}</p>
+        <span class="ladder__track" aria-hidden="true"><span class="ladder__fill" data-ladder-fill><span class="ladder__step">${i + 1}</span></span></span>
       </li>`
     )
     .join('\n');
@@ -64,8 +87,8 @@ ${steps}
 
     <div class="partners__block">
       <h3 class="partners__subtitle">${esc(p.tiersTitle)}</h3>
-      <ol class="tiers tiers--climb">
-${partnerTiers(p.tiers, { withLevel: true })}
+      <ol class="ladder" data-ladder>
+${tierLadder(p.tiers)}
       </ol>
       <p class="type-support partners__conditions">${esc(p.conditions)}</p>
     </div>

@@ -18,9 +18,9 @@ Ajuste del 14/12/2026: los casos destacados son los que mejor se ven hoy. Cada c
 
 | # | Cliente | Logo | Capturas (3) | Resultado / dato | Detalle técnico |
 |---|---------|------|--------------|------------------|-----------------|
-| 1 | JM Nutriólogo | listo | faltan | listo: ~598 citas migradas desde Google Calendar el día del arranque | listo |
-| 2 | Edén | listo | faltan | `[PENDIENTE: dato real]` | listo |
-| 3 | Repara tu Maleta | listo | faltan | "Dato del cliente: más de 10,000 maletas reparadas" | `[PENDIENTE: detalle técnico]` |
+| 1 | JM Nutriólogo | listo | faltan (los PNG están en otra computadora; alt listos en es.js) | listo: ~598 citas migradas desde Google Calendar el día del arranque | listo |
+| 2 | Edén | listo | listas (15/12/2026) | listo: 56 de 163 clientes con compra regresaron (34%), jul–dic 2026 | listo |
+| 3 | Repara tu Maleta | listo | listas (15/12/2026) | "Dato del cliente: más de 10,000 maletas reparadas" | `[PENDIENTE: detalle técnico]` |
 
 **También construimos** (una línea con logo, debajo de los casos): Tlapalería Pirámide,
 Soluciones en Vidrio Zammir y Soka Sushi & Bowls. El texto completo de Pirámide y Zammir
@@ -179,3 +179,28 @@ También se revisó:
 - Pantalla de entrada (~1.5 s): el colibrí entra volando, se revela el nombre, se
   llena la barra de cuatro colores y la pantalla sube como telón. Solo aparece en la
   primera visita de la sesión (`sessionStorage`) y nunca con movimiento reducido.
+
+## Sin tarjetas genéricas (15/12/2026)
+
+- Hero: franja de logos más grande; frase "Algunas de las empresas que ya
+  trabajan con nosotros".
+- #problema: lista editorial numerada (número grande, "Así trabajas hoy" tachado
+  y la solución con flecha). Mismo efecto de scroll.
+- #frenos: los 6 problemas son renglones grandes; al pasar el cursor su color
+  entra desde la izquierda y el elegido se queda lleno. La respuesta sigue
+  apareciendo abajo, ahora sin caja.
+- Industrias: renglones que se "encienden" al pasar por el centro de la pantalla.
+  Se quitaron los nombres de clientes (ya están en los logos) y el deslizamiento
+  lateral en celular. "¿Tu industria no está aquí?" es un enlace grande.
+- "También construimos": último renglón "+ ¿Tienes otra empresa?" que lleva a
+  #contacto.
+- Método: misma línea y puntos; cada paso es tipografía sin caja. El número del
+  paso activo se enciende y los demás quedan tenues.
+- Niveles de socios (solo la landing): podio de barras que crecen. En celular,
+  barras cada vez más largas y gruesas con VIP como la mayor; en escritorio,
+  pilares de altura creciente. /socios conserva las tarjetas.
+- Casos: Edén con 3 capturas y su resultado; Repara tu Maleta con 3 capturas de
+  su sitio público.
+- [ ] **JM Nutriólogo:** faltan los 3 PNG en esta computadora (se mandaron con
+      una ruta de Mac). Los textos alternativos ya están en `es.js`.
+- Servicios: se quedaron como estaban (paneles con maqueta).

@@ -12,22 +12,21 @@ export function trust(c) {
     )}</span></span></li>`
   );
 
-  // Franja grande de nombres (decorativa: la lista accesible son las tarjetas)
+  // Franja grande de nombres (decorativa: la lista accesible son los renglones)
   const band = t.industries.map(
-    (ind) => `<span class="industry-band__item industry-band__item--${tone(ind.tone)}">${icons[ind.icon] ?? ''}${esc(ind.name)}</span>`
+    (ind) =>
+      `<span class="industry-band__item industry-band__item--${tone(ind.tone)}">${icons[ind.icon] ?? ''}${esc(ind.name)}</span>`
   );
 
-  const cards = t.industries
+  // Industrias como renglones (sin tarjetas ni nombres de clientes: los logos ya están arriba)
+  const rows = t.industries
     .map(
-      (ind) => `<li class="industry industry--${tone(ind.tone)}" data-industry>
-        <span class="industry__icon">${icons[ind.icon] ?? ''}</span>
+      (ind, i) => `<li class="industry industry--${tone(ind.tone)}" data-industry>
+        <span class="industry__rule" aria-hidden="true"></span>
+        <span class="industry__index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+        <span class="industry__icon" aria-hidden="true">${icons[ind.icon] ?? ''}</span>
         <h4 class="industry__name">${esc(ind.name)}</h4>
         <p class="industry__detail">${esc(ind.detail)}</p>
-        ${
-          ind.clients.length
-            ? `<p class="industry__clients"><span class="sr-only">${esc(t.clientsLabel)}: </span>${ind.clients.map(esc).join(' · ')}</p>`
-            : ''
-        }
       </li>`
     )
     .join('\n');
@@ -48,19 +47,13 @@ ${logos.join('\n')}
         <figure class="trust__photo">${photo(c.photos.workshop, { sizes: '(min-width: 1024px) 560px, 100vw' })}</figure>
       </div>
       <ul class="industries" aria-label="${esc(t.industriesLabel)}" data-industries>
-${cards}
-        <li class="industry industry--other">
-          <a class="industry__link" href="${esc(t.otherIndustry.href)}">
-            <span class="industry__name">${esc(t.otherIndustry.title)}</span>
-            <span class="industry__detail">${esc(t.otherIndustry.detail)}</span>
-            <span class="industry__arrow">${icons.arrow}</span>
-          </a>
-        </li>
+${rows}
       </ul>
-      <div class="industries__nav" aria-hidden="true">
-        <span class="industries__hint">${esc(t.swipeHint)}${icons.arrow}</span>
-        <span class="industries__dots">${'<span class="industries__dot" data-industries-dot></span>'.repeat(t.industries.length + 1)}</span>
-      </div>
+      <a class="industries__other" href="${esc(t.otherIndustry.href)}">
+        <span class="industries__other-text"><span class="industries__other-title">${esc(t.otherIndustry.title)}</span>
+          <span class="industries__other-detail">${esc(t.otherIndustry.detail)}</span></span>
+        <span class="industries__other-arrow" aria-hidden="true">${icons.arrow}</span>
+      </a>
     </div>
   </div>
 </section>`;

@@ -1,0 +1,168 @@
+/* ================================================================
+   NIVELES EN #socios — podio de barras que crecen (solo la landing)
+   Celular: barras horizontales cada vez más largas y gruesas; VIP
+   la mayor, con colibrí y nombre más grandes.
+   Escritorio: pilares de altura creciente con bases alineadas.
+   Sin movimiento: las barras se ven completas.
+   ================================================================ */
+.ladder {
+  display: grid;
+  gap: var(--space-10);
+  margin-top: var(--space-10);
+}
+
+.ladder__tier {
+  --tier: var(--color-accent-teal);
+  --bar-w: 45%;
+  --bar-h: 0.625rem;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ladder__tier--teal {
+  --tier: var(--color-accent-teal);
+}
+.ladder__tier--blue {
+  --tier: var(--color-accent-blue);
+}
+.ladder__tier--green {
+  --tier: var(--color-accent-green);
+}
+.ladder__tier--ruby {
+  --tier: var(--color-accent-ruby);
+}
+
+.ladder__tier:nth-child(2) {
+  --bar-w: 72%;
+  --bar-h: 1rem;
+}
+.ladder__tier:nth-child(3) {
+  --bar-w: 100%;
+  --bar-h: 1.5rem;
+}
+
+.ladder__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ladder__bird {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+}
+
+.ladder__level {
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.ladder__name {
+  font-size: var(--fs-h2);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--tier);
+}
+
+.ladder__benefit {
+  font-size: var(--fs-body);
+  color: var(--color-text-secondary);
+}
+
+.ladder__track {
+  display: block;
+  width: var(--bar-w);
+  height: var(--bar-h);
+  border-radius: var(--radius-full);
+  background-color: var(--color-line);
+  overflow: hidden;
+}
+
+.ladder__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--tier);
+  transform-origin: left center;
+}
+
+.ladder__step {
+  display: none;
+}
+
+/* VIP: el nivel más alto se nota también en celular */
+.ladder__tier:last-child .ladder__bird {
+  width: 88px;
+  height: 88px;
+}
+
+.ladder__tier:last-child .ladder__name {
+  font-size: var(--fs-display);
+}
+
+.ladder__tier:last-child .ladder__benefit {
+  font-size: var(--fs-lead);
+  color: var(--color-ink);
+}
+
+/* ── Escritorio: pilares ─────────────────────────────────────── */
+@media (min-width: 768px) {
+  .ladder {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--space-6);
+  }
+
+  .ladder__tier {
+    --pillar: 7rem;
+  }
+  .ladder__tier:nth-child(2) {
+    --pillar: 11rem;
+  }
+  .ladder__tier:nth-child(3) {
+    --pillar: 16rem;
+  }
+
+  .ladder__head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .ladder__bird {
+    width: 72px;
+    height: 72px;
+  }
+
+  .ladder__track {
+    width: 100%;
+    height: var(--pillar);
+    margin-top: var(--space-4);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .ladder__fill {
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-4) var(--space-5);
+    transform-origin: center bottom;
+  }
+
+  .ladder__step {
+    display: block;
+    font-size: var(--fs-display);
+    font-weight: var(--font-weight-light);
+    line-height: 1;
+    color: var(--color-on-accent);
+  }
+
+  .ladder__tier:last-child .ladder__bird {
+    width: 112px;
+    height: 112px;
+  }
+}

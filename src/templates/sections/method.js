@@ -14,7 +14,7 @@ export function method(c) {
           <p class="method-step__number" aria-hidden="true">${esc(s.number)}</p>
           <h3 class="method-step__title">${esc(s.title)}</h3>
           <p class="method-step__detail">${esc(s.detail)}</p>
-          <p class="method-step__receives"><span class="method-step__receives-label">${esc(m.receivesLabel)}:</span> ${esc(
+          <p class="method-step__receives"><span class="method-step__receives-label">${esc(m.receivesLabel)}<span class="sr-only">:</span></span> ${esc(
         s.receives
       )}</p>
           ${s.note ? `<p class="method-step__note">${esc(s.note)}</p>` : ''}

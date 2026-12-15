@@ -1,5 +1,7 @@
 /* ================================================================
-   #frenos — mosaicos y respuesta
+   #frenos — renglones grandes para elegir y respuesta abajo
+   Sin mosaicos: cada opción es una frase a todo lo ancho. Al pasar el
+   cursor su color entra desde la izquierda; la elegida se queda llena.
    ================================================================ */
 /* Foto: en escritorio es una columna alta junto a los mosaicos; en celular
    se omite para que la sección sea solo la interacción. */
@@ -11,22 +13,146 @@
   margin-top: var(--space-4);
 }
 
-.blockers__tiles {
+.blockers__lines {
   margin-top: var(--space-8);
+  border-top: var(--border-hairline);
+}
+
+.blockers__item {
+  border-bottom: var(--border-hairline);
+}
+
+.need-line {
+  --need: var(--color-accent-teal);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-4) var(--space-3);
+  overflow: hidden;
+  text-align: left;
+  color: var(--color-ink);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.need-line--teal {
+  --need: var(--color-accent-teal);
+}
+.need-line--blue {
+  --need: var(--color-accent-blue);
+}
+.need-line--green {
+  --need: var(--color-accent-green);
+}
+.need-line--ruby {
+  --need: var(--color-accent-ruby);
+}
+
+/* Barrido de color: entra desde la izquierda (solo transform) */
+.need-line::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--need);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.need-line__index {
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--need);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.need-line__label {
+  font-size: var(--fs-h4);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+}
+
+.need-line__icon {
+  display: none;
+}
+
+.need-line__go {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  color: var(--need);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+.need-line__go .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.need-line:focus-visible {
+  outline: 2px solid var(--need);
+  outline-offset: -2px;
+}
+
+/* Elegida: se queda llena y la flecha apunta hacia la respuesta */
+.need-line[aria-pressed='true'] {
+  color: var(--color-on-accent);
+}
+
+.need-line[aria-pressed='true']::before {
+  transform: scaleX(1);
+}
+
+.need-line[aria-pressed='true'] .need-line__index,
+.need-line[aria-pressed='true'] .need-line__go {
+  color: var(--color-on-accent);
+}
+
+.need-line[aria-pressed='true'] .need-line__go {
+  transform: rotate(90deg);
+}
+
+@media (hover: hover) {
+  .need-line:hover {
+    color: var(--color-on-accent);
+  }
+
+  .need-line:hover::before {
+    transform: scaleX(1);
+  }
+
+  .need-line:hover .need-line__index,
+  .need-line:hover .need-line__go {
+    color: var(--color-on-accent);
+  }
+
+  .need-line:hover:not([aria-pressed='true']) .need-line__go {
+    transform: translateX(4px);
+  }
 }
 
 .blockers__answer {
   margin-top: var(--space-6);
 }
 
+/* Respuesta sin caja: texto grande con la raya del color elegido */
 .blockers__answer-body {
   display: grid;
   justify-items: start;
   gap: var(--space-6);
-  padding: var(--space-6);
-  border: var(--border-hairline);
-  border-radius: var(--radius-xl);
-  background-color: var(--color-surface);
+  padding-block: var(--space-4);
 }
 
 .blockers__panel[hidden] {
@@ -74,7 +200,45 @@ html:not(.js) .blockers__answer {
   .blockers__answer-body {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    padding: var(--space-8);
+  }
+
+  .need-line {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto auto;
+    gap: var(--space-5);
+    min-height: 76px;
+    padding-inline: var(--space-4);
+  }
+
+  .need-line__icon {
+    display: grid;
+    place-items: center;
+    color: var(--need);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  .need-line[aria-pressed='true'] .need-line__icon {
+    color: var(--color-on-accent);
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  .need-line:hover .need-line__icon {
+    color: var(--color-on-accent);
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .need-line__label {
+    font-size: 1.75rem;
   }
 }
 

@@ -1,7 +1,8 @@
 /* ================================================================
-   #metodo — línea vertical que se dibuja y seis pasos en tarjeta
+   #metodo — línea vertical que se dibuja y seis pasos sin caja
    Celular: línea a la izquierda. Escritorio: al centro, pasos alternados.
-   El paso activo se tiñe con su color.
+   Cada paso es tipografía: número enorme, título y lo que recibes. El
+   paso activo enciende su número con su color; los demás quedan tenues.
    ================================================================ */
 .method__title {
   max-width: 24ch;
@@ -59,13 +60,7 @@
 .method-step--ruby { --step-accent: var(--color-accent-ruby); --step-soft: var(--color-accent-ruby-soft); }
 
 .method-step__body {
-  padding: var(--space-6);
-  border: var(--border-hairline);
-  border-radius: var(--radius-xl);
-  background-color: var(--color-surface);
-  transition:
-    background-color var(--duration-base) var(--ease-out),
-    border-color var(--duration-base) var(--ease-out);
+  padding-block: var(--space-2) var(--space-6);
 }
 
 .method-step__dot {
@@ -87,10 +82,15 @@
 }
 
 .method-step__number {
-  font-size: var(--fs-display);
+  font-size: calc(var(--fs-display) * 1.5);
   font-weight: var(--font-weight-light);
-  line-height: 1;
+  line-height: 0.9;
+  letter-spacing: var(--tracking-tight);
   color: var(--step-accent);
+  transform-origin: left bottom;
+  transition:
+    color var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
 }
 
 .method-step__title {
@@ -110,39 +110,45 @@
   color: var(--color-text-secondary);
 }
 
+/* "Recibes": renglón con raya de su color, sin píldora */
 .method-step__receives {
-  display: inline-block;
-  margin-top: var(--space-4);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
-  background-color: var(--step-soft);
-  font-size: var(--fs-body);
+  display: grid;
+  gap: var(--space-1);
+  max-width: 32rem;
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--step-accent);
+  font-size: var(--fs-lead);
+  font-weight: var(--font-weight-medium);
   color: var(--color-ink);
 }
 
 .method-step__receives-label {
+  font-size: 0.8125rem;
   font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   color: var(--step-accent);
 }
 
 .method-step__note {
   margin-top: var(--space-4);
   max-width: 32rem;
-  padding: var(--space-4);
+  padding-left: var(--space-4);
   border-left: 2px solid var(--step-accent);
-  background-color: var(--color-bg-alt);
   font-size: var(--fs-body);
-  color: var(--color-ink);
+  color: var(--color-text-secondary);
 }
 
-/* Modo animado: el paso activo se tiñe; los demás quedan en gris */
-.method.is-animated .method-step.is-active .method-step__body {
-  border-color: var(--step-accent);
-  background-color: var(--step-soft);
+/* Modo animado: el número del paso activo se enciende y crece un poco;
+   los demás quedan tenues */
+.method.is-animated .method-step__number {
+  color: var(--color-ink-faint);
 }
 
-.method.is-animated .method-step.is-active .method-step__receives {
-  background-color: var(--color-surface);
+.method.is-animated .method-step.is-active .method-step__number {
+  color: var(--step-accent);
+  transform: scale(1.08);
 }
 
 .method.is-animated .method-step__title {
@@ -171,16 +177,25 @@
   }
 
   .method-step__body {
-    padding: var(--space-8) var(--space-10);
+    padding-block: 0 var(--space-8);
+  }
+
+  .method-step__number {
+    transform-origin: right bottom;
+  }
+
+  .method-step--right .method-step__number {
+    transform-origin: left bottom;
   }
 
   .method-step__dot {
-    top: var(--space-10);
+    top: var(--space-8);
     left: auto;
     right: calc(var(--dot) / -2);
   }
 
   .method-step__detail,
+  .method-step__receives,
   .method-step__note {
     margin-left: auto;
   }
@@ -198,16 +213,21 @@
   }
 
   .method-step--right .method-step__detail,
+  .method-step--right .method-step__receives,
   .method-step--right .method-step__note {
     margin-left: 0;
   }
 
   .method-step__note {
+    padding-left: 0;
+    padding-right: var(--space-4);
     border-left: 0;
     border-right: 2px solid var(--step-accent);
   }
 
   .method-step--right .method-step__note {
+    padding-right: 0;
+    padding-left: var(--space-4);
     border-right: 0;
     border-left: 2px solid var(--step-accent);
   }

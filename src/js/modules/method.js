@@ -2,7 +2,7 @@
  * ================================================================
  * MÓDULO: #metodo — la línea se dibuja con el scroll (scrub)
  * Cuando alcanza un paso, su punto se llena con su acento y el texto
- * sube; el paso activo queda en tinta y los demás en gris.
+ * sube; el número del paso activo se enciende y los demás quedan tenues.
  * ================================================================
  */
 import { gsap, onMotion } from '../utils/motion.js';

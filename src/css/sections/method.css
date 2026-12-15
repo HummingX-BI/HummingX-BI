@@ -1,0 +1,172 @@
+/* ================================================================
+   #metodo — línea vertical que se dibuja y seis pasos
+   Celular: línea a la izquierda. Escritorio: al centro, pasos alternados.
+   ================================================================ */
+.method__title {
+  max-width: 24ch;
+}
+
+.method__timeline {
+  position: relative;
+  margin-top: var(--space-12);
+  --dot: 20px;
+  --line-x: calc(var(--dot) / 2);
+}
+
+.method__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--line-x);
+  width: 2px;
+  transform: translateX(-50%);
+  background-color: var(--color-line);
+}
+
+.method__line-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-ink);
+  transform-origin: center top;
+}
+
+.method__steps {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.method-step {
+  position: relative;
+  padding-left: calc(var(--dot) + var(--space-6));
+}
+
+.method-step--teal { --step-accent: var(--color-accent-teal); }
+.method-step--blue { --step-accent: var(--color-accent-blue); }
+.method-step--green { --step-accent: var(--color-accent-green); }
+.method-step--ruby { --step-accent: var(--color-accent-ruby); }
+
+.method-step__dot {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border: 2px solid var(--step-accent);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg);
+}
+
+.method-step__dot-fill {
+  position: absolute;
+  inset: 2px;
+  border-radius: var(--radius-full);
+  background-color: var(--step-accent);
+}
+
+.method-step__number {
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--step-accent);
+}
+
+.method-step__title {
+  margin-top: var(--space-1);
+  font-size: var(--fs-h3);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.method-step__detail {
+  margin-top: var(--space-2);
+  max-width: 32rem;
+  font-size: var(--fs-lead);
+  color: var(--color-text-secondary);
+}
+
+.method-step__receives {
+  margin-top: var(--space-3);
+  font-size: var(--fs-body);
+  color: var(--color-ink);
+}
+
+.method-step__receives-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--step-accent);
+}
+
+.method-step__note {
+  margin-top: var(--space-4);
+  max-width: 32rem;
+  padding: var(--space-4);
+  border-left: 2px solid var(--step-accent);
+  background-color: var(--color-bg-alt);
+  font-size: var(--fs-body);
+  color: var(--color-ink);
+}
+
+/* Modo animado: solo el paso activo en tinta, los demás en gris */
+.method.is-animated .method-step__title {
+  color: var(--color-text-support);
+}
+
+.method.is-animated .method-step.is-active .method-step__title {
+  color: var(--color-ink);
+}
+
+/* ── Escritorio: línea al centro y pasos alternados ───────────── */
+@media (min-width: 1024px) {
+  .method__timeline {
+    --line-x: 50%;
+  }
+
+  .method__steps {
+    gap: var(--space-8);
+  }
+
+  .method-step {
+    width: 50%;
+    padding-left: 0;
+    padding-right: var(--space-12);
+    text-align: right;
+  }
+
+  .method-step__dot {
+    left: auto;
+    right: calc(var(--dot) / -2);
+  }
+
+  .method-step__detail,
+  .method-step__note {
+    margin-left: auto;
+  }
+
+  .method-step--right {
+    margin-left: 50%;
+    padding-right: 0;
+    padding-left: var(--space-12);
+    text-align: left;
+  }
+
+  .method-step--right .method-step__dot {
+    right: auto;
+    left: calc(var(--dot) / -2);
+  }
+
+  .method-step--right .method-step__detail,
+  .method-step--right .method-step__note {
+    margin-left: 0;
+  }
+
+  .method-step__note {
+    border-left: 0;
+    border-right: 2px solid var(--step-accent);
+  }
+
+  .method-step--right .method-step__note {
+    border-right: 0;
+    border-left: 2px solid var(--step-accent);
+  }
+}

@@ -8,6 +8,7 @@
 import { BlockersModule } from './modules/blockers.js';
 import { CasesModule } from './modules/cases.js';
 import { HeroModule } from './modules/hero.js';
+import { MethodModule } from './modules/method.js';
 import { NavbarModule } from './modules/navbar.js';
 import { ProblemModule } from './modules/problem.js';
 import { ProgressBarModule } from './modules/progressBar.js';
@@ -29,6 +30,7 @@ const MODULES = [
   ServicesModule,
   TrustModule,
   CasesModule,
+  MethodModule,
 ];
 
 MODULES.forEach((module) => module.init());

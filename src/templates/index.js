@@ -8,6 +8,7 @@ import { head, progressBar, siteFooter, siteHeader, skipLink, whatsappFloat } fr
 import { blockers } from './sections/blockers.js';
 import { cases } from './sections/cases.js';
 import { hero } from './sections/hero.js';
+import { method } from './sections/method.js';
 import { problem } from './sections/problem.js';
 import { services } from './sections/services.js';
 import { trust } from './sections/trust.js';
@@ -17,7 +18,7 @@ const stub = (id) => () => `<section id="${id}" class="section" aria-label="${id
 
 /* Orden de la landing: inicio, problema, frenos, servicios, confianza,
    casos, metodo, testimonios, socios, faq, contacto. */
-const LANDING_SECTIONS = [hero, problem, blockers, services, trust, cases, stub('metodo'), stub('testimonios'), stub('socios'), stub('faq'), stub('contacto')];
+const LANDING_SECTIONS = [hero, problem, blockers, services, trust, cases, method, stub('testimonios'), stub('socios'), stub('faq'), stub('contacto')];
 
 function chrome(c, main, opts = {}) {
   return [

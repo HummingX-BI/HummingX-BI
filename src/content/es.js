@@ -183,8 +183,8 @@ const es = {
     title: 'HummingX BI | Software a la medida, automatización e IA para empresas',
     description:
       'Software a la medida, automatización, inteligencia de negocios y agentes de IA para empresas en CDMX y Estado de México. Diagnóstico sin costo.',
-    ogImage: '/brand/og-hummingx.png', // [PENDIENTE: imagen OG final 1200x630 con el logo sobre fondo claro]
-    ogImageAlt: 'Logotipo de HummingX BI sobre fondo claro',
+    ogImage: '/brand/og-hummingx.png', // 1200×630: colibrí, nombre, frase y barra de marca (15/12/2026)
+    ogImageAlt: 'HummingX BI: software a la medida, automatización e IA para que tu negocio trabaje por ti.',
     themeColor: '#FCFCFB',
   },
 
@@ -193,6 +193,8 @@ const es = {
     logoAlt: 'HummingX BI',
     coverage: 'CDMX y Estado de México',
     whatsappUrl: WHATSAPP_URL,
+    whatsappNumber: WHATSAPP_NUMBER,
+    areaServed: ['Ciudad de México', 'Estado de México'],
     portalUrl: PORTAL_URL,
     email: 'hummingxbi@gmail.com',
   },
@@ -687,7 +689,7 @@ const es = {
     tiers: PARTNER_TIERS,
     tierText: TIER_TEXT,
     conditions:
-      'Los beneficios dependen de tu nivel, del tipo de servicio y de las condiciones vigentes del programa. [PENDIENTE: enlace a condiciones del programa]',
+      'Los beneficios dependen de tu nivel, del tipo de servicio y de las condiciones vigentes del programa.',
   },
 
   // #faq
@@ -707,10 +709,6 @@ const es = {
       {
         question: '¿Se conecta con lo que ya uso?',
         answer: 'En la mayoría de los casos sí: lo revisamos en el diagnóstico.',
-      },
-      {
-        question: '¿Cuánto tardan?',
-        answer: '[PENDIENTE: rango real de entrega por tipo de proyecto]',
       },
       {
         question: '¿Qué pasa después de entregarlo?',
@@ -767,10 +765,9 @@ const es = {
     social: [
       { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/hummingx.bi/' },
       { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/hummingx-bi/' },
-      { id: 'facebook', label: 'Facebook', href: null }, // [PENDIENTE: enlace de Facebook]
-      { id: 'tiktok', label: 'TikTok', href: null }, // [PENDIENTE: enlace de TikTok]
+      // Solo se muestran las redes con enlace. Agregar Facebook y TikTok aquí
+      // cuando estén listas (los íconos ya existen: 'facebook', 'tiktok').
     ],
-    socialPending: '[PENDIENTE: enlace]',
     whatsappLabel: 'WhatsApp',
     copyright: '© {year} HummingX BI. Todos los derechos reservados.',
   },
@@ -793,7 +790,7 @@ const es = {
     tiers: PARTNER_TIERS,
     tierText: TIER_TEXT,
     conditions:
-      'Los beneficios dependen de tu nivel, del tipo de servicio y de las condiciones vigentes del programa. [PENDIENTE: enlace a condiciones del programa]',
+      'Los beneficios dependen de tu nivel, del tipo de servicio y de las condiciones vigentes del programa.',
     portal: {
       title: '¿Ya tienes un proyecto con nosotros?',
       label: 'Ingresa al portal',

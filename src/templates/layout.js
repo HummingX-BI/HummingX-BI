@@ -47,8 +47,30 @@ export function head(c, { title, description, path = '/' } = {}) {
     `<meta name="twitter:image:alt" content="${esc(m.ogImageAlt)}" />`,
     `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />`,
     `<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />`,
+    `<link rel="icon" href="/favicon.ico" sizes="48x48" />`,
     `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />`,
+    path === '/' ? structuredData(c) : '',
   ]);
+}
+
+/** Datos del negocio para buscadores (JSON-LD). Solo datos reales del contenido. */
+function structuredData(c) {
+  const m = c.meta;
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: c.brand.name,
+    url: `${m.siteUrl}/`,
+    logo: `${m.siteUrl}/brand/logo-180.png`,
+    image: `${m.siteUrl}${m.ogImage}`,
+    description: m.description,
+    email: c.brand.email,
+    telephone: `+${c.brand.whatsappNumber}`,
+    areaServed: c.brand.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name })),
+    sameAs: c.footer.social.filter((s) => s.href).map((s) => s.href),
+  };
+  // Escapar "<" evita cerrar la etiqueta <script> desde el contenido.
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
 /**
@@ -142,14 +164,12 @@ export function siteFooter(c) {
     )
     .join('\n');
   const social = f.social
-    .map((s) =>
-      s.href
-        ? `<li><a class="site-footer__social" href="${esc(s.href)}" ${externalAttrs()} aria-label="${esc(s.label)} ${esc(
-            c.nav.newTab
-          )}">${icons[s.id] ?? ''}</a></li>`
-        : `<li><span class="site-footer__social site-footer__social--pending" title="${esc(f.socialPending)}">${
-            icons[s.id] ?? ''
-          }<span class="site-footer__pending">${esc(s.label)} ${esc(f.socialPending)}</span></span></li>`
+    .filter((s) => s.href)
+    .map(
+      (s) =>
+        `<li><a class="site-footer__social" href="${esc(s.href)}" ${externalAttrs()} aria-label="${esc(s.label)} ${esc(
+          c.nav.newTab
+        )}">${icons[s.id] ?? ''}</a></li>`
     )
     .join('\n');
 

@@ -100,15 +100,7 @@ a.site-footer__social:focus-visible {
   border-color: var(--color-ink);
 }
 
-.site-footer__social--pending {
-  padding-inline: var(--space-4);
-  border-style: dashed;
-  color: var(--color-text-secondary);
-}
 
-.site-footer__pending {
-  font-size: var(--fs-body);
-}
 
 .site-footer__bottom {
   margin-top: var(--space-12);

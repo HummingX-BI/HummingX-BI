@@ -12,6 +12,7 @@ import { ProblemModule } from './modules/problem.js';
 import { ProgressBarModule } from './modules/progressBar.js';
 import { ServicesModule } from './modules/services.js';
 import { SmoothScrollModule } from './modules/smoothScroll.js';
+import { TrustModule } from './modules/trust.js';
 import { WhatsappFloatModule } from './modules/whatsappFloat.js';
 
 const MODULES = [
@@ -25,6 +26,7 @@ const MODULES = [
   ProblemModule,
   BlockersModule,
   ServicesModule,
+  TrustModule,
 ];
 
 MODULES.forEach((module) => module.init());

@@ -1,0 +1,97 @@
+/* ================================================================
+   #confianza — logos sin cajas, cifras e industrias
+   ================================================================ */
+.trust {
+  overflow: hidden;
+}
+
+.trust__logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-4);
+  margin-top: var(--space-12);
+}
+
+.trust__logo {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.trust__logo .logo-mark {
+  opacity: 0.7;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.trust__logo .logo-mark__name {
+  font-size: var(--fs-body);
+  white-space: normal;
+}
+
+.trust__logo .logo-mark__note {
+  white-space: normal;
+}
+
+@media (hover: hover) {
+  .trust__logo .logo-mark:hover {
+    opacity: 1;
+  }
+}
+
+.trust__stats {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+  padding-top: var(--space-10);
+  border-top: var(--border-hairline);
+}
+
+.trust__stat {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.trust__stat-value {
+  font-size: var(--fs-display);
+  font-weight: var(--font-weight-light);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent-green);
+}
+
+.trust__stat:nth-child(2) .trust__stat-value { color: var(--color-accent-blue); }
+.trust__stat:nth-child(3) .trust__stat-value { color: var(--color-accent-teal); }
+
+.trust__stat-label {
+  font-size: var(--fs-lead);
+  color: var(--color-ink);
+}
+
+.trust__stat-note {
+  font-size: var(--fs-body);
+  color: var(--color-text-secondary);
+}
+
+.trust__location {
+  margin-top: var(--space-10);
+  max-width: 44rem;
+  font-size: var(--fs-body);
+  color: var(--color-text-secondary);
+}
+
+.trust__industries {
+  margin-top: var(--space-10);
+}
+
+@media (min-width: 768px) {
+  .trust__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .trust__logos {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-10) var(--space-6);
+  }
+}

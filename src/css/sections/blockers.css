@@ -1,0 +1,62 @@
+/* ================================================================
+   #frenos — chips y respuesta
+   ================================================================ */
+.blockers__support {
+  margin-top: var(--space-4);
+}
+
+.blockers__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.blockers__answer {
+  margin-top: var(--space-6);
+}
+
+.blockers__answer-body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  padding: var(--space-6) 0 var(--space-2) var(--space-6);
+  border-left: 3px solid var(--color-accent-teal);
+}
+
+.blockers__panel[hidden] {
+  display: none;
+}
+
+.blockers__answer-text {
+  max-width: 34rem;
+  font-size: var(--fs-h4);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--lh-snug);
+  color: var(--color-ink);
+}
+
+.blockers__service {
+  margin-top: var(--space-3);
+  font-size: var(--fs-body);
+  color: var(--color-text-secondary);
+}
+
+.blockers__service-label {
+  margin-right: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent-teal);
+}
+
+/* Sin JS: no hay selección posible; se oculta la respuesta vacía */
+html:not(.js) .blockers__answer {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .blockers__inner {
+    max-width: 64rem;
+  }
+}

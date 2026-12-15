@@ -5,6 +5,7 @@
  * inicializa. Cada módulo revisa si su sección existe en la página.
  * ================================================================
  */
+import { BlockersModule } from './modules/blockers.js';
 import { HeroModule } from './modules/hero.js';
 import { NavbarModule } from './modules/navbar.js';
 import { ProblemModule } from './modules/problem.js';
@@ -21,6 +22,7 @@ const MODULES = [
   // Secciones, en orden de aparición (importa para los pins de ScrollTrigger)
   HeroModule,
   ProblemModule,
+  BlockersModule,
 ];
 
 MODULES.forEach((module) => module.init());

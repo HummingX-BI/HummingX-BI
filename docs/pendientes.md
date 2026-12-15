@@ -18,9 +18,9 @@ Ajuste del 14/12/2026: los casos destacados son los que mejor se ven hoy. Cada c
 
 | # | Cliente | Logo | Capturas (3) | Resultado / dato | Detalle técnico |
 |---|---------|------|--------------|------------------|-----------------|
-| 1 | JM Nutriólogo | falta | faltan | listo: ~598 citas migradas desde Google Calendar el día del arranque | listo |
-| 2 | Edén | falta | faltan | `[PENDIENTE: dato real]` | listo |
-| 3 | Repara tu Maleta | falta | faltan | "Dato del cliente: más de 10,000 maletas reparadas" | `[PENDIENTE: detalle técnico]` |
+| 1 | JM Nutriólogo | listo | faltan | listo: ~598 citas migradas desde Google Calendar el día del arranque | listo |
+| 2 | Edén | listo | faltan | `[PENDIENTE: dato real]` | listo |
+| 3 | Repara tu Maleta | listo | faltan | "Dato del cliente: más de 10,000 maletas reparadas" | `[PENDIENTE: detalle técnico]` |
 
 **También construimos** (una línea con logo, debajo de los casos): Tlapalería Pirámide,
 Soluciones en Vidrio Zammir y Soka Sushi & Bowls. El texto completo de Pirámide y Zammir
@@ -37,12 +37,25 @@ Il Preciso Beauty.
 
 ## 2. Logos de clientes (#inicio, #confianza y #casos)
 
-- [ ] Archivos de logo de los 9 clientes, en este orden: Edén, Tlapalería Pirámide,
-      JM Nutriólogo, Soluciones en Vidrio Zammir, Repara tu Maleta, Soka Sushi & Bowls,
-      Pupilentes AGO, SAV Medical, Il Preciso Beauty. Hoy se muestra el nombre con
-      `[PENDIENTE: logo]`. Dónde: `CLIENT_LOGOS` (campo `src`) y el campo `logo` de cada
-      caso y de "También construimos" en `es.js`. Un mismo archivo sirve para todos.
-      Al final de la franja de logos aparece "+ negocios".
+- [x] Los 9 logos listos (15/12/2026), en vector en `public/clients/` y a color:
+      - Tlapalería Pirámide: archivo del cliente tal cual (versión verde #0F766E, sin fondo).
+      - JM Nutriólogo y SAV Medical: el cliente los mandó como PNG dentro de un SVG;
+        se trazaron a vector (SAV conserva su recuadro azul porque sus letras son blancas).
+      - Pupilentes AGO: versión plana del medallón 3D (aro, ojo y letras trazados; la
+        "A" en relieve redibujada a mano). Conviene que el cliente la vea.
+      - Il Preciso Beauty: llegó en PNG (plata sobre fondo oscuro); se trazó solo el
+        monograma, en gris oscuro, para que se lea sobre fondo claro.
+      - Soluciones en Vidrio Zammir: por ahora la versión adaptada por HummingX (verde
+        #0A3F3B, sin texto). [PENDIENTE: el logo original café con "ZAMMIR Soluciones en
+        Vidrio y Aluminio"; la carpeta `original\` llegó vacía]. Confirmar cuál se publica.
+      - Edén: archivo del cliente con fondo verde (la versión transparente tiene letras
+        blancas y no se ve en fondo claro), con el marco recortado al contenido.
+      - Soka Sushi & Bowls: llegó como PNG dentro de un SVG; se trazó a vector (letras
+        blancas, contorno naranja y sombra rojiza).
+      - Repara tu Maleta: archivo del cliente (texto negro sobre amarillo), con el marco
+        recortado al texto.
+      - Dónde cambiarlos: objeto `LOGO` en `es.js` (archivo y proporción); de ahí lo toman
+        `CLIENT_LOGOS`, cada caso y "También construimos". La franja cierra con "+ negocios".
 
 ## 3. Testimonios (#testimonios)
 

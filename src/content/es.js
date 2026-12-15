@@ -79,16 +79,33 @@ const NEEDS = [
 /* Clientes autorizados por contrato (el cliente confidencial NO aparece).
    Orden acordado. Pupilentes AGO, SAV Medical e Il Preciso Beauty van solo
    como logo (sin caso ni descripción) hasta nuevo aviso. */
+/* Archivos de logo de los 9 clientes (vectores en public/clients/, entregados
+   el 15/12/2026). width/height = proporción del dibujo; la altura en pantalla la
+   pone el CSS. "tall" = logo casi cuadrado, se muestra un poco más alto para
+   que pese lo mismo que los horizontales. */
+const LOGO = {
+  eden: { src: '/clients/eden.svg', width: 1535, height: 960 }, // fondo verde, recortado al contenido
+  piramide: { src: '/clients/tlapaleria-piramide.svg', width: 349, height: 185 }, // versión verde #0F766E, sin fondo
+  // Zammir: versión adaptada por HummingX (verde, sin texto). [PENDIENTE: el original café con texto no llegó]
+  zammir: { src: '/clients/zammir.svg', width: 926, height: 898, tall: true },
+  jm: { src: '/clients/jm-nutriologo.svg', width: 1243, height: 568 },
+  maleta: { src: '/clients/repara-tu-maleta.svg', width: 350, height: 265 }, // fondo amarillo, recortado al texto
+  soka: { src: '/clients/soka-sushi.svg', width: 696, height: 235 },
+  ago: { src: '/clients/pupilentes-ago.svg', width: 402, height: 394, tall: true },
+  sav: { src: '/clients/sav-medical.svg', width: 1360, height: 680 },
+  ip: { src: '/clients/il-preciso-beauty.svg', width: 661, height: 716, tall: true },
+};
+
 const CLIENT_LOGOS = [
-  { name: 'Edén', src: null },
-  { name: 'Tlapalería Pirámide', src: null },
-  { name: 'JM Nutriólogo', src: null },
-  { name: 'Soluciones en Vidrio Zammir', src: null },
-  { name: 'Repara tu Maleta', src: null },
-  { name: 'Soka Sushi & Bowls', src: null },
-  { name: 'Pupilentes AGO', src: null },
-  { name: 'SAV Medical', src: null },
-  { name: 'Il Preciso Beauty', src: null },
+  { name: 'Edén', ...LOGO.eden },
+  { name: 'Tlapalería Pirámide', ...LOGO.piramide },
+  { name: 'JM Nutriólogo', ...LOGO.jm },
+  { name: 'Soluciones en Vidrio Zammir', ...LOGO.zammir },
+  { name: 'Repara tu Maleta', ...LOGO.maleta },
+  { name: 'Soka Sushi & Bowls', ...LOGO.soka },
+  { name: 'Pupilentes AGO', ...LOGO.ago },
+  { name: 'SAV Medical', ...LOGO.sav },
+  { name: 'Il Preciso Beauty', ...LOGO.ip },
 ];
 
 // Red de Socios: los mismos pasos y niveles en #socios y en /socios/.
@@ -381,7 +398,7 @@ const es = {
         client: 'JM Nutriólogo',
         industry: 'Consultorio de nutrición · dos sedes',
         tone: 'green',
-        logo: null, // [PENDIENTE: logo]
+        logo: LOGO.jm,
         fit: 'un consultorio, clínica o cualquier negocio que vive de citas.',
         headline: 'Tus pacientes agendan solos y tu agenda no choca, aunque tengas dos sedes.',
         canDo: [
@@ -399,7 +416,7 @@ const es = {
         client: 'Edén',
         industry: 'Barra de ensaladas y jugos',
         tone: 'ruby',
-        logo: null, // [PENDIENTE: logo]
+        logo: LOGO.eden,
         fit: 'un restaurante, cafetería o barra de comida.',
         headline: 'Tus clientes piden desde su celular y regresan por sus puntos.',
         canDo: [
@@ -417,7 +434,7 @@ const es = {
         client: 'Repara tu Maleta',
         industry: 'Reparación de maletas',
         tone: 'blue',
-        logo: null, // [PENDIENTE: logo]
+        logo: LOGO.maleta,
         fit: 'un taller o servicio local.',
         headline: 'Apareces en Google cuando te buscan en tu zona y los clientes te escriben directo por WhatsApp.',
         canDo: ['Aparecer en Google cuando te buscan en tu zona.', 'Que los clientes te escriban directo por WhatsApp.'],
@@ -434,7 +451,7 @@ const es = {
       {
         id: 'piramide',
         client: 'Tlapalería Pirámide',
-        logo: null, // [PENDIENTE: logo]
+        logo: LOGO.piramide,
         line: 'Si tienes una ferretería o comercio de mostrador: vendes, cotizas y cierras caja aunque se caiga el internet.',
       },
       {
@@ -442,13 +459,13 @@ const es = {
         // inventario, tiene portal para clientes o imprime tickets.
         id: 'zammir',
         client: 'Soluciones en Vidrio Zammir',
-        logo: null, // [PENDIENTE: logo]
+        logo: LOGO.zammir,
         line: 'Si mides, fabricas e instalas: cotizas en casa del cliente y le mandas el PDF por WhatsApp antes de irte.',
       },
       {
         id: 'soka',
         client: 'Soka Sushi & Bowls',
-        logo: null, // [PENDIENTE: logo]
+        logo: LOGO.soka,
         line: 'Si tienes un restaurante: tu menú y tu marca en línea, y reseñas con solo acercar el celular a una base en la mesa.',
       },
     ],

@@ -10,7 +10,7 @@ import { icons } from './icons.js';
  */
 export function logoMark(logo, pendingText, { className = '' } = {}) {
   if (logo.src) {
-    return `<span class="logo-mark ${className}"><img class="logo-mark__img" src="${esc(logo.src)}" alt="${esc(
+    return `<span class="logo-mark${logo.tall ? ' logo-mark--tall' : ''} ${className}"><img class="logo-mark__img" src="${esc(logo.src)}" alt="${esc(
       logo.name
     )}" width="${logo.width ?? 160}" height="${logo.height ?? 64}" loading="lazy" decoding="async" /></span>`;
   }

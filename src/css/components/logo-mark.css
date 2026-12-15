@@ -1,5 +1,6 @@
 /* ================================================================
-   LOGO DE CLIENTE — gris; toma su color al pasar el cursor
+   LOGO DE CLIENTE — siempre a color (es la prueba real; en gris se
+   pierden el amarillo de JM o el azul de SAV).
    Mientras no hay archivo, se muestra el nombre y [PENDIENTE: logo].
    ================================================================ */
 .logo-mark {
@@ -16,11 +17,12 @@
   height: 40px;
   max-width: 160px;
   object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.7;
-  transition:
-    filter var(--duration-base) var(--ease-out),
-    opacity var(--duration-base) var(--ease-out);
+}
+
+/* Logos casi cuadrados (medallón, monograma): un poco más altos para que
+   pesen lo mismo que los horizontales a 40px. */
+.logo-mark--tall .logo-mark__img {
+  height: 56px;
 }
 
 .logo-mark__name {
@@ -39,11 +41,6 @@
 }
 
 @media (hover: hover) {
-  .logo-mark:hover .logo-mark__img {
-    filter: none;
-    opacity: 1;
-  }
-
   .logo-mark:hover .logo-mark__name {
     color: var(--color-ink);
   }

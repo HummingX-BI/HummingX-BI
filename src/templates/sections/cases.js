@@ -47,7 +47,7 @@ function featured(cs, k, pendingLogo) {
       ${result(cs.result, k)}
       <div class="case__tech">
         <div class="case__client">
-          ${logoMark({ name: cs.client, src: cs.logo }, pendingLogo, { className: 'case__logo' })}
+          ${logoMark({ name: cs.client, ...cs.logo }, pendingLogo, { className: 'case__logo' })}
           <p class="case__industry"><span class="sr-only">${esc(k.clientLabel)}: ${esc(cs.client)}. </span>${esc(cs.industry)}</p>
         </div>
         <p class="case__tech-text"><span class="case__tech-label">${esc(k.techLabel)}:</span> ${esc(cs.tech)}</p>
@@ -61,7 +61,7 @@ function featured(cs, k, pendingLogo) {
 
 function more(d, pendingLogo) {
   return `<li class="case-mini">
-        ${logoMark({ name: d.client, src: d.logo }, pendingLogo, { className: 'case-mini__logo' })}
+        ${logoMark({ name: d.client, ...d.logo }, pendingLogo, { className: 'case-mini__logo' })}
         <p class="case-mini__line">${esc(d.line)}</p>
       </li>`;
 }

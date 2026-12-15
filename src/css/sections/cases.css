@@ -61,15 +61,22 @@
   color: var(--color-text-secondary);
 }
 
-.case__tech-text {
+/* Lo que construimos: piezas separadas por un punto, en gris y pequeñas */
+.case__built {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) 0;
   margin-top: var(--space-3);
   max-width: 36rem;
-  font-size: var(--fs-body);
+  font-size: 0.875rem;
+  line-height: var(--lh-snug);
   color: var(--color-text-secondary);
 }
 
-.case__tech-label {
-  font-weight: var(--font-weight-semibold);
+.case__built-item:not(:last-child)::after {
+  content: '·';
+  margin-inline: var(--space-2);
+  color: var(--color-ink-faint);
 }
 
 .case__label {

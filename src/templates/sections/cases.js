@@ -51,13 +51,21 @@ function featured(cs, k, pendingLogo) {
           ${logoMark({ name: cs.client, ...cs.logo }, pendingLogo, { className: 'case__logo' })}
           <p class="case__industry"><span class="sr-only">${esc(k.clientLabel)}: ${esc(cs.client)}. </span>${esc(cs.industry)}</p>
         </div>
-        <p class="case__tech-text"><span class="case__tech-label">${esc(k.techLabel)}:</span> ${esc(cs.tech)}</p>
+        ${builtList(cs.tech, k)}
       </div>
     </div>
     <div class="case__media" aria-hidden="${cs.screenshots.every((s) => !s) ? 'true' : 'false'}">
       ${cs.screenshots.map((shot, i) => device(shot, i, k.screenshotPending)).join('\n')}
     </div>
   </article>`;
+}
+
+/** Lo que construimos: piezas cortas en una línea ligera, sin etiqueta visible. */
+function builtList(tech, k) {
+  const items = Array.isArray(tech) ? tech : [tech];
+  return `<ul class="case__built" aria-label="${esc(k.techLabel)}">${items
+    .map((t) => `<li class="case__built-item">${esc(t)}</li>`)
+    .join('')}</ul>`;
 }
 
 function more(d, pendingLogo) {

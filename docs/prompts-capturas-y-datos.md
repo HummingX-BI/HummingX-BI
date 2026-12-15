@@ -1,6 +1,6 @@
 # Prompts para conseguir capturas y datos pendientes de #casos
 
-Cuatro prompts listos para copiar y pegar, cada uno a un agente distinto. Cada prompt va
+Cinco prompts listos para copiar y pegar, cada uno a un agente distinto. Cada prompt va
 completo: el agente no sabe nada de la landing ni de este proyecto.
 
 | # | Para quién | Qué devuelve |
@@ -9,6 +9,7 @@ completo: el agente no sabe nada de la landing ni de este proyecto.
 | 2 | Agente que construye el sistema de Edén | El dato real de resultado (+ 1 captura opcional del panel) |
 | 3 | Agente de IA con navegador | 3 capturas de reparatumaleta.com |
 | 4 | Agente de IA con navegador | 3 capturas de www.eden-ensaladas.com |
+| 5 | Agente que construyó el sitio de Repara tu Maleta | Lista corta de lo que se construyó |
 
 En la landing, cada caso muestra **3 capturas horizontales 16:10** escalonadas dentro de un
 marco. Por eso todos los prompts piden el mismo formato. Cuando lleguen, pásame la carpeta y
@@ -168,3 +169,53 @@ ENTREGA
 - Por cada captura, una línea en español que describa lo que se ve (texto alternativo).
 - Si alguna sección no existe o pide iniciar sesión, dímelo en lugar de capturar otra cosa.
 ```
+
+---
+
+## 5. Lo que construimos para Repara tu Maleta (agente que construyó su sitio)
+
+```text
+Construiste el sitio y los sistemas de Repara tu Maleta (reparatumaleta.com), un
+taller de reparación de maletas en CDMX y Estado de México. Necesito una lista
+corta de LO QUE CONSTRUIMOS para mostrarla en el caso de éxito de la landing de
+HummingX BI.
+
+Cómo se va a ver: una sola línea de piezas cortas separadas por "·", en gris y
+pequeña, debajo del logo del cliente. Ejemplo real de otro caso (Edén):
+  Menú digital · Pedidos para recoger, comer ahí o a domicilio · Lealtad Edén
+  Pass con QR · Integración con Loyverse y Google Maps · Panel de comandas ·
+  3 pantallas de 32" · Llaveros NFC
+
+Lo que ya dice el caso (para no repetirlo ni contradecirlo):
+  "Apareces en Google cuando te buscan en tu zona y los clientes te escriben
+  directo por WhatsApp."
+
+Reglas:
+1. Solo cosas que de verdad existen y están funcionando hoy. Revisa el código y
+   el sitio en producción antes de responder. Nada planeado ni a medias.
+2. Entre 4 y 7 piezas. Cada una de máximo 45 caracteres, en español, sin
+   tecnicismos que un dueño de negocio no entienda (di "Botón para cotizar por
+   WhatsApp", no "deep link wa.me").
+3. Empieza con mayúscula, sin punto final.
+4. Ideas de qué revisar (incluye solo lo que exista): sitio web, servicios con
+   botón para cotizar, WhatsApp y llamada directa, galería de antes y después,
+   ficha de Google / SEO local, mapa del taller, redes sociales, formularios,
+   panel o sistema interno, integraciones.
+5. NO incluyas cifras de visitas, ventas ni clientes, ni datos privados del
+   cliente, contraseñas o claves. No digas que fue el primer cliente ni nada
+   sobre el orden de los clientes.
+6. Si algo no lo puedes confirmar, déjalo fuera y dímelo aparte.
+
+Devuélveme exactamente esto:
+
+PIEZAS
+- ...
+- ...
+
+NO CONFIRMADO (si hay)
+- ...
+
+FUENTE
+- Qué revisaste para confirmar cada pieza (archivo, ruta o página).
+```
+

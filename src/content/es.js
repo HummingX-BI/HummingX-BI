@@ -378,7 +378,7 @@ const es = {
     fitLead: 'Si tu negocio es',
     canDoLabel: 'Lo que podrías hacer',
     resultLabel: 'Resultado',
-    techLabel: 'Detalle técnico',
+    techLabel: 'Lo que construimos', // solo para lectores de pantalla
     clientLabel: 'Caso real',
     clientFactLabel: 'Dato del cliente',
     screenshotPending: '[PENDIENTE: capturas]',
@@ -397,7 +397,14 @@ const es = {
           'Que la agenda no se cruce entre sedes.',
           'Que cada paciente reciba su seguimiento sin capturar todo a mano.',
         ],
-        tech: 'Landing, portales del nutriólogo y su asistente, agenda conectada a Google Calendar, historia clínica y reporte por link, lectura automática de reportes InBody y tienda de suplementos para apartar.',
+        tech: [
+          'Landing',
+          'Portales del nutriólogo y su asistente',
+          'Agenda conectada a Google Calendar',
+          'Historia clínica y reporte por link',
+          'Lectura automática de reportes InBody',
+          'Tienda de suplementos para apartar',
+        ],
         // Dato real confirmado por el cliente.
         result: { prefix: '~', value: 598, label: 'citas migradas desde Google Calendar el día del arranque.' },
         // Capturas del sistema con datos de demostración (15/12/2026).
@@ -436,7 +443,15 @@ const es = {
           'Tener las comandas en orden.',
           'Vender con pantallas en el local.',
         ],
-        tech: 'Menú digital, pedidos en línea (para recoger, comer ahí o envío a domicilio), programa de lealtad Edén Pass con QR, integración con Loyverse y Google Maps, panel de comandas, 3 pantallas de 32" y llaveros NFC. Nuestro primer cliente.',
+        tech: [
+          'Menú digital',
+          'Pedidos para recoger, comer ahí o a domicilio',
+          'Lealtad Edén Pass con QR',
+          'Integración con Loyverse y Google Maps',
+          'Panel de comandas',
+          '3 pantallas de 32"',
+          'Llaveros NFC',
+        ],
         // Dato real de la base de producción, consultado el 15/12/2026: solo clientes
         // reales y pedidos entregados (sin dueño, cajeros, cancelados ni incompletos).
         // 56 de 163 clientes con compra hicieron 2 o más pedidos (34.4%).

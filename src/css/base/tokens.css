@@ -1,74 +1,53 @@
 /* ================================================================
-   VARIABLES DEL SISTEMA DE DISEÑO (Design Tokens)
+   TOKENS DEL SISTEMA DE DISEÑO — Rediseño HummingX BI
+   Fuente de verdad: docs/landing-brief.md
+   Tema claro únicamente. Sin tema oscuro, sin degradados.
    ================================================================ */
 :root {
-  /* ── Fondos (Consultoría Premium Clara) ───────────────────────── */
-  --color-bg-deepest: #F3F4F6;
-  --color-bg-base: #FAFAF9; /* Crema casi puro */
-  --color-bg-mid: #FFFFFF;
-  --color-bg-elevated: #FFFFFF;
-  --color-bg-card: #FFFFFF;
-  --color-bg-card-hover: #F9FAFB;
+  /* ── Fondos ──────────────────────────────────────────────────── */
+  --color-bg: #FCFCFB;            /* Fondo principal */
+  --color-bg-alt: #F4F6F6;        /* Fondo secundario (bandas alternas) */
 
-  /* ── Acentos (HummingX BI) ──────────────────────────────────── */
-  --color-gold: #00E5A0; /* Acento primario - Verde HummingX */
-  --color-gold-light: #33EAB3;
-  --color-gold-dim: #00B37E;
-  --color-gold-glow: rgba(0, 229, 160, 0.08);
-  --color-gold-glow-md: rgba(0, 229, 160, 0.14);
+  /* ── Texto ───────────────────────────────────────────────────── */
+  --color-ink: #10202B;           /* Tinta: titulares y texto principal */
+  --color-text-secondary: #4A5763;
+  --color-text-support: #7A8792;  /* Gris de apoyo: líneas de apoyo, notas */
 
-  --color-blue: #0066FF; /* Acento secundario - Azul HummingX */
-  --color-blue-glow-md: rgba(0, 102, 255, 0.10); /* Tinte azul suave (íconos pares) */
+  /* ── Líneas ──────────────────────────────────────────────────── */
+  --color-line: #DDE3E6;
 
-  /* ── Colores de marcas sociales (íconos de contacto) ─────────── */
-  --color-wa: #25D366;                       /* WhatsApp */
-  --color-wa-soft: rgba(37, 211, 102, 0.10);
-  --color-fb: #1877F2;                       /* Facebook */
-  --color-fb-soft: rgba(24, 119, 242, 0.10);
-  --color-ig: #C13584;                       /* Instagram */
-  --color-ig-soft: rgba(193, 53, 132, 0.10);
+  /* ── Acentos (tonos oscuros del colibrí) ─────────────────────── */
+  --color-accent-teal: #0E6B6E;   /* Turquesa — acento por defecto */
+  --color-accent-blue: #163E66;   /* Azul */
+  --color-accent-green: #1F5C43;  /* Verde */
+  --color-accent-ruby: #8E1B3D;   /* Rubí */
+  --color-accent: var(--color-accent-teal);
 
-  /* Alias compatibles */
-  --color-teal: var(--color-gold);
-  --color-teal-light: var(--color-gold-light);
-  --color-teal-glow: var(--color-gold-glow);
-  --color-teal-glow-strong: var(--color-gold-glow-md);
-  --color-purple: var(--color-blue);
-  --color-purple-light: #3385FF;
-  --color-purple-glow: rgba(0, 102, 255, 0.08);
+  /* ── Tipografía ──────────────────────────────────────────────── */
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  /* ── Textos ─────────────────────────────────────────────────── */
-  --color-text-primary: #111827; /* Casi negro */
-  --color-text-secondary: #6B7280; /* Gris medio */
-  --color-text-muted: #9CA3AF; /* Placeholder */
-  --color-text-accent: var(--color-blue);
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 
-  /* ── Bordes ─────────────────────────────────────────────────── */
-  --color-border: #E5E7EB; /* Gris muy claro */
-  --color-border-subtle: #F3F4F6;
-  --color-border-accent: rgba(0, 229, 160, 0.3);
-  --color-border-hover: rgba(0, 229, 160, 0.5);
+  /* Escala (móvil primero). Escritorio: 64 / 48 / 32 / 24 / 18 / 16 px.
+     En celular el titular principal queda en 42 px (brief: 40–44 px). */
+  --fs-display: 2.625rem;   /* 42 → 64 px  titular principal */
+  --fs-h2: 2rem;            /* 32 → 48 px  frase protagonista de bloque */
+  --fs-h3: 1.5rem;          /* 24 → 32 px */
+  --fs-h4: 1.25rem;         /* 20 → 24 px */
+  --fs-lead: 1.125rem;      /* 18 px       línea de apoyo / texto destacado */
+  --fs-body: 1rem;          /* 16 px       cuerpo */
 
-  /* --- Tipografía --- */
-  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
-  --font-heading: 'Inter Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --lh-tight: 1.1;          /* titulares grandes */
+  --lh-snug: 1.25;          /* titulares medianos */
+  --lh-body: 1.6;           /* cuerpo */
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.08em;
 
-  /* Escala tipográfica */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
-  --text-5xl: 3rem;
-  --text-6xl: 3.75rem;
-  --text-7xl: 4.5rem;
-
-  /* --- Espaciado --- */
+  /* ── Espaciado ───────────────────────────────────────────────── */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -83,69 +62,53 @@
   --space-24: 6rem;
   --space-32: 8rem;
 
-  /* --- Contenedor --- */
+  /* ── Contenedor ──────────────────────────────────────────────── */
   --container-max: 1280px;
   --container-pad: var(--space-6);
 
-  /* ── Border Radius ─────────────────────────────────────────── */
+  /* ── Radios ──────────────────────────────────────────────────── */
   --radius-xs: 4px;
   --radius-sm: 6px;
-  --radius-md: 8px; /* Tarjetas */
+  --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
-  --radius-full: 9999px; /* Pills/Botones */
+  --radius-full: 9999px;
 
-  /* ── Sombras (Sutiles) ─────────────────────────────────────── */
-  --shadow-depth: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-  --shadow-depth-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
-  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  --shadow-gold-glow: 0 0 20px rgba(0, 229, 160, 0.15);
-  /* Elevación marcada (tarjetas hero / dashboard) */
-  --shadow-xl: 0 30px 60px -15px rgba(0, 0, 0, 0.18), 0 12px 24px -8px rgba(0, 0, 0, 0.10);
+  /* ── Bordes ──────────────────────────────────────────────────── */
+  --border-hairline: 1px solid var(--color-line);
 
-  /* Aliases de compatibilidad */
-  --shadow-glow-teal: none;
-  --shadow-glow-purple: none;
-  --shadow-card: var(--shadow-depth);
-  --shadow-card-hover: var(--shadow-depth-hover);
-  --shadow-btn: none;
-  --shadow-btn-hover: var(--shadow-depth);
-
-  /* ── Transiciones ──────────────────────────────────────────── */
-  --transition-fast: 150ms cubic-bezier(0.25, 1, 0.5, 1);
-  --transition-base: 300ms cubic-bezier(0.25, 1, 0.5, 1);
-  --transition-slow: 500ms cubic-bezier(0.25, 1, 0.5, 1);
-  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  /* --- Z-index --- */
-  --z-preloader: 9999;
-  --z-cursor: 9998;
-  --z-navbar: 1000;
-  --z-overlay: 800;
-  --z-dropdown: 900;
-  --z-base: 1;
+  /* ── Movimiento ──────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
 }
 
-/* Token de transición usado por el acordeón FAQ */
-:root {
-  --transition-normal: 350ms cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/* ── Overrides responsive del padding de contenedor ───────────── */
+/* ── Escritorio ───────────────────────────────────────────────── */
 @media (min-width: 768px) {
   :root {
     --container-pad: var(--space-8);
+    --fs-display: 3.25rem;  /* 52 px tableta */
+    --fs-h2: 2.5rem;        /* 40 px */
+    --fs-h3: 1.75rem;       /* 28 px */
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --container-pad: var(--space-10);
+    --container-pad: var(--space-12);
+    --fs-display: 4rem;     /* 64 px */
+    --fs-h2: 3rem;          /* 48 px */
+    --fs-h3: 2rem;          /* 32 px */
+    --fs-h4: 1.5rem;        /* 24 px */
   }
 }
 
-@media (min-width: 1280px) {
+/* ── Movimiento reducido ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
   :root {
-    --container-pad: var(--space-12);
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
   }
 }

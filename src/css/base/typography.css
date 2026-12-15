@@ -1,19 +1,86 @@
 /* ================================================================
-   TIPOGRAFÍA — helpers de texto
-   ================================================================
-   Las familias se auto-hospedan vía @fontsource (importadas al
-   inicio de main.css y empaquetadas por Vite). Aquí solo viven los
-   helpers de texto.
+   TIPOGRAFÍA — Poppins (auto-hospedada vía @fontsource, ver main.css)
+   Jerarquía del brief: frase protagonista grande · 1–2 palabras en
+   acento · dato o visual · línea de apoyo en gris.
    ================================================================ */
 
-/* Texto en acento dorado (sin gradiente — el gradiente teal→purple es firma de IA) */
-.gradient-text {
-  color: var(--color-gold);
-  /* Usar color sólido elegante en lugar de gradiente IA */
-  display: inline-block;
+.type-display,
+.type-h2,
+.type-h3,
+.type-h4 {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
 }
 
-/* X de HummingX en acento dorado */
-.accent-x {
-  color: var(--color-gold);
+.type-display {
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+}
+
+.type-h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+}
+
+.type-h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+}
+
+.type-h4 {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-snug);
+  font-weight: var(--font-weight-medium);
+}
+
+.type-lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+}
+
+.type-body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-secondary);
+}
+
+/* Línea de apoyo en gris */
+.type-support {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-support);
+}
+
+/* Etiqueta corta sobre un bloque (eyebrow) */
+.type-label {
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-support);
+}
+
+/* Palabras en color de acento dentro de la frase protagonista.
+   Las genera src/js/utils/accent.js a partir del contenido. */
+.accent {
+  color: var(--color-accent);
+}
+
+.accent--teal {
+  color: var(--color-accent-teal);
+}
+
+.accent--blue {
+  color: var(--color-accent-blue);
+}
+
+.accent--green {
+  color: var(--color-accent-green);
+}
+
+.accent--ruby {
+  color: var(--color-accent-ruby);
 }

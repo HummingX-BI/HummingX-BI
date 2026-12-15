@@ -14,7 +14,6 @@ import { injectSVGs } from './utils/svgInject.js';
 import { setFooterYear } from './utils/dom.js';
 
 /* ── Módulos base (DOM listo + SVGs inyectados) ──────────────── */
-import { PreloaderModule } from './modules/preloader.js';
 import { NavbarModule } from './modules/navbar.js';
 // import { ParticlesModule } from './modules/particles.js';
 import { ServicesMasterDetailModule } from './modules/servicesTabs.js';
@@ -38,9 +37,6 @@ import { ScrollRevealEnhancedModule } from './modules/scrollReveal.js';
    Arranca todos los módulos en el orden correcto.
    ================================================================ */
 function initApp() {
-  // Preloader: primero en iniciar
-  PreloaderModule.init();
-
   // El resto se inicializa después de que el DOM esté completamente listo
   const onReady = () => {
     // Inyectar SVGs dinámicamente antes de arrancar módulos que interactúan con ellos

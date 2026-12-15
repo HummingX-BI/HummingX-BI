@@ -1,0 +1,153 @@
+/* ================================================================
+   #problema — la frase se enciende y "hoy" se vuelve "con HummingX"
+   Estado base (sin JS o movimiento reducido): todo legible,
+   dos columnas completas y las líneas de "hoy" tachadas.
+   ================================================================ */
+.problem {
+  padding-block: var(--section-pad);
+  background-color: var(--color-bg);
+}
+
+.problem__inner {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.problem__title {
+  max-width: 22ch;
+}
+
+.problem__word {
+  position: relative;
+  display: inline-block; /* la capa encendida queda exactamente encima */
+  color: var(--color-ink);
+}
+
+.problem__word--accent {
+  color: var(--color-accent-ruby);
+}
+
+/* Modo animado: palabra apagada + capa encendida (solo opacidad) */
+.problem.is-dimmed .problem__word {
+  color: var(--color-ink-faint);
+}
+
+.problem.is-dimmed .problem__word::after {
+  content: attr(data-text);
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+  color: var(--color-ink);
+  opacity: var(--lit, 0);
+}
+
+.problem.is-dimmed .problem__word--accent::after {
+  color: var(--color-accent-ruby);
+}
+
+/* ── Comparación ──────────────────────────────────────────────── */
+.problem__heads {
+  display: none;
+}
+
+.problem__rows {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.problem__row {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-6);
+  border-top: var(--border-hairline);
+}
+
+.problem__today {
+  font-size: var(--fs-lead);
+  color: var(--color-text-secondary);
+}
+
+.problem__today-text {
+  position: relative;
+  display: inline-block;
+}
+
+.problem__strike {
+  /* Una raya por renglón (funciona aunque el texto ocupe dos líneas) */
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(0.55lh - 1px),
+    currentColor calc(0.55lh - 1px) calc(0.55lh + 1px),
+    transparent calc(0.55lh + 1px) 1lh
+  );
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.problem__withus {
+  font-size: var(--fs-h4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-teal);
+}
+
+/* Celular animado: cada línea se transforma en el mismo lugar */
+@media (max-width: 767px) {
+  .problem.is-animated .problem__row {
+    grid-template-areas: 'line';
+  }
+
+  .problem.is-animated .problem__today,
+  .problem.is-animated .problem__withus {
+    grid-area: line;
+    align-self: center;
+  }
+}
+
+/* ── Escritorio: dos columnas ─────────────────────────────────── */
+@media (min-width: 768px) {
+  .problem__heads,
+  .problem__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+  }
+
+  .problem__head {
+    font-size: var(--fs-body);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .problem__head--withus {
+    color: var(--color-accent-teal);
+  }
+
+  .problem__compare {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .problem__rows {
+    gap: 0;
+  }
+
+  .problem__row {
+    padding-block: var(--space-5);
+  }
+}
+
+/* Con la sección fija, todo cabe en una pantalla */
+.problem.is-animated {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--nav-h) + var(--space-6)) var(--space-8);
+}
+
+.problem.is-animated .problem__inner {
+  gap: var(--space-8);
+}

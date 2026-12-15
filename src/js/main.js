@@ -7,6 +7,7 @@
  */
 import { HeroModule } from './modules/hero.js';
 import { NavbarModule } from './modules/navbar.js';
+import { ProblemModule } from './modules/problem.js';
 import { ProgressBarModule } from './modules/progressBar.js';
 import { SmoothScrollModule } from './modules/smoothScroll.js';
 import { WhatsappFloatModule } from './modules/whatsappFloat.js';
@@ -19,6 +20,7 @@ const MODULES = [
   WhatsappFloatModule,
   // Secciones, en orden de aparición (importa para los pins de ScrollTrigger)
   HeroModule,
+  ProblemModule,
 ];
 
 MODULES.forEach((module) => module.init());

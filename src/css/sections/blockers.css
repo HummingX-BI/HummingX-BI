@@ -1,6 +1,16 @@
 /* ================================================================
    #frenos — mosaicos y respuesta
    ================================================================ */
+.blockers__head {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.blockers__photo {
+  aspect-ratio: 16 / 10;
+}
+
 .blockers__support {
   margin-top: var(--space-4);
 }
@@ -75,5 +85,10 @@ html:not(.js) .blockers__answer {
 @media (min-width: 1024px) {
   .blockers__inner {
     max-width: 64rem;
+  }
+
+  .blockers__head {
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: var(--space-12);
   }
 }

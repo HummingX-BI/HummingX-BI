@@ -7,6 +7,17 @@
   max-width: 24ch;
 }
 
+.method__photo {
+  margin-top: var(--space-10);
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 768px) {
+  .method__photo {
+    aspect-ratio: 21 / 9;
+  }
+}
+
 .method__timeline {
   position: relative;
   margin-top: var(--space-16);

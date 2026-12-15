@@ -1,7 +1,7 @@
 /** #confianza — logos reales ("y más negocios") e industrias con lo que construimos en cada una. */
 import { accentText, esc, tone } from '../html.js';
 import { icons } from '../icons.js';
-import { logoMark, marquee } from '../parts.js';
+import { logoMark, marquee, photo } from '../parts.js';
 
 export function trust(c) {
   const t = c.trust;
@@ -43,7 +43,10 @@ ${logos.join('\n')}
   <div class="trust__industries">
     <div aria-hidden="true">${marquee(band, { className: 'industry-band' })}</div>
     <div class="container">
-      <h3 class="type-h3 trust__industries-title">${accentText(t.industriesTitle)}</h3>
+      <div class="trust__industries-head">
+        <h3 class="type-h3 trust__industries-title">${accentText(t.industriesTitle)}</h3>
+        <figure class="trust__photo">${photo(c.photos.workshop, { sizes: '(min-width: 1024px) 560px, 100vw' })}</figure>
+      </div>
       <ul class="industries" aria-label="${esc(t.industriesLabel)}" data-industries>
 ${cards}
         <li class="industry industry--other">

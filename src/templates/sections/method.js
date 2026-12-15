@@ -1,5 +1,6 @@
 /** #metodo — línea vertical que se dibuja con el scroll y seis pasos. */
 import { accentText, esc } from '../html.js';
+import { photo } from '../parts.js';
 
 const TONES = ['teal', 'blue', 'green', 'ruby'];
 
@@ -25,6 +26,7 @@ export function method(c) {
   return `<section class="method section" id="metodo" aria-labelledby="method-title" data-method>
   <div class="container">
     <h2 class="type-h2 method__title" id="method-title">${accentText(m.headline)}</h2>
+    <figure class="method__photo">${photo(c.photos.meeting, { sizes: '(min-width: 1280px) 1184px, 100vw' })}</figure>
     <div class="method__timeline" data-method-timeline>
       <span class="method__line" aria-hidden="true"><span class="method__line-fill" data-method-line></span></span>
       <ol class="method__steps">

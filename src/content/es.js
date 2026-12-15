@@ -151,6 +151,15 @@ const es = {
     pos: { title: 'Punto de venta', cta: 'Cobrar', offline: 'Sin internet' },
   },
 
+  // Fotos ilustrativas generadas con IA (no son clientes reales: sin nombres ni
+  // pies de foto que lo sugieran). Archivos en public/photos/.
+  photos: {
+    paper: { name: 'mostrador-papeles', ratio: [16, 9], alt: 'Dueño de una ferretería revisando libretas y notas de papel en su mostrador.' },
+    meeting: { name: 'diagnostico', ratio: [16, 9], alt: 'Consultor mostrando un sistema en la laptop a la dueña de un negocio.' },
+    workshop: { name: 'taller-tableta', ratio: [16, 9], alt: 'Dueño de un taller de vidrio y aluminio revisando gráficas en una tableta.' },
+    owner: { name: 'negocio-whatsapp', ratio: [16, 9], alt: 'Dueña de una barra de jugos escribiendo un mensaje en su celular.' },
+  },
+
   // #inicio
   hero: {
     label: 'Software a la medida · Automatización · Datos e IA',

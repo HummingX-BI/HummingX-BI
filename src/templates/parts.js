@@ -57,3 +57,14 @@ export function optionTile(option, { as = 'button', attrs = '' } = {}) {
           ${inner}
         </button>`;
 }
+
+/**
+ * Foto responsiva (WebP en 3 anchos: 640, 1024 y 1600 px).
+ * photo = { name, alt, ratio: [ancho, alto] } → /photos/{name}-{w}.webp
+ */
+export function photo(p, { sizes = '100vw', className = '' } = {}) {
+  const [rw, rh] = p.ratio;
+  const srcset = [640, 1024, 1600].map((w) => `/photos/${p.name}-${w}.webp ${w}w`).join(', ');
+  return `<img class="photo ${className}" src="/photos/${esc(p.name)}-1024.webp" srcset="${srcset}" sizes="${esc(sizes)}"
+    width="${rw * 100}" height="${rh * 100}" alt="${esc(p.alt)}" loading="lazy" decoding="async" />`;
+}

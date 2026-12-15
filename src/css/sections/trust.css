@@ -93,8 +93,22 @@
 .industry-band__item--green { --band: var(--color-accent-green); }
 .industry-band__item--ruby { --band: var(--color-accent-ruby); }
 
-.trust__industries-title {
+.trust__industries-head {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
   margin-top: var(--space-12);
+}
+
+.trust__photo {
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 1024px) {
+  .trust__industries-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--space-16);
+  }
 }
 
 /* Tarjetas: en celular se deslizan de lado; en escritorio, cuadrícula */

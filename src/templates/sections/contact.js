@@ -1,7 +1,7 @@
 /** #contacto — formulario corto que arma el mensaje y abre WhatsApp. Nada se guarda en servidor. */
 import { accentText, esc, fill } from '../html.js';
 import { icons } from '../icons.js';
-import { optionTile } from '../parts.js';
+import { optionTile, photo } from '../parts.js';
 
 export function contact(c) {
   const k = c.contact;
@@ -20,6 +20,8 @@ export function contact(c) {
       <p class="type-lead contact__support">${esc(k.support)}</p>
       <h3 class="contact-next__title">${esc(k.nextTitle)}</h3>
       <ol class="contact-next">${next}</ol>
+      <div class="contact-visual">
+      <figure class="contact__photo">${photo(c.photos.owner, { sizes: '(min-width: 1024px) 460px, 100vw' })}</figure>
       <div class="contact-preview" aria-hidden="true">
         <p class="contact-preview__title">${esc(k.preview.title)}</p>
         <div class="ill ill-phone contact-preview__phone">
@@ -31,6 +33,7 @@ export function contact(c) {
             )}">${esc(previewText)}</p>
           </div>
         </div>
+      </div>
       </div>
     </div>
     <form class="contact-form" novalidate aria-label="${esc(f.ariaLabel)}" data-contact-form

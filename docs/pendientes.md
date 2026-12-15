@@ -70,8 +70,13 @@ Il Preciso Beauty.
 - [ ] **Capturas reales** para los 4 servicios (sistema, tablero, flujo/agente, página).
       Mientras tanto cada panel muestra una ilustración de producto hecha en HTML/CSS
       (sin cifras); se reemplaza poniendo `image` en `services.items`.
-- [ ] **Fotos reales** (equipo trabajando, un cliente en su negocio, alguien revisando un
-      tablero). Mejor fotos propias que de banco; si no hay, decidir si se generan.
+- [ ] **Fotos reales.** Por ahora hay 4 fotos **generadas con IA** (ElevenLabs, modelo
+      Seedream 5 Pro) en `public/photos/`: ferretero con papeles (#frenos), consultor con
+      dueña en laptop (#metodo), dueño de taller con tableta (#confianza) y dueña de barra
+      de jugos con su celular (#contacto). Son ilustrativas: no son clientes ni equipo
+      real y no llevan nombre ni pie de foto. Para cambiarlas por fotos propias, reemplazar
+      los archivos `{nombre}-640/1024/1600.webp` (16:9) y ajustar el `alt` en
+      `photos` de `src/content/es.js`.
 - El hero ya no muestra el logo: muestra una escena de producto (tablero, pedido por
       WhatsApp y corte de caja). Ya no hace falta el SVG de líneas del colibrí.
 - [ ] **Imagen para compartir (Open Graph) final**, 1200×630. Hoy hay una provisional

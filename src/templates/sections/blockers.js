@@ -1,7 +1,7 @@
 /** #frenos — el visitante elige su problema y ve cómo lo resolvemos. */
 import { accentText, esc, tone } from '../html.js';
 import { icons } from '../icons.js';
-import { optionTile } from '../parts.js';
+import { optionTile, photo } from '../parts.js';
 
 export function blockers(c) {
   const b = c.blockers;
@@ -24,8 +24,13 @@ export function blockers(c) {
 
   return `<section class="blockers section" id="frenos" aria-labelledby="blockers-title" data-blockers>
   <div class="container blockers__inner">
-    <h2 class="type-h2 blockers__title" id="blockers-title">${accentText(b.headline)}</h2>
-    <p class="type-support blockers__support">${esc(b.support)}</p>
+    <div class="blockers__head">
+      <div>
+        <h2 class="type-h2 blockers__title" id="blockers-title">${accentText(b.headline)}</h2>
+        <p class="type-support blockers__support">${esc(b.support)}</p>
+      </div>
+      <figure class="blockers__photo">${photo(c.photos.paper, { sizes: '(min-width: 1024px) 420px, 100vw' })}</figure>
+    </div>
     <ul class="tiles blockers__tiles" role="list" aria-label="${esc(b.groupLabel)}" data-blockers-tiles>
 ${tiles}
     </ul>

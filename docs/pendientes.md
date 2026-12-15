@@ -18,7 +18,7 @@ Ajuste del 14/12/2026: los casos destacados son los que mejor se ven hoy. Cada c
 
 | # | Cliente | Logo | Capturas (3) | Resultado / dato | Detalle técnico |
 |---|---------|------|--------------|------------------|-----------------|
-| 1 | JM Nutriólogo | listo | faltan (los PNG están en otra computadora; alt listos en es.js) | listo: ~598 citas migradas desde Google Calendar el día del arranque | listo |
+| 1 | JM Nutriólogo | listo | listas (15/12/2026) | listo: ~598 citas migradas desde Google Calendar el día del arranque | listo |
 | 2 | Edén | listo | listas (15/12/2026) | listo: 56 de 163 clientes con compra regresaron (34%), jul–dic 2026 | listo |
 | 3 | Repara tu Maleta | listo | listas (15/12/2026) | "Dato del cliente: más de 10,000 maletas reparadas" | `[PENDIENTE: detalle técnico]` |
 
@@ -201,6 +201,6 @@ También se revisó:
   pilares de altura creciente. /socios conserva las tarjetas.
 - Casos: Edén con 3 capturas y su resultado; Repara tu Maleta con 3 capturas de
   su sitio público.
-- [ ] **JM Nutriólogo:** faltan los 3 PNG en esta computadora (se mandaron con
-      una ruta de Mac). Los textos alternativos ya están en `es.js`.
+- JM Nutriólogo: 3 capturas con datos de demostración (agenda del paciente,
+  calendario de las dos sedes y recap InBody).
 - Servicios: se quedaron como estaban (paneles con maqueta).

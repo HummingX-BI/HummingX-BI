@@ -400,13 +400,27 @@ const es = {
         tech: 'Landing, portales del nutriólogo y su asistente, agenda conectada a Google Calendar, historia clínica y reporte por link, lectura automática de reportes InBody y tienda de suplementos para apartar.',
         // Dato real confirmado por el cliente.
         result: { prefix: '~', value: 598, label: 'citas migradas desde Google Calendar el día del arranque.' },
-        // [PENDIENTE: capturas] Los textos alternativos ya están listos; falta
-        // copiar los PNG (2560×1600) a esta PC y convertirlos a
-        // /cases/jm-{1-agenda-paciente,2-agenda-sedes,3-reporte}-1280.webp:
-        // 1 "Pantalla donde el paciente elige sede, día y hora de su cita antes de confirmarla."
-        // 2 "Calendario semanal del nutriólogo con las citas de las dos sedes; las de la Sede 2 llevan una franja azul."
-        // 3 "Recap personal del paciente con su puntuación InBody, masa grasa y gasto en reposo."
-        screenshots: [null, null, null],
+        // Capturas del sistema con datos de demostración (15/12/2026).
+        screenshots: [
+          {
+            src: '/cases/jm-1-agenda-paciente-1280.webp',
+            width: 1280,
+            height: 800,
+            alt: 'Pantalla donde el paciente elige sede, día y hora de su cita antes de confirmarla.',
+          },
+          {
+            src: '/cases/jm-2-agenda-sedes-1280.webp',
+            width: 1280,
+            height: 800,
+            alt: 'Calendario semanal del nutriólogo con las citas de las dos sedes; las de la Sede 2 llevan una franja azul.',
+          },
+          {
+            src: '/cases/jm-3-reporte-1280.webp',
+            width: 1280,
+            height: 800,
+            alt: 'Recap personal del paciente con su puntuación InBody, masa grasa y gasto en reposo.',
+          },
+        ],
       },
       {
         id: 'eden',

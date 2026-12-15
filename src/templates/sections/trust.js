@@ -1,4 +1,4 @@
-/** #confianza — logos reales ("y más negocios") e industrias con lo que construimos en cada una. */
+/** #confianza — logos reales ("+ negocios") e industrias con lo que construimos en cada una. */
 import { accentText, esc, tone } from '../html.js';
 import { icons } from '../icons.js';
 import { logoMark, marquee, photo } from '../parts.js';
@@ -57,6 +57,10 @@ ${cards}
           </a>
         </li>
       </ul>
+      <div class="industries__nav" aria-hidden="true">
+        <span class="industries__hint">${esc(t.swipeHint)}${icons.arrow}</span>
+        <span class="industries__dots">${'<span class="industries__dot" data-industries-dot></span>'.repeat(t.industries.length + 1)}</span>
+      </div>
     </div>
   </div>
 </section>`;

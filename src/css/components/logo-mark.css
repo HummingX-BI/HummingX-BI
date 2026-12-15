@@ -49,7 +49,7 @@
   }
 }
 
-/* "+ y más negocios": cierra la franja de logos */
+/* "+ negocios": cierra la franja de logos */
 .logo-mark--more {
   flex-direction: row;
   gap: var(--space-2);

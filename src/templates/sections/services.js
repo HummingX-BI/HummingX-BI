@@ -16,20 +16,15 @@ export function services(c) {
       return `<li class="service-panel service-panel--${t}" data-service-panel>
         <article class="service-panel__card" aria-labelledby="service-${esc(item.id)}">
           <div class="service-panel__text">
-            <p class="service-panel__number" aria-hidden="true">${esc(item.number)}<span class="service-panel__total"> / ${String(
+            <p class="service-panel__eyebrow"><span class="service-panel__number" aria-hidden="true">${esc(item.number)}<span class="service-panel__total">/${String(
               s.items.length
-            ).padStart(2, '0')}</span></p>
-            <h3 class="service-panel__title type-h3" id="service-${esc(item.id)}">${esc(item.title)}</h3>
-            <div class="service-panel__change">
-              <p class="service-panel__before">
-                <span class="service-panel__tag">${esc(s.beforeLabel)}</span>
-                <span class="service-panel__before-text">${esc(item.before)}<span class="service-panel__strike" aria-hidden="true" data-service-strike></span></span>
-              </p>
-              <p class="service-panel__after" data-service-after>
-                <span class="service-panel__tag">${esc(s.afterLabel)}</span>
-                <span class="service-panel__after-text">${esc(item.after)}</span>
-              </p>
-            </div>
+            ).padStart(2, '0')}</span></span><span class="service-panel__name">${esc(item.title)}</span></p>
+            <h3 class="service-panel__promise" id="service-${esc(item.id)}" data-service-after>${esc(item.promise)}</h3>
+            <p class="service-panel__detail">${esc(item.detail)}</p>
+            <p class="service-panel__before">
+              <span class="service-panel__tag">${esc(s.beforeLabel)}</span>
+              <span class="service-panel__before-text">${esc(item.before)}<span class="service-panel__strike" aria-hidden="true" data-service-strike></span></span>
+            </p>
           </div>
           <figure class="service-panel__media">${media}</figure>
           <span class="service-panel__shade" aria-hidden="true" data-service-shade></span>

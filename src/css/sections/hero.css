@@ -13,15 +13,6 @@
   gap: var(--space-12);
 }
 
-.hero__label {
-  color: var(--color-accent-teal);
-  font-weight: var(--font-weight-semibold);
-}
-
-.hero__title {
-  margin-top: var(--space-3);
-}
-
 .hero__support {
   margin-top: var(--space-4);
   max-width: 36rem;
@@ -32,35 +23,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4) var(--space-8);
-  margin-top: var(--space-6);
-}
-
-/* Compromisos (en lugar de cifras) */
-.hero__points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
   margin-top: var(--space-8);
 }
-
-.hero__point {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--fs-body);
-  color: var(--color-text-secondary);
-}
-
-.hero__point::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: var(--radius-full);
-  background-color: var(--color-accent-teal);
-}
-
-.hero__point:nth-child(2)::before { background-color: var(--color-accent-blue); }
-.hero__point:nth-child(3)::before { background-color: var(--color-accent-green); }
 
 /* ── Escena de producto ───────────────────────────────────────── */
 .hero__visual {
@@ -145,7 +109,7 @@
   }
 
   .hero__inner {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--space-12);
   }

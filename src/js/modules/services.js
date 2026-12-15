@@ -5,7 +5,7 @@
  *   y se oscurece un poco cuando el siguiente sube.
  * - Escritorio ancho: recorrido horizontal fijo (máx. 1.5 pantallas)
  *   con barra de avance de 4 tramos.
- * - En cada panel, "Antes" se tacha y "Después" entra al llegar al centro.
+ * - En cada panel entra el mensaje principal y luego se tacha el "Antes".
  * ================================================================
  */
 import { gsap, onMotion, ScrollTrigger } from '../utils/motion.js';
@@ -20,12 +20,12 @@ export const ServicesModule = {
     const track = section.querySelector('[data-services-track]');
     const fills = [...section.querySelectorAll('[data-services-fill]')];
 
-    /** "Antes" se tacha y "Después" entra; se revierte al regresar. */
+    /** Entra el mensaje principal y se tacha el "Antes"; se revierte al regresar. */
     const reveal = (panel, triggerVars) => {
       const tl = gsap
         .timeline({ paused: true })
-        .from(panel.querySelector('[data-service-strike]'), { scaleX: 0, duration: 0.5, ease: 'power2.inOut' })
-        .from(panel.querySelector('[data-service-after]'), { opacity: 0, y: 16, duration: 0.5 }, '-=0.15');
+        .from(panel.querySelector('[data-service-after]'), { opacity: 0, y: 20, duration: 0.55 })
+        .from(panel.querySelector('[data-service-strike]'), { scaleX: 0, duration: 0.5, ease: 'power2.inOut' }, '-=0.2');
       ScrollTrigger.create({
         trigger: panel,
         ...triggerVars,

@@ -59,3 +59,22 @@
     padding: var(--space-10) var(--space-8);
   }
 }
+
+/* Escalera (#socios): cada nivel un escalón más arriba que el anterior */
+.tiers--climb .tier:nth-child(2) { margin-left: var(--space-4); }
+.tiers--climb .tier:nth-child(3) { margin-left: var(--space-8); }
+
+@media (min-width: 768px) {
+  /* Escalones: bases alineadas, cada nivel más alto que el anterior */
+  .tiers--climb {
+    align-items: end;
+  }
+
+  .tiers--climb .tier:nth-child(n) {
+    margin-left: 0;
+  }
+
+  .tiers--climb .tier:nth-child(1) { min-height: 20rem; }
+  .tiers--climb .tier:nth-child(2) { min-height: 24rem; }
+  .tiers--climb .tier:nth-child(3) { min-height: 28rem; }
+}

@@ -1,5 +1,7 @@
 /* ================================================================
    #socios — Red de Socios HummingX
+   Cabeza (título + bandada), recorrido "Cómo funciona" con línea que
+   se llena al bajar, y niveles en escalera (Member → Partner → VIP).
    ================================================================ */
 .partners__support {
   margin-top: var(--space-4);
@@ -12,14 +14,106 @@
   align-items: center;
 }
 
-.partners__cta {
-  margin-top: var(--space-8);
-}
-
 .partners .flock {
   max-width: 340px;
 }
 
+.partners__block {
+  margin-top: var(--space-16);
+}
+
+.partners__subtitle {
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent-blue);
+}
+
+.partners__conditions {
+  margin-top: var(--space-6);
+  max-width: 44rem;
+}
+
+/* ── Recorrido: vertical en celular ───────────────────────────── */
+.journey {
+  position: relative;
+  margin-top: var(--space-8);
+}
+
+.journey__line {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 23px;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-line);
+}
+
+.journey__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--color-accent-blue);
+  transform-origin: center top;
+}
+
+.journey__steps {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.journey__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  column-gap: var(--space-5);
+  align-items: start;
+  align-content: start;
+}
+
+.journey__dot {
+  grid-row: span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-blue);
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-on-accent);
+  box-shadow: 0 0 0 6px var(--color-bg-alt);
+}
+
+/* Con movimiento: el círculo empieza gris y se enciende al llegar la línea */
+.journey--motion .journey__dot {
+  background-color: var(--color-line);
+  color: var(--color-text-secondary);
+  transition: background-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+}
+
+.journey--motion .journey__step.is-on .journey__dot {
+  background-color: var(--color-accent-blue);
+  color: var(--color-on-accent);
+}
+
+.journey__title {
+  font-size: var(--fs-h4);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--lh-snug);
+  color: var(--color-ink);
+}
+
+.journey__detail {
+  margin-top: var(--space-2);
+  font-size: var(--fs-body);
+  color: var(--color-text-secondary);
+}
+
+/* ── Escritorio ───────────────────────────────────────────────── */
 @media (min-width: 1024px) {
   .partners__head {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -28,5 +122,38 @@
 
   .partners .flock {
     max-width: 420px;
+  }
+
+  /* Recorrido horizontal: la línea corre por los círculos */
+  .journey__line {
+    top: 23px;
+    bottom: auto;
+    left: 24px;
+    right: 24px;
+    width: auto;
+    height: 3px;
+  }
+
+  .journey__fill {
+    transform-origin: left center;
+  }
+
+  .journey__steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+
+  .journey__step {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-5);
+  }
+
+  .journey__dot {
+    grid-row: auto;
+  }
+
+  .journey__detail {
+    margin-top: 0;
+    padding-right: var(--space-4);
   }
 }

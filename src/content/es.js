@@ -91,6 +91,36 @@ const CLIENT_LOGOS = [
   { name: 'Il Preciso Beauty', src: null },
 ];
 
+// Red de Socios: los mismos pasos y niveles en #socios y en /socios/.
+const PARTNER_STEPS = [
+  {
+    number: '01',
+    title: 'Tu proyecto te da acceso',
+    detail: 'Al tener un proyecto activo con HummingX, tu empresa forma parte de la Red de Socios.',
+  },
+  {
+    number: '02',
+    title: 'Tu nivel crece contigo',
+    detail: 'La red tiene tres niveles: Member, Partner y VIP. [PENDIENTE: cómo se sube de nivel]',
+  },
+  {
+    number: '03',
+    title: 'Créditos HX',
+    detail: 'Los beneficios se entregan en Créditos HX que puedes usar en servicios HummingX elegibles.',
+  },
+  {
+    number: '04',
+    title: 'Sigue creciendo',
+    detail: 'Usa tus beneficios para seguir mejorando la tecnología de tu empresa.',
+  },
+];
+
+const PARTNER_TIERS = [
+  { name: 'Member', level: 'Nivel 1', tone: 'teal', benefit: '[PENDIENTE: beneficio del nivel Member]' },
+  { name: 'Partner', level: 'Nivel 2', tone: 'blue', benefit: '[PENDIENTE: beneficio del nivel Partner]' },
+  { name: 'VIP', level: 'Nivel 3', tone: 'ruby', benefit: '[PENDIENTE: beneficio del nivel VIP]' },
+];
+
 const es = {
   meta: {
     lang: 'es-MX',
@@ -157,28 +187,24 @@ const es = {
     paper: { name: 'mostrador-papeles', ratio: [16, 9], alt: 'Dueño de una ferretería revisando libretas y notas de papel en su mostrador.' },
     meeting: { name: 'diagnostico', ratio: [16, 9], alt: 'Consultor mostrando un sistema en la laptop a la dueña de un negocio.' },
     workshop: { name: 'taller-tableta', ratio: [16, 9], alt: 'Dueño de un taller de vidrio y aluminio revisando gráficas en una tableta.' },
-    owner: { name: 'negocio-whatsapp', ratio: [16, 9], alt: 'Dueña de una barra de jugos escribiendo un mensaje en su celular.' },
+    owner: { name: 'negocio-whatsapp', ratio: [16, 9], alt: 'Dueña de un puesto de jugos escribiendo un mensaje en su celular.' },
   },
 
   // #inicio
   hero: {
-    label: 'Software a la medida · Automatización · Datos e IA',
     headline: {
       text: 'Tu negocio, sin papel, sin Excel y sin perseguir pendientes por WhatsApp.',
       accent: ['sin papel'],
       tone: 'teal',
     },
-    support:
-      'Diseñamos el sistema que tu operación necesita: a la medida, con tus datos a la vista y procesos que se hacen solos.',
+    // Hero ligero: titular, una línea de apoyo y un solo botón (15/12/2026).
+    support: 'Diseñamos el sistema a la medida de tu operación.',
     primaryCta: { label: 'Diagnóstico sin costo', href: '#contacto' },
-    secondaryCta: { label: 'Ver cómo trabajamos', href: '#metodo' },
     trust: {
       label: 'Algunos de los negocios que ya trabajan con nosotros',
       logos: CLIENT_LOGOS,
       logoPending: '[PENDIENTE: logo]',
-      more: 'y más negocios',
-      // Sin cifras de tamaño: solo compromisos reales (ver #faq).
-      points: ['Te respondemos en menos de 24 horas', 'El código y los datos son tuyos', 'Soporte después de entregar'],
+      more: 'negocios',
     },
   },
 
@@ -216,7 +242,6 @@ const es = {
   services: {
     headline: { text: 'Cuatro formas de hacer que tu negocio trabaje por ti.', accent: ['trabaje por ti'], tone: 'teal' },
     beforeLabel: 'Antes',
-    afterLabel: 'Después',
     progressLabel: 'Avance de servicios',
     items: [
       {
@@ -225,8 +250,10 @@ const es = {
         number: '01',
         tone: 'teal',
         title: 'Software a la medida',
+        // Mensaje principal (lo único grande) + complemento + el "antes" pequeño
+        promise: 'Un sistema hecho para cómo trabajas tú.',
+        detail: 'Punto de venta, inventario, cotizaciones, portales y apps.',
         before: 'Procesos en papel y sistemas que no se adaptan a ti.',
-        after: 'Un sistema hecho para tu operación: punto de venta, inventario, cotizaciones, portales y apps.',
         image: null, // [PENDIENTE: captura real de un sistema]
       },
       {
@@ -235,8 +262,9 @@ const es = {
         number: '02',
         tone: 'blue',
         title: 'Datos e inteligencia de negocios',
+        promise: 'Tus números, en tiempo real.',
+        detail: 'Tableros a la vista y reportes que se generan solos.',
         before: 'Decisiones por intuición y reportes que tardan días.',
-        after: 'Tableros con tus números en tiempo real y reportes que se generan solos.',
         image: null, // [PENDIENTE: captura real de un tablero]
       },
       {
@@ -245,8 +273,9 @@ const es = {
         number: '03',
         tone: 'green',
         title: 'Automatización e IA',
+        promise: 'Lo repetitivo se hace solo.',
+        detail: 'Flujos automáticos y agentes de IA que atienden, registran y avisan por ti.',
         before: 'Tareas repetitivas y mensajes que nadie contesta a tiempo.',
-        after: 'Flujos automáticos y agentes de IA que atienden, registran y avisan por ti.',
         image: null, // [PENDIENTE: captura real de un flujo o agente]
       },
       {
@@ -255,8 +284,9 @@ const es = {
         number: '04',
         tone: 'ruby',
         title: 'Presencia digital',
+        promise: 'Que te encuentren y te pidan en línea.',
+        detail: 'Páginas, reservas, menús digitales y pantallas para tu local, conectadas a tu sistema.',
         before: 'Clientes que no te encuentran o no pueden pedirte en línea.',
-        after: 'Páginas, reservas, menús digitales y pantallas para tu local, conectadas a tu sistema.',
         image: null, // [PENDIENTE: captura real de una página o pantalla]
       },
     ],
@@ -268,12 +298,13 @@ const es = {
     logosLabel: 'Clientes de HummingX BI',
     logos: CLIENT_LOGOS,
     logoPending: '[PENDIENTE: logo]',
-    more: 'y más negocios',
+    more: 'negocios',
     // Sin número de clientes ni de estados (decisión del 14/12/2026).
     location:
       'Trabajamos con empresas en Lindavista, Gustavo A. Madero, Tláhuac, Nezahualcóyotl, Cuautitlán Izcalli, Otumba, Teotihuacán y más.',
     industriesTitle: { text: 'Industrias donde ya trabajamos.', accent: ['ya trabajamos'], tone: 'teal' },
     industriesLabel: 'Industrias',
+    swipeHint: 'Desliza para ver más',
     clientsLabel: 'Clientes',
     // Descripciones basadas en proyectos reales. Belleza y Comercio en línea
     // no tienen caso publicado: [PENDIENTE: validar descripción].
@@ -490,12 +521,13 @@ const es = {
     headline: { text: 'Red de Socios HummingX.', accent: ['Red de Socios'], tone: 'blue' },
     support:
       'Un programa exclusivo para empresarios que ya trabajan con nosotros y quieren crecer junto a HummingX.',
-    tiers: [
-      { name: 'Member', tone: 'teal', benefit: '[PENDIENTE: beneficio del nivel Member]' },
-      { name: 'Partner', tone: 'blue', benefit: '[PENDIENTE: beneficio del nivel Partner]' },
-      { name: 'VIP', tone: 'ruby', benefit: '[PENDIENTE: beneficio del nivel VIP]' },
-    ],
-    cta: { label: 'Conocer el programa', href: '/socios/' },
+    // Sin botón: el programa se explica aquí mismo (15/12/2026).
+    howTitle: 'Cómo funciona',
+    how: PARTNER_STEPS,
+    tiersTitle: 'Niveles',
+    tiers: PARTNER_TIERS,
+    conditions:
+      'Los beneficios dependen de tu nivel, del tipo de servicio y de las condiciones vigentes del programa. [PENDIENTE: enlace a condiciones del programa]',
   },
 
   // #faq
@@ -538,7 +570,8 @@ const es = {
     // Apoyo visual: qué pasa después y vista previa del mensaje (se arma al escribir).
     nextTitle: 'Qué pasa después',
     next: ['Te respondemos por WhatsApp en menos de 24 horas.', 'Agendamos tu diagnóstico sin costo.', 'Recibes una propuesta por escrito.'],
-    preview: { title: 'Así llega tu mensaje', contact: 'HummingX BI', name: 'tu nombre', company: 'tu empresa' },
+    // Datos ficticios de ejemplo; al escribir se reemplazan por los del visitante.
+    preview: { title: 'Así llega tu mensaje', contact: 'HummingX BI', name: 'Laura', company: 'Jugos La Huerta' },
     form: {
       ariaLabel: 'Formulario de contacto por WhatsApp',
       name: { label: 'Nombre', placeholder: 'Tu nombre', error: 'Escribe tu nombre.' },
@@ -595,34 +628,9 @@ const es = {
     intro:
       'Un programa exclusivo para empresarios que ya trabajan con nosotros y quieren crecer junto a HummingX.',
     howTitle: 'Cómo funciona',
-    how: [
-      {
-        number: '01',
-        title: 'Tu proyecto te da acceso',
-        detail: 'Al tener un proyecto activo con HummingX, tu empresa forma parte de la Red de Socios.',
-      },
-      {
-        number: '02',
-        title: 'Tu nivel crece contigo',
-        detail: 'La red tiene tres niveles: Member, Partner y VIP. [PENDIENTE: cómo se sube de nivel]',
-      },
-      {
-        number: '03',
-        title: 'Créditos HX',
-        detail: 'Los beneficios se entregan en Créditos HX que puedes usar en servicios HummingX elegibles.',
-      },
-      {
-        number: '04',
-        title: 'Sigue creciendo',
-        detail: 'Usa tus beneficios para seguir mejorando la tecnología de tu empresa.',
-      },
-    ],
+    how: PARTNER_STEPS,
     tiersTitle: 'Niveles',
-    tiers: [
-      { name: 'Member', level: 'Nivel 1', tone: 'teal', benefit: '[PENDIENTE: beneficio del nivel Member]' },
-      { name: 'Partner', level: 'Nivel 2', tone: 'blue', benefit: '[PENDIENTE: beneficio del nivel Partner]' },
-      { name: 'VIP', level: 'Nivel 3', tone: 'ruby', benefit: '[PENDIENTE: beneficio del nivel VIP]' },
-    ],
+    tiers: PARTNER_TIERS,
     conditions:
       'Los beneficios dependen de tu nivel, del tipo de servicio y de las condiciones vigentes del programa. [PENDIENTE: enlace a condiciones del programa]',
     portal: {

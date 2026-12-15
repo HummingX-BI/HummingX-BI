@@ -24,13 +24,13 @@ export function blockers(c) {
 
   return `<section class="blockers section" id="frenos" aria-labelledby="blockers-title" data-blockers>
   <div class="container blockers__inner">
-    <div class="blockers__head">
-      <div>
-        <h2 class="type-h2 blockers__title" id="blockers-title">${accentText(b.headline)}</h2>
-        <p class="type-support blockers__support">${esc(b.support)}</p>
-      </div>
-      <figure class="blockers__photo">${photo(c.photos.paper, { sizes: '(min-width: 1024px) 420px, 100vw' })}</figure>
-    </div>
+    <figure class="blockers__photo">
+      ${photo(c.photos.paper, { sizes: '(min-width: 1024px) 1024px, 100vw' })}
+      <figcaption class="blockers__photo-tag" aria-hidden="true">${esc(c.problem.todayTitle)}</figcaption>
+    </figure>
+    <div class="blockers__main">
+    <h2 class="type-h2 blockers__title" id="blockers-title">${accentText(b.headline)}</h2>
+    <p class="type-support blockers__support">${esc(b.support)}</p>
     <ul class="tiles blockers__tiles" role="list" aria-label="${esc(b.groupLabel)}" data-blockers-tiles>
 ${tiles}
     </ul>
@@ -43,6 +43,7 @@ ${panels}
   }</a>
         </div>
       </div>
+    </div>
     </div>
   </div>
 </section>`;

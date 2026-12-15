@@ -51,18 +51,27 @@
 .contact-next__step:nth-child(2) .contact-next__n { background-color: var(--color-accent-blue-soft); color: var(--color-accent-blue); }
 .contact-next__step:nth-child(3) .contact-next__n { background-color: var(--color-accent-green-soft); color: var(--color-accent-green); }
 
-/* Foto; en escritorio, el celular con la vista previa queda encima */
+/* Foto con el celular de la vista previa encima (celular y escritorio) */
 .contact-visual {
   position: relative;
   margin-top: var(--space-8);
+  margin-bottom: var(--space-16);
 }
 
 .contact__photo {
   aspect-ratio: 4 / 3;
 }
 
+.contact__photo .photo {
+  object-position: 30% 50%;
+}
+
 .contact-preview {
-  display: none;
+  position: absolute;
+  right: var(--space-3);
+  bottom: calc(var(--space-12) * -1);
+  display: grid;
+  justify-items: end;
 }
 
 .contact-preview__title {
@@ -78,10 +87,18 @@
 }
 
 .contact-preview__phone {
-  width: 250px;
-  min-height: 200px;
+  width: 190px;
+  min-height: 150px;
   margin-top: var(--space-2);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .contact-preview__phone {
+    width: 250px;
+    min-height: 200px;
+    font-size: 0.875rem;
+  }
 }
 
 .contact-preview__bubble {
@@ -152,10 +169,7 @@
   }
 
   .contact-preview {
-    position: absolute;
     right: calc(var(--space-16) * -1);
     bottom: calc(var(--space-24) * -1);
-    display: grid;
-    justify-items: end;
   }
 }

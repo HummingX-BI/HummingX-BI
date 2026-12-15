@@ -42,7 +42,7 @@ Il Preciso Beauty.
       Pupilentes AGO, SAV Medical, Il Preciso Beauty. Hoy se muestra el nombre con
       `[PENDIENTE: logo]`. Dónde: `CLIENT_LOGOS` (campo `src`) y el campo `logo` de cada
       caso y de "También construimos" en `es.js`. Un mismo archivo sirve para todos.
-      Al final de la franja de logos aparece "+ y más negocios".
+      Al final de la franja de logos aparece "+ negocios".
 
 ## 3. Testimonios (#testimonios)
 
@@ -71,9 +71,10 @@ Il Preciso Beauty.
       Mientras tanto cada panel muestra una ilustración de producto hecha en HTML/CSS
       (sin cifras); se reemplaza poniendo `image` en `services.items`.
 - [ ] **Fotos reales.** Por ahora hay 4 fotos **generadas con IA** (ElevenLabs, modelo
-      Seedream 5 Pro) en `public/photos/`: ferretero con papeles (#frenos), consultor con
-      dueña en laptop (#metodo), dueño de taller con tableta (#confianza) y dueña de barra
-      de jugos con su celular (#contacto). Son ilustrativas: no son clientes ni equipo
+      Seedream 5 Pro, segunda tanda con aspecto de foto de celular, colores apagados) en
+      `public/photos/`: ferretero con papeles (#frenos, solo en escritorio), consultor con
+      dueña en laptop (#metodo), dueño de taller con tableta (#confianza) y dueña de un
+      puesto de jugos con su celular (#contacto). Son ilustrativas: no son clientes ni equipo
       real y no llevan nombre ni pie de foto. Para cambiarlas por fotos propias, reemplazar
       los archivos `{nombre}-640/1024/1600.webp` (16:9) y ajustar el `alt` en
       `photos` de `src/content/es.js`.
@@ -149,3 +150,16 @@ También se revisó:
 - Búsqueda de textos prohibidos (80%, 65%, Guadalajara, Global Delivery,
   "Enterprise Certificada", "recomienda", "refiere", "gana créditos", cliente confidencial):
   0 apariciones en el sitio.
+
+## Ajustes del 15/12/2026
+
+- Hero: solo titular, una línea de apoyo y el botón "Diagnóstico sin costo"
+  (se quitaron la etiqueta superior, el segundo botón y los tres compromisos;
+  los compromisos siguen en #contacto y #faq).
+- Servicios: cada panel tiene un mensaje principal (`promise`), un complemento
+  (`detail`) y el "Antes" pequeño al pie.
+- Logos: cierran con "+ negocios".
+- #socios: sin botón; se explica ahí mismo (cómo funciona + niveles en escalera).
+  La página /socios/ sigue existiendo con los mismos pasos y niveles.
+- [ ] **Vista previa de #contacto:** usa datos ficticios ("Laura de Jugos La Huerta")
+      que se reemplazan al escribir. Confirmar que el cliente está de acuerdo.

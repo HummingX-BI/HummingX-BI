@@ -1,7 +1,8 @@
 /**
  * ================================================================
  * MÓDULO: #confianza — logos y tarjetas de industria escalonados
- * (la franja grande de industrias es solo CSS).
+ * (la franja grande de industrias es solo CSS). En celular, los puntos
+ * bajo las tarjetas siguen el deslizamiento horizontal.
  * ================================================================
  */
 import { gsap, onMotion } from '../utils/motion.js';
@@ -11,7 +12,19 @@ export const TrustModule = {
     const section = document.querySelector('[data-trust]');
     if (!section) return;
     const logos = section.querySelectorAll('[data-trust-logo]');
+    const list = section.querySelector('[data-industries]');
     const cards = section.querySelectorAll('[data-industries] > li');
+    const dots = [...section.querySelectorAll('[data-industries-dot]')];
+
+    if (list && dots.length) {
+      const sync = () => {
+        const max = list.scrollWidth - list.clientWidth;
+        const i = max > 0 ? Math.round((list.scrollLeft / max) * (dots.length - 1)) : 0;
+        dots.forEach((d, n) => d.classList.toggle('is-active', n === i));
+      };
+      list.addEventListener('scroll', sync, { passive: true });
+      sync();
+    }
 
     onMotion(({ isMobile }) => {
       gsap.from(logos, {

@@ -1,7 +1,7 @@
-/** #socios — Red de Socios HummingX (tono de exclusividad).
- *  Cada nivel tiene su colibrí: la misma marca en otro color, una familia. */
+/** #socios — Red de Socios HummingX (tono de exclusividad), explicada aquí mismo:
+ *  recorrido de 4 pasos y niveles en escalera. Cada nivel tiene su colibrí:
+ *  la misma marca en otro color, una familia. */
 import { accentText, esc, tone } from '../html.js';
-import { icons } from '../icons.js';
 
 /** Colibrí de la familia HummingX en el tono indicado (decorativo). */
 export function familyBird(toneName, { size = 96, className = '' } = {}) {
@@ -32,19 +32,43 @@ export function partnerTiers(tiers, { withLevel = false } = {}) {
 
 export function partners(c) {
   const p = c.partners;
+  const steps = p.how
+    .map(
+      (st) => `<li class="journey__step" data-journey-step>
+          <span class="journey__dot" aria-hidden="true">${esc(st.number)}</span>
+          <h4 class="journey__title">${esc(st.title)}</h4>
+          <p class="journey__detail">${esc(st.detail)}</p>
+        </li>`
+    )
+    .join('\n');
+
   return `<section class="partners section section--alt" id="socios" aria-labelledby="partners-title" data-partners>
   <div class="container">
     <div class="partners__head">
       <div class="partners__intro">
         <h2 class="type-h2 partners__title" id="partners-title">${accentText(p.headline)}</h2>
         <p class="type-lead partners__support">${esc(p.support)}</p>
-        <a class="btn btn--primary btn--lg partners__cta" href="${esc(p.cta.href)}"><span>${esc(p.cta.label)}</span>${icons.arrow}</a>
       </div>
       ${flock()}
     </div>
-    <ul class="tiers">
-${partnerTiers(p.tiers)}
-    </ul>
+
+    <div class="partners__block">
+      <h3 class="partners__subtitle">${esc(p.howTitle)}</h3>
+      <div class="journey" data-journey>
+        <span class="journey__line" aria-hidden="true"><span class="journey__fill" data-journey-fill></span></span>
+        <ol class="journey__steps">
+${steps}
+        </ol>
+      </div>
+    </div>
+
+    <div class="partners__block">
+      <h3 class="partners__subtitle">${esc(p.tiersTitle)}</h3>
+      <ol class="tiers tiers--climb">
+${partnerTiers(p.tiers, { withLevel: true })}
+      </ol>
+      <p class="type-support partners__conditions">${esc(p.conditions)}</p>
+    </div>
   </div>
 </section>`;
 }

@@ -657,7 +657,7 @@ const es = {
         quote:
           'Si existe algún costo para que no ofrezcas lo que a mí me ofreciste, estoy dispuesto a pagarlo para que no se ofrezca a otro nutriólogo.',
       },
-      { source: 'Repara tu Maleta', quote: 'No manches, Juan. ¡Quedó padrísima!' },
+      { source: 'Repara tu Maleta', quote: 'No manches. ¡Quedó padrísima!' },
       { source: 'Edén', quote: 'Les quedó bien, bro.' },
     ],
   },

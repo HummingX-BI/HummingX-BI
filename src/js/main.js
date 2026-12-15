@@ -10,6 +10,7 @@ import { HeroModule } from './modules/hero.js';
 import { NavbarModule } from './modules/navbar.js';
 import { ProblemModule } from './modules/problem.js';
 import { ProgressBarModule } from './modules/progressBar.js';
+import { ServicesModule } from './modules/services.js';
 import { SmoothScrollModule } from './modules/smoothScroll.js';
 import { WhatsappFloatModule } from './modules/whatsappFloat.js';
 
@@ -23,6 +24,7 @@ const MODULES = [
   HeroModule,
   ProblemModule,
   BlockersModule,
+  ServicesModule,
 ];
 
 MODULES.forEach((module) => module.init());

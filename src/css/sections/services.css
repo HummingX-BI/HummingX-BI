@@ -1,0 +1,223 @@
+/* ================================================================
+   #servicios — cuatro paneles grandes
+   Base (sin JS / movimiento reducido): lista vertical.
+   .services--stack (celular): paneles que se apilan con sticky.
+   .services--horizontal (escritorio): recorrido horizontal fijo.
+   ================================================================ */
+.services {
+  padding-block: var(--section-pad);
+}
+
+.services__head {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+.services__title {
+  max-width: 20ch;
+}
+
+.services__progress {
+  display: none;
+}
+
+.services__track {
+  display: grid;
+  gap: var(--space-6);
+  padding-inline: var(--container-pad);
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.service-panel__card {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-6);
+  border: var(--border-hairline);
+  border-top: 3px solid var(--panel-accent, var(--color-accent-teal));
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-alt);
+  transform-origin: center top;
+}
+
+.service-panel--teal { --panel-accent: var(--color-accent-teal); }
+.service-panel--blue { --panel-accent: var(--color-accent-blue); }
+.service-panel--green { --panel-accent: var(--color-accent-green); }
+.service-panel--ruby { --panel-accent: var(--color-accent-ruby); }
+
+.service-panel__number {
+  font-size: var(--fs-display);
+  font-weight: var(--font-weight-light);
+  line-height: 1;
+  color: var(--panel-accent);
+}
+
+.service-panel__title {
+  margin-top: var(--space-4);
+}
+
+.service-panel__change {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.service-panel__tag {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.service-panel__after .service-panel__tag {
+  color: var(--panel-accent);
+}
+
+.service-panel__before-text {
+  display: inline-block;
+  position: relative;
+  font-size: var(--fs-lead);
+  color: var(--color-text-secondary);
+}
+
+.service-panel__strike {
+  /* Una raya por renglón (funciona aunque el texto ocupe dos líneas) */
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(0.55lh - 1px),
+    currentColor calc(0.55lh - 1px) calc(0.55lh + 1px),
+    transparent calc(0.55lh + 1px) 1lh
+  );
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.service-panel__after-text {
+  display: block;
+  font-size: var(--fs-h4);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--lh-snug);
+  color: var(--color-ink);
+}
+
+.service-panel__media {
+  min-height: 180px;
+}
+
+.service-panel__img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.service-panel__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--color-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Celular: paneles apilados ────────────────────────────────── */
+.services--stack .services__track {
+  gap: var(--space-4);
+}
+
+.services--stack .service-panel {
+  position: sticky;
+  top: var(--space-4);
+}
+
+.services--stack .service-panel__card {
+  min-height: calc(100svh - var(--space-8));
+  align-content: start;
+}
+
+/* ── Tableta y escritorio sin recorrido horizontal ────────────── */
+@media (min-width: 768px) {
+  .service-panel__card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-12);
+  }
+}
+
+/* ── Escritorio: recorrido horizontal fijo ────────────────────── */
+.services--horizontal {
+  padding-block: 0;
+}
+
+.services--horizontal .services__pin {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding-top: calc(var(--nav-h) + var(--space-8));
+  padding-bottom: var(--space-10);
+}
+
+.services--horizontal .services__head {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: var(--space-8);
+}
+
+.services--horizontal .services__progress {
+  display: flex;
+  gap: var(--space-2);
+  width: 240px;
+}
+
+.services__progress-seg {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  background-color: var(--color-line);
+}
+
+.services__progress-fill {
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.services__progress-seg--teal .services__progress-fill { background-color: var(--color-accent-teal); }
+.services__progress-seg--blue .services__progress-fill { background-color: var(--color-accent-blue); }
+.services__progress-seg--green .services__progress-fill { background-color: var(--color-accent-green); }
+.services__progress-seg--ruby .services__progress-fill { background-color: var(--color-accent-ruby); }
+
+.services--horizontal .services__viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.services--horizontal .services__track {
+  display: flex;
+  gap: var(--space-8);
+  width: max-content;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding-inline: max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
+  will-change: transform;
+}
+
+.services--horizontal .service-panel {
+  flex-shrink: 0;
+  width: min(78vw, 1040px);
+  height: 100%;
+}
+
+.services--horizontal .service-panel__card {
+  height: 100%;
+}

@@ -5,13 +5,14 @@
  */
 import { getContent } from '../content/index.js';
 import { head, progressBar, siteFooter, siteHeader, skipLink, whatsappFloat } from './layout.js';
+import { hero } from './sections/hero.js';
 
 /* Secciones aún sin construir: contenedor vacío con su id (esqueleto). */
 const stub = (id) => () => `<section id="${id}" class="section" aria-label="${id}"></section>`;
 
 /* Orden de la landing: inicio, problema, frenos, servicios, confianza,
    casos, metodo, testimonios, socios, faq, contacto. */
-const LANDING_SECTIONS = [stub('inicio'), stub('problema'), stub('frenos'), stub('servicios'), stub('confianza'), stub('casos'), stub('metodo'), stub('testimonios'), stub('socios'), stub('faq'), stub('contacto')];
+const LANDING_SECTIONS = [hero, stub('problema'), stub('frenos'), stub('servicios'), stub('confianza'), stub('casos'), stub('metodo'), stub('testimonios'), stub('socios'), stub('faq'), stub('contacto')];
 
 function chrome(c, main, opts = {}) {
   return [

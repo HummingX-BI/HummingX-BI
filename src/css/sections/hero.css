@@ -1,0 +1,126 @@
+/* ================================================================
+   #inicio — HERO
+   Celular: colibrí pequeño arriba del titular. Escritorio: a la derecha.
+   ================================================================ */
+.hero {
+  padding-top: var(--space-6);
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.hero__visual {
+  width: 88px;
+}
+
+.hero__bird {
+  width: 100%;
+  height: auto;
+}
+
+.hero__label {
+  color: var(--color-accent-teal);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hero__title {
+  margin-top: var(--space-3);
+}
+
+.hero__support {
+  margin-top: var(--space-4);
+  max-width: 36rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  margin-top: var(--space-6);
+}
+
+/* ── Franja de confianza ──────────────────────────────────────── */
+.hero__trust {
+  margin-top: var(--space-16);
+  padding-block: var(--space-8) var(--space-10);
+  border-top: var(--border-hairline);
+}
+
+.hero__trust-label {
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.hero__logos {
+  margin-block: var(--space-6);
+}
+
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-8);
+}
+
+.hero__stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--fs-body);
+  color: var(--color-text-secondary);
+}
+
+.hero__stat::before {
+  content: '';
+  align-self: center;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-teal);
+}
+
+.hero__stat:nth-child(2)::before { background-color: var(--color-accent-blue); }
+.hero__stat:nth-child(3)::before { background-color: var(--color-accent-green); }
+
+.hero__stat-value {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink);
+}
+
+/* ── Tableta ──────────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .hero {
+    padding-top: var(--space-12);
+  }
+
+  .hero__visual {
+    width: 160px;
+  }
+}
+
+/* ── Escritorio ───────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .hero {
+    padding-top: var(--space-16);
+  }
+
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-16);
+  }
+
+  .hero__visual {
+    order: 2;
+    width: 100%;
+    max-width: 420px;
+    justify-self: end;
+  }
+
+  .hero__trust {
+    margin-top: var(--space-20);
+  }
+}

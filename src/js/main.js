@@ -5,6 +5,7 @@
  * inicializa. Cada módulo revisa si su sección existe en la página.
  * ================================================================
  */
+import { HeroModule } from './modules/hero.js';
 import { NavbarModule } from './modules/navbar.js';
 import { ProgressBarModule } from './modules/progressBar.js';
 import { SmoothScrollModule } from './modules/smoothScroll.js';
@@ -17,6 +18,7 @@ const MODULES = [
   NavbarModule,
   WhatsappFloatModule,
   // Secciones, en orden de aparición (importa para los pins de ScrollTrigger)
+  HeroModule,
 ];
 
 MODULES.forEach((module) => module.init());

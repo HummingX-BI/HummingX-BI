@@ -1,0 +1,46 @@
+/* ================================================================
+   BOTÓN FLOTANTE DE WHATSAPP — solo celular
+   Aparece después del hero; se oculta con el formulario en pantalla.
+   ================================================================ */
+.wa-float {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  z-index: var(--z-float);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-green);
+  color: var(--color-on-accent);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.9);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    visibility 0s linear var(--duration-base);
+}
+
+.wa-float .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.wa-float.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    visibility 0s;
+}
+
+@media (min-width: 768px) {
+  .wa-float {
+    display: none;
+  }
+}

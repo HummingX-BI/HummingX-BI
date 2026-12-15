@@ -1,0 +1,48 @@
+/* ================================================================
+   CHIPS — opciones grandes, cómodas para el pulgar
+   (botones con aria-pressed en #frenos; radios en el formulario)
+   ================================================================ */
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg);
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.chip:hover {
+  border-color: var(--color-ink);
+}
+
+.chip[aria-pressed='true'],
+.chip--radio:has(.chip__input:checked) {
+  border-color: var(--color-accent-teal);
+  background-color: var(--color-accent-teal);
+  color: var(--color-on-accent);
+}
+
+/* Variante radio (formulario): el input queda accesible pero invisible */
+.chip__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.chip--radio:has(.chip__input:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}

@@ -1,155 +1,521 @@
 /**
- * Contenido de la landing — Español (idioma por defecto).
+ * Contenido de la landing — Español (México), idioma por defecto.
  *
  * TODOS los textos de la landing viven aquí, agrupados por sección.
- * Los componentes leen de este objeto; nunca escriben texto directo.
+ * Las plantillas (src/templates) leen de este objeto al construir el HTML;
+ * ningún texto se escribe directo en el marcado.
  *
  * Para agregar inglés: copia este archivo como en.js con las MISMAS
  * llaves, traduce los valores y regístralo en ./index.js.
  *
  * Reglas (docs/landing-brief.md):
  *  - Nada inventado. Cifras, testimonios y logos: solo reales.
- *  - Lo que falte va como "[PENDIENTE: ...]".
+ *  - Lo que falte va como "[PENDIENTE: ...]" (lista en docs/pendientes.md).
  *  - InariMex es confidencial y no aparece.
+ *  - En la landing no se usan "recomienda", "recomendaciones", "refiere"
+ *    ni "gana créditos".
  *
  * Frases protagonistas: { text, accent: ['palabra'], tone }
- *  - accent: 1 o 2 palabras de `text` que se pintan en color de acento.
- *  - tone: 'teal' | 'blue' | 'green' | 'ruby' (opcional, por defecto teal).
+ *  - accent: 1 o 2 fragmentos de `text` que se pintan en color de acento.
+ *  - tone: 'teal' | 'blue' | 'green' | 'ruby' (por defecto teal).
  */
+
+const WHATSAPP_NUMBER = '525575084267';
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+const PORTAL_URL = 'https://portal.hummingxbi.com';
+
+/* Opciones de "¿Qué te está frenando?" — se reutilizan en el formulario. */
+const NEEDS = [
+  {
+    id: 'papel',
+    label: 'Todo está en papel',
+    answer: 'Lo pasamos a un sistema donde se captura una vez y queda guardado.',
+    service: 'Software a la medida',
+  },
+  {
+    id: 'excel',
+    label: 'Vivo en Excel',
+    answer: 'Convertimos tus hojas en un sistema con reportes que se generan solos.',
+    service: 'Datos e inteligencia de negocios',
+  },
+  {
+    id: 'whatsapp',
+    label: 'Los pedidos llegan por WhatsApp y se pierden',
+    answer: 'Un flujo que recibe, ordena y avisa, con un asistente que responde por ti.',
+    service: 'Automatización e IA',
+  },
+  {
+    id: 'utilidad',
+    label: 'No sé cuánto gano realmente',
+    answer: 'Un tablero con tus ventas, costos y utilidad en tiempo real.',
+    service: 'Datos e inteligencia de negocios',
+  },
+  {
+    id: 'en-linea',
+    label: 'Mis clientes no me encuentran en línea',
+    answer: 'Página, reservas o pedidos en línea conectados a tu operación.',
+    service: 'Presencia digital',
+  },
+  {
+    id: 'otra',
+    label: 'Otra cosa',
+    answer: 'Cuéntanos en el diagnóstico sin costo.',
+    service: null,
+  },
+];
+
+/* Clientes autorizados por contrato (InariMex NO aparece). */
+const CLIENT_LOGOS = [
+  { name: 'Edén', src: null },
+  { name: 'Tlapalería Pirámide', src: null },
+  { name: 'JM Nutriólogo', src: null },
+  { name: 'Pupilentes AGO', src: null },
+  { name: 'Repara tu Maleta', src: null },
+  { name: 'Soka Sushi Bowls', src: null },
+  { name: 'SAV Medical', src: null },
+  { name: 'Soluciones en Vidrio Zammir', src: null },
+  { name: 'Il Preciso Beauty', src: null },
+];
 
 const es = {
   meta: {
-    lang: 'es',
-    title: 'HummingX BI | [PENDIENTE: título SEO]',
-    description: '[PENDIENTE: descripción SEO de 150–160 caracteres]',
+    lang: 'es-MX',
+    locale: 'es_MX',
+    siteUrl: 'https://hummingxbi.com',
+    title: 'HummingX BI | Software a la medida, automatización e IA para empresas',
+    description:
+      'Software a la medida, automatización, inteligencia de negocios y agentes de IA para empresas en CDMX y Estado de México. Diagnóstico sin costo.',
+    ogImage: '/brand/og-hummingx.png', // [PENDIENTE: imagen OG final 1200x630 con el logo sobre fondo claro]
+    ogImageAlt: 'Logotipo de HummingX BI sobre fondo claro',
+    themeColor: '#FCFCFB',
   },
 
   brand: {
     name: 'HummingX BI',
-    logoAlt: 'Logotipo de HummingX BI',
+    logoAlt: 'HummingX BI',
     coverage: 'CDMX y Estado de México',
+    whatsappUrl: WHATSAPP_URL,
+    portalUrl: PORTAL_URL,
+    email: 'hummingxbi@gmail.com',
+  },
+
+  a11y: {
+    skipToContent: 'Saltar al contenido',
+    progress: 'Progreso de lectura',
   },
 
   nav: {
     ariaLabel: 'Navegación principal',
+    homeLabel: 'HummingX BI, ir al inicio',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
+    menuLabel: 'Menú',
     links: [
-      { id: 'problema', label: '[PENDIENTE: etiqueta]' },
-      { id: 'metodo', label: 'Método' },
-      { id: 'servicios', label: 'Servicios' },
-      { id: 'casos', label: 'Casos' },
-      { id: 'preguntas', label: 'Preguntas' },
+      { href: '#servicios', label: 'Servicios' },
+      { href: '#casos', label: 'Casos' },
+      { href: '#metodo', label: 'Método' },
+      { href: '#socios', label: 'Socios' },
+      { href: '#contacto', label: 'Contacto' },
     ],
-    cta: { label: 'Contacto', href: '#contacto' },
-    portal: { label: 'Portal de clientes', href: 'https://portal.hummingxbi.com' },
+    whatsapp: { label: 'Escríbenos por WhatsApp', href: WHATSAPP_URL },
+    whatsappFloatLabel: 'Escríbenos por WhatsApp',
+    newTab: '(se abre en una pestaña nueva)',
   },
 
+  // #inicio
   hero: {
-    label: '[PENDIENTE: etiqueta corta]',
-    headline: { text: '[PENDIENTE: titular con el dolor del cliente]', accent: [] },
-    support: '[PENDIENTE: línea de apoyo]',
-    primaryCta: { label: '[PENDIENTE: llamado a la acción]', href: '#contacto' },
-    stats: [
-      // { value: '', label: '' } — solo cifras reales
-      { value: '[PENDIENTE: cifra real]', label: '[PENDIENTE: qué mide]' },
-    ],
-    logos: {
-      label: '[PENDIENTE: texto sobre los logos]',
-      items: [
-        // { name: '', src: '' } — solo clientes reales con permiso (sin InariMex)
+    label: 'Software a la medida · Automatización · Datos e IA',
+    headline: {
+      text: 'Tu negocio, sin papel, sin Excel y sin perseguir pendientes por WhatsApp.',
+      accent: ['sin papel'],
+      tone: 'teal',
+    },
+    support:
+      'Diseñamos el sistema que tu operación necesita: a la medida, con tus datos a la vista y procesos que se hacen solos.',
+    primaryCta: { label: 'Diagnóstico sin costo', href: '#contacto' },
+    secondaryCta: { label: 'Ver cómo trabajamos', href: '#metodo' },
+    // [PENDIENTE: SVG de líneas del colibrí para animar el trazo; hoy se muestra el logo]
+    visualAlt: '',
+    trust: {
+      label: 'Empresas que ya trabajan con nosotros',
+      logos: CLIENT_LOGOS,
+      logoPending: '[PENDIENTE: logo]',
+      stats: [
+        { value: '10', label: 'empresas atendidas' },
+        { value: 'CDMX y Edomex', label: '' },
+        { value: 'Diagnóstico sin costo', label: '' },
       ],
     },
   },
 
-  // "Así trabajas hoy" contra "con nosotros"
-  contrast: {
-    headline: { text: '[PENDIENTE: frase protagonista]', accent: [] },
+  // #problema — "Así trabajas hoy" contra "Con HummingX"
+  problem: {
+    headline: {
+      text: 'Tu negocio no es el problema. Todo lo que se hace a mano alrededor de él, sí.',
+      accent: ['a mano'],
+      tone: 'ruby',
+    },
     todayTitle: 'Así trabajas hoy',
-    withUsTitle: 'Con nosotros',
+    withUsTitle: 'Con HummingX',
     rows: [
-      { today: '[PENDIENTE]', withUs: '[PENDIENTE]' },
+      { today: 'Anotas en libreta o en papel.', withUs: 'Se registra una sola vez.' },
+      { today: 'Lo pasas a Excel al final del día.', withUs: 'Se guarda solo, sin recapturar.' },
+      { today: 'Preguntas por WhatsApp qué se vendió o qué falta.', withUs: 'Lo consultas desde tu celular.' },
+      { today: 'Cuadras números a fin de mes, a mano.', withUs: 'Los reportes se generan solos.' },
     ],
-    support: '[PENDIENTE: línea de apoyo]',
   },
 
-  // "¿Qué te está frenando?"
+  // #frenos — interactivo
   blockers: {
-    headline: { text: '¿Qué te está frenando?', accent: ['frenando'] },
-    items: [
-      { title: '[PENDIENTE]', detail: '[PENDIENTE]' },
-    ],
-    support: '[PENDIENTE: línea de apoyo]',
+    headline: { text: '¿Qué te está frenando hoy?', accent: ['frenando'], tone: 'ruby' },
+    support: 'Toca la que más se parezca a tu día a día.',
+    options: NEEDS,
+    serviceLabel: 'Servicio',
+    cta: 'Quiero resolver esto',
+    groupLabel: 'Elige lo que te está frenando',
   },
 
-  // Método con nombre propio, revelado con el scroll
-  method: {
-    name: '[PENDIENTE: nombre del método]',
-    headline: { text: '[PENDIENTE: frase protagonista]', accent: [] },
-    steps: [
-      { number: '01', title: '[PENDIENTE]', detail: '[PENDIENTE]' },
-    ],
-    support: '[PENDIENTE: línea de apoyo]',
-  },
-
+  // #servicios — cuatro paneles
   services: {
-    headline: { text: '[PENDIENTE: frase protagonista]', accent: [] },
-    items: [
-      { id: 'software-integral', title: 'Software integral', detail: '[PENDIENTE]' },
-      { id: 'agentes-ia', title: 'Agentes IA y automatización', detail: '[PENDIENTE]' },
-      { id: 'ecosistemas-web', title: 'Ecosistemas web', detail: '[PENDIENTE]' },
-      { id: 'digital-signage', title: 'Digital signage', detail: '[PENDIENTE]' },
-      { id: 'nfc-lealtad', title: 'NFC y lealtad', detail: '[PENDIENTE]' },
-      { id: 'business-intelligence', title: 'Business Intelligence', detail: '[PENDIENTE]' },
-      { id: 'software-a-la-medida', title: 'Software a la medida', detail: '[PENDIENTE]' },
-    ],
-    support: '[PENDIENTE: línea de apoyo]',
-  },
-
-  // Casos con números (solo reales; InariMex no aparece)
-  cases: {
-    headline: { text: '[PENDIENTE: frase protagonista]', accent: [] },
+    headline: { text: 'Cuatro formas de hacer que tu negocio trabaje por ti.', accent: ['trabaje por ti'], tone: 'teal' },
+    beforeLabel: 'Antes',
+    afterLabel: 'Después',
+    progressLabel: 'Avance de servicios',
     items: [
       {
-        client: '[PENDIENTE: cliente real con permiso]',
-        result: { value: '[PENDIENTE: cifra real]', label: '[PENDIENTE]' },
-        summary: '[PENDIENTE]',
+        id: 'software',
+        number: '01',
+        tone: 'teal',
+        title: 'Software a la medida',
+        before: 'Procesos en papel y sistemas que no se adaptan a ti.',
+        after: 'Un sistema hecho para tu operación: punto de venta, inventario, cotizaciones, portales y apps.',
+        image: null, // [PENDIENTE: captura real de un sistema]
+      },
+      {
+        id: 'datos',
+        number: '02',
+        tone: 'blue',
+        title: 'Datos e inteligencia de negocios',
+        before: 'Decisiones por intuición y reportes que tardan días.',
+        after: 'Tableros con tus números en tiempo real y reportes que se generan solos.',
+        image: null, // [PENDIENTE: captura real de un tablero]
+      },
+      {
+        id: 'automatizacion',
+        number: '03',
+        tone: 'green',
+        title: 'Automatización e IA',
+        before: 'Tareas repetitivas y mensajes que nadie contesta a tiempo.',
+        after: 'Flujos automáticos y agentes de IA que atienden, registran y avisan por ti.',
+        image: null, // [PENDIENTE: captura real de un flujo o agente]
+      },
+      {
+        id: 'presencia',
+        number: '04',
+        tone: 'ruby',
+        title: 'Presencia digital',
+        before: 'Clientes que no te encuentran o no pueden pedirte en línea.',
+        after: 'Páginas, reservas, menús digitales y pantallas para tu local, conectadas a tu sistema.',
+        image: null, // [PENDIENTE: captura real de una página o pantalla]
       },
     ],
-    testimonials: [
-      // { quote: '', author: '', role: '' } — solo testimonios reales
+    imagePending: '[PENDIENTE: captura real de un sistema]',
+  },
+
+  // #confianza
+  trust: {
+    headline: { text: 'Empresas reales, sistemas funcionando hoy.', accent: ['funcionando hoy'], tone: 'green' },
+    logosLabel: 'Clientes de HummingX BI',
+    logos: CLIENT_LOGOS,
+    logoPending: '[PENDIENTE: logo]',
+    stats: [
+      { value: 10, label: 'empresas atendidas', note: '' },
+      { value: 9, label: 'industrias distintas', note: '[PENDIENTE: confirmar número]' },
+      { value: 2, label: 'estados: CDMX y Estado de México', note: '' },
+    ],
+    location:
+      'Trabajamos con empresas en Lindavista, Nezahualcóyotl, Cuautitlán Izcalli, Otumba y más zonas de CDMX y Estado de México.',
+    industriesLabel: 'Industrias',
+    industries: [
+      'Restaurantes',
+      'Ferreterías y comercio',
+      'Salud y nutrición',
+      'Belleza',
+      'Vidrio y construcción',
+      'Comercio en línea',
+      'Servicios',
     ],
   },
 
-  faq: {
-    headline: { text: '[PENDIENTE: frase protagonista]', accent: [] },
+  // #casos — 10 casos en total; hoy solo se muestran los que tienen contenido.
+  cases: {
+    headline: { text: 'Lo que ya construimos.', accent: ['construimos'], tone: 'teal' },
+    whatWeDidLabel: 'Qué hicimos',
+    resultLabel: 'Resultado',
+    screenshotPending: '[PENDIENTE: captura]',
+    featured: [
+      {
+        id: 'piramide',
+        client: 'Tlapalería Pirámide',
+        industry: 'Comercio',
+        tone: 'teal',
+        logo: null, // [PENDIENTE: logo]
+        headline: 'De la libreta a un sistema que cotiza, vende y reporta.',
+        whatWeDid: [
+          'Sistema de gestión que va más allá de un punto de venta.',
+          'Ventas, inventario y reportes del negocio.',
+          'Cotizaciones de productos de ferretería.',
+          '[PENDIENTE: confirmar si incluye operación sin internet]',
+        ],
+        result: {
+          value: '[PENDIENTE: dato real]',
+          label: '[PENDIENTE: por ejemplo, cotizaciones al mes o tiempo por cotización antes y después]',
+        },
+        screenshots: [null, null, null], // [PENDIENTE: capturas]
+      },
+      {
+        id: 'eden',
+        client: 'Edén',
+        industry: 'Restaurante',
+        tone: 'ruby',
+        logo: null, // [PENDIENTE: logo]
+        headline: 'Un restaurante con pedidos en línea, lealtad y pantallas propias.',
+        whatWeDid: [
+          'Programa de lealtad con acceso por código.',
+          'Pedidos en línea: en el local, para recoger o para llevar.',
+          'Integración con Google Maps y Loyverse, y panel de comandas.',
+          'Menú digital y tres pantallas de señalización en el local.',
+        ],
+        result: {
+          value: '[PENDIENTE: dato real]',
+          label: '[PENDIENTE: por ejemplo, pedidos en línea al mes o clientes en el programa de lealtad]',
+        },
+        screenshots: [null, null, null], // [PENDIENTE: capturas]
+      },
+    ],
+    short: [
+      {
+        id: 'jm',
+        client: 'JM Nutriólogo',
+        industry: 'Salud',
+        logo: null, // [PENDIENTE: logo]
+        summary: 'Sistema web de nutrición para un consultorio con dos sedes.',
+      },
+      // Casos 4–10: se publican cuando estén su logo y su descripción.
+      { id: 'ago', client: 'Pupilentes AGO', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
+      { id: 'maleta', client: 'Repara tu Maleta', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
+      { id: 'soka', client: 'Soka Sushi Bowls', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
+      { id: 'sav', client: 'SAV Medical', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
+      { id: 'zammir', client: 'Soluciones en Vidrio Zammir', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
+      { id: 'preciso', client: 'Il Preciso Beauty', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
+      { id: 'caso-10', client: '[PENDIENTE: caso 10]', logo: null, summary: '[PENDIENTE: descripción]', pending: true },
+    ],
+  },
+
+  // #metodo
+  method: {
+    headline: {
+      text: 'Método HummingX: empieza sin riesgo, termina con un sistema funcionando.',
+      accent: ['sin riesgo'],
+      tone: 'teal',
+    },
+    receivesLabel: 'Recibes',
+    steps: [
+      {
+        number: '01',
+        title: 'Diagnóstico sin costo',
+        detail: 'Te enviamos un cuestionario hecho para tu negocio y lo revisamos contigo.',
+        receives: 'Mapa de lo que te está frenando.',
+        note: 'Firmamos confidencialidad antes del diagnóstico. El código de tu sistema es tuyo.',
+      },
+      {
+        number: '02',
+        title: 'Propuesta',
+        detail: 'Alcance, tiempos y precio claros antes de empezar.',
+        receives: 'Propuesta por escrito.',
+      },
+      {
+        number: '03',
+        title: 'Diseño',
+        detail: 'Ves y apruebas las pantallas antes de programar.',
+        receives: 'Prototipo navegable.',
+      },
+      {
+        number: '04',
+        title: 'Desarrollo',
+        detail: 'Construimos por etapas y te mostramos avances reales.',
+        receives: 'Demos de avance.',
+      },
+      {
+        number: '05',
+        title: 'Lanzamiento',
+        detail: 'Lo ponemos a funcionar y capacitamos a tu equipo.',
+        receives: 'Sistema en marcha.',
+      },
+      {
+        number: '06',
+        title: 'Acompañamiento',
+        detail: 'Mantenimiento y mejoras mientras tu negocio crece.',
+        receives: 'Soporte continuo.',
+      },
+    ],
+  },
+
+  // #testimonios — SOLO comentarios reales, sin cambiar sus palabras.
+  testimonials: {
+    headline: { text: 'Lo que dicen quienes ya trabajan con nosotros.', accent: ['ya trabajan'], tone: 'teal' },
+    regionLabel: 'Testimonios de clientes',
+    slideLabel: 'Testimonio {n} de {total}',
+    goTo: 'Ir al testimonio {n}',
     items: [
-      { question: '[PENDIENTE]', answer: '[PENDIENTE]' },
+      { quote: '[PENDIENTE: comentario real 1]', author: '[PENDIENTE: nombre]', business: '[PENDIENTE: negocio]', logo: null },
+      { quote: '[PENDIENTE: comentario real 2]', author: '[PENDIENTE: nombre]', business: '[PENDIENTE: negocio]', logo: null },
+      { quote: '[PENDIENTE: comentario real 3]', author: '[PENDIENTE: nombre]', business: '[PENDIENTE: negocio]', logo: null },
     ],
   },
 
+  // #socios — Red de Socios (sustituye a "Afíliate")
+  partners: {
+    headline: { text: 'Red de Socios HummingX.', accent: ['Red de Socios'], tone: 'blue' },
+    support:
+      'Un programa exclusivo para empresarios que ya trabajan con nosotros y quieren crecer junto a HummingX.',
+    tiers: [
+      { name: 'Member', tone: 'teal', benefit: '[PENDIENTE: beneficio del nivel Member]' },
+      { name: 'Partner', tone: 'blue', benefit: '[PENDIENTE: beneficio del nivel Partner]' },
+      { name: 'VIP', tone: 'ruby', benefit: '[PENDIENTE: beneficio del nivel VIP]' },
+    ],
+    cta: { label: 'Conocer el programa', href: '/socios/' },
+  },
+
+  // #faq
+  faq: {
+    headline: { text: 'Preguntas frecuentes.', accent: ['frecuentes'], tone: 'teal' },
+    items: [
+      {
+        question: '¿Cuánto cuesta un sistema?',
+        answer:
+          'Depende de lo que necesites. Después del diagnóstico sin costo recibes una propuesta con alcance, tiempos y precio por escrito.',
+      },
+      {
+        question: '¿Trabajan con negocios pequeños?',
+        answer:
+          'Sí. Trabajamos con PyMEs y negocios locales, desde un restaurante hasta una empresa con varias sedes.',
+      },
+      {
+        question: '¿Se conecta con lo que ya uso?',
+        answer: 'En la mayoría de los casos sí: lo revisamos en el diagnóstico.',
+      },
+      {
+        question: '¿Cuánto tardan?',
+        answer: '[PENDIENTE: rango real de entrega por tipo de proyecto]',
+      },
+      {
+        question: '¿Qué pasa después de entregarlo?',
+        answer: 'Ofrecemos mantenimiento y mejoras con un plan mensual.',
+      },
+      {
+        question: '¿El sistema es mío?',
+        answer: 'Sí. El código y los datos son de tu empresa, y firmamos confidencialidad desde el diagnóstico.',
+      },
+    ],
+  },
+
+  // #contacto
   contact: {
-    headline: { text: '[PENDIENTE: frase protagonista]', accent: [] },
-    support: '[PENDIENTE: línea de apoyo]',
-    email: 'hummingxbi@gmail.com',
-    whatsapp: { label: 'WhatsApp', href: 'https://wa.me/525575084267' },
+    headline: { text: 'Cuéntanos qué te está frenando.', accent: ['frenando'], tone: 'ruby' },
+    support: 'Te respondemos por WhatsApp en menos de 24 horas. El diagnóstico no tiene costo.',
     form: {
-      // [PENDIENTE: campos del formulario]
-      submit: 'Enviar',
+      ariaLabel: 'Formulario de contacto por WhatsApp',
+      name: { label: 'Nombre', placeholder: 'Tu nombre', error: 'Escribe tu nombre.' },
+      company: { label: 'Empresa', placeholder: 'Nombre de tu empresa', error: 'Escribe el nombre de tu empresa.' },
+      need: { legend: '¿Qué quieres resolver?' },
+      message: { label: 'Cuéntanos más', optional: '(opcional)', placeholder: 'Lo que quieras contarnos de tu operación' },
+      required: '(obligatorio)',
+      submit: 'Enviar por WhatsApp',
+      privacy: { before: 'Al enviar aceptas nuestro ', link: 'Aviso de Privacidad', href: '/aviso-de-privacidad.html' },
+      // {nombre}, {empresa}, {opcion}, {mensaje} se sustituyen al enviar.
+      messageTemplate: 'Hola HummingX, soy {nombre} de {empresa}.{opcion}{mensaje}',
+      needTemplate: ' Quiero resolver: {opcion}.',
+      opened: 'Abrimos WhatsApp con tu mensaje listo para enviar.',
+      errorSummary: 'Revisa los campos marcados.',
     },
   },
 
   footer: {
-    tagline: '[PENDIENTE: frase de cierre]',
+    tagline: 'Software a la medida, automatización e IA para empresas',
+    location: 'CDMX y Estado de México',
+    contactTitle: 'Contacto',
+    linksTitle: 'Navegación',
+    socialTitle: 'Redes',
+    links: [
+      { href: '/#servicios', label: 'Servicios' },
+      { href: '/#casos', label: 'Casos' },
+      { href: '/#metodo', label: 'Método' },
+      { href: '/socios/', label: 'Red de Socios' },
+      { href: PORTAL_URL, label: 'Portal de clientes', external: true },
+      { href: '/aviso-de-privacidad.html', label: 'Aviso de Privacidad' },
+      { href: '/terminos-y-condiciones.html', label: 'Términos' },
+    ],
     social: [
-      { label: 'Instagram', href: 'https://www.instagram.com/hummingx.bi/' },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/hummingx-bi/' },
+      { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/hummingx.bi/' },
+      { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/hummingx-bi/' },
+      { id: 'facebook', label: 'Facebook', href: null }, // [PENDIENTE: enlace de Facebook]
+      { id: 'tiktok', label: 'TikTok', href: null }, // [PENDIENTE: enlace de TikTok]
     ],
-    legal: [
-      { label: 'Aviso de privacidad', href: 'aviso-de-privacidad.html' },
-      { label: 'Términos y condiciones', href: 'terminos-y-condiciones.html' },
-    ],
+    socialPending: '[PENDIENTE: enlace]',
+    whatsappLabel: 'WhatsApp',
     copyright: '© {year} HummingX BI. Todos los derechos reservados.',
+  },
+
+  // Página /socios — explicación completa de la Red de Socios
+  partnersPage: {
+    meta: {
+      title: 'Red de Socios HummingX | HummingX BI',
+      description:
+        'Red de Socios HummingX: un programa exclusivo para empresarios que ya trabajan con HummingX BI. Niveles Member, Partner y VIP.',
+    },
+    back: 'Volver al inicio',
+    label: 'Programa exclusivo',
+    headline: { text: 'Red de Socios HummingX.', accent: ['Red de Socios'], tone: 'blue' },
+    intro:
+      'Un programa exclusivo para empresarios que ya trabajan con nosotros y quieren crecer junto a HummingX.',
+    howTitle: 'Cómo funciona',
+    how: [
+      {
+        number: '01',
+        title: 'Tu proyecto te da acceso',
+        detail: 'Al tener un proyecto activo con HummingX, tu empresa forma parte de la Red de Socios.',
+      },
+      {
+        number: '02',
+        title: 'Tu nivel crece contigo',
+        detail: 'La red tiene tres niveles: Member, Partner y VIP. [PENDIENTE: cómo se sube de nivel]',
+      },
+      {
+        number: '03',
+        title: 'Créditos HX',
+        detail: 'Los beneficios se entregan en Créditos HX que puedes usar en servicios HummingX elegibles.',
+      },
+      {
+        number: '04',
+        title: 'Sigue creciendo',
+        detail: 'Usa tus beneficios para seguir mejorando la tecnología de tu empresa.',
+      },
+    ],
+    tiersTitle: 'Niveles',
+    tiers: [
+      { name: 'Member', level: 'Nivel 1', tone: 'teal', benefit: '[PENDIENTE: beneficio del nivel Member]' },
+      { name: 'Partner', level: 'Nivel 2', tone: 'blue', benefit: '[PENDIENTE: beneficio del nivel Partner]' },
+      { name: 'VIP', level: 'Nivel 3', tone: 'ruby', benefit: '[PENDIENTE: beneficio del nivel VIP]' },
+    ],
+    conditions:
+      'Los beneficios dependen de tu nivel, del tipo de servicio y de las condiciones vigentes del programa. [PENDIENTE: enlace a condiciones del programa]',
+    portal: {
+      title: '¿Ya tienes un proyecto con nosotros?',
+      label: 'Ingresa al portal',
+      href: `${PORTAL_URL}/login`,
+    },
+    contact: { label: 'Escríbenos por WhatsApp', href: WHATSAPP_URL },
   },
 
   // Página interna de prueba del sistema de diseño (/design-preview/)

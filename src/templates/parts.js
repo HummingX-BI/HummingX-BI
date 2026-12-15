@@ -1,0 +1,38 @@
+/**
+ * Piezas pequeñas reutilizadas por varias secciones.
+ */
+import { esc } from './html.js';
+
+/**
+ * Logo de cliente. Si aún no hay archivo, muestra el nombre real y el
+ * marcador [PENDIENTE: logo] para que se note en la vista previa.
+ */
+export function logoMark(logo, pendingText, { className = '' } = {}) {
+  if (logo.src) {
+    return `<span class="logo-mark ${className}"><img class="logo-mark__img" src="${esc(logo.src)}" alt="${esc(
+      logo.name
+    )}" width="${logo.width ?? 160}" height="${logo.height ?? 64}" loading="lazy" decoding="async" /></span>`;
+  }
+  return `<span class="logo-mark logo-mark--pending ${className}"><span class="logo-mark__name">${esc(
+    logo.name
+  )}</span><span class="logo-mark__note">${esc(pendingText)}</span></span>`;
+}
+
+/**
+ * Franja que se desliza sola e infinita (solo CSS, transform).
+ * Se duplica la lista para que el ciclo no tenga cortes; la copia es aria-hidden.
+ */
+export function marquee(itemsHtml, { label = '', reverse = false, className = '' } = {}) {
+  const items = itemsHtml.map((html) => `<li class="marquee__item">${html}</li>`).join('');
+  return `<div class="marquee${reverse ? ' marquee--reverse' : ''} ${className}"${label ? ` aria-label="${esc(label)}" role="region"` : ''}>
+  <div class="marquee__track">
+    <ul class="marquee__list">${items}</ul>
+    <ul class="marquee__list" aria-hidden="true">${items}</ul>
+  </div>
+</div>`;
+}
+
+/** Marcador visible para una captura o imagen que falta. */
+export function mediaPlaceholder(text, { className = '' } = {}) {
+  return `<div class="media-placeholder ${className}"><span class="media-placeholder__text">${esc(text)}</span></div>`;
+}

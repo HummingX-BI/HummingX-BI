@@ -1,0 +1,61 @@
+/* ================================================================
+   MENÚ MÓVIL — pantalla completa sobre fondo claro
+   ================================================================ */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--nav-h) + var(--space-8)) var(--container-pad) calc(var(--space-8) + env(safe-area-inset-bottom));
+  background-color: var(--color-bg);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.mobile-menu[hidden] {
+  display: none;
+}
+
+.mobile-menu.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+.mobile-menu__list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-size: var(--fs-h2);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+  border-bottom: var(--border-hairline);
+}
+
+.mobile-menu__link:active {
+  color: var(--color-accent-teal);
+}
+
+.mobile-menu__cta {
+  margin-top: auto;
+}
+
+/* Bloquea el scroll del fondo mientras el menú está abierto */
+.has-menu-open {
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu {
+    display: none;
+  }
+}

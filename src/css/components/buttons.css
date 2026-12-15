@@ -1,0 +1,86 @@
+/* ================================================================
+   BOTONES
+   ================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.btn .icon {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.btn:hover .icon:last-child {
+  transform: translateX(3px);
+}
+
+.btn--sm {
+  min-height: 44px;
+  padding-inline: var(--space-5);
+}
+
+.btn--lg {
+  min-height: 56px;
+  padding-inline: var(--space-8);
+  font-size: var(--fs-lead);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Principal: tinta → turquesa al pasar el cursor */
+.btn--primary {
+  background-color: var(--color-ink);
+  color: var(--color-on-accent);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background-color: var(--color-accent-teal);
+}
+
+/* WhatsApp: verde del colibrí */
+.btn--whatsapp {
+  background-color: var(--color-accent-green);
+  color: var(--color-on-accent);
+}
+
+.btn--whatsapp:hover,
+.btn--whatsapp:focus-visible {
+  background-color: var(--color-ink);
+}
+
+/* Botón de texto */
+.btn--text {
+  padding-inline: 0;
+  border-radius: 0;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.btn--text:hover,
+.btn--text:focus-visible {
+  text-decoration-color: var(--color-accent-teal);
+}
+
+.btn:hover .icon:first-child:not(:last-child) {
+  transform: none;
+}

@@ -1,0 +1,28 @@
+/* ================================================================
+   BARRA DE PROGRESO DE LECTURA — 3px, cuatro acentos, solo transform
+   ================================================================ */
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-progress);
+  height: 3px;
+  pointer-events: none;
+}
+
+.reading-progress__bar {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.reading-progress__seg {
+  flex: 1;
+}
+
+.reading-progress__seg--teal { background-color: var(--color-accent-teal); }
+.reading-progress__seg--blue { background-color: var(--color-accent-blue); }
+.reading-progress__seg--green { background-color: var(--color-accent-green); }
+.reading-progress__seg--ruby { background-color: var(--color-accent-ruby); }

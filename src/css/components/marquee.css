@@ -1,0 +1,63 @@
+/* ================================================================
+   FRANJA INFINITA — lenta, solo transform, se pausa con movimiento reducido
+   ================================================================ */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, var(--color-ink) 8%, var(--color-ink) 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration) linear infinite;
+}
+
+.marquee--reverse .marquee__track {
+  animation-direction: reverse;
+}
+
+.marquee__list {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee__item {
+  flex-shrink: 0;
+  padding-inline: var(--space-6);
+}
+
+@media (hover: hover) {
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Movimiento reducido: sin desplazamiento, todo visible en filas */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+  }
+
+  .marquee__track {
+    width: auto;
+    animation: none;
+  }
+
+  .marquee__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: var(--space-4);
+    padding-inline: var(--container-pad);
+  }
+
+  .marquee__list[aria-hidden='true'] {
+    display: none;
+  }
+}

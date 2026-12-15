@@ -1,0 +1,22 @@
+/* ================================================================
+   COLAPSABLE — transición suave de altura + opacidad (#frenos, FAQ)
+   Sin JavaScript (.js ausente) todo queda abierto y legible.
+   ================================================================ */
+.js .collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+
+.js .collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.collapse__inner {
+  min-height: 0;
+  overflow: hidden;
+}

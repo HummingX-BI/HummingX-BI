@@ -1,0 +1,118 @@
+/* ================================================================
+   FOOTER
+   ================================================================ */
+.site-footer {
+  padding-block: var(--space-16) var(--space-8);
+  border-top: var(--border-hairline);
+  background-color: var(--color-bg);
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--space-10);
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+.site-footer__logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+}
+
+.site-footer__logo {
+  width: 48px;
+  height: 48px;
+}
+
+.site-footer__name {
+  font-size: var(--fs-h4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink);
+}
+
+.site-footer__tagline {
+  margin-top: var(--space-4);
+  max-width: 24rem;
+  color: var(--color-text-secondary);
+}
+
+.site-footer__location {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+.site-footer__title {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink);
+}
+
+.site-footer__title--spaced {
+  margin-top: var(--space-8);
+}
+
+.site-footer__list {
+  display: grid;
+}
+
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--color-text-secondary);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.site-footer__link:hover,
+.site-footer__link:focus-visible {
+  color: var(--color-ink);
+}
+
+.site-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.site-footer__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: var(--border-hairline);
+  border-radius: var(--radius-full);
+  color: var(--color-ink);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+a.site-footer__social:hover,
+a.site-footer__social:focus-visible {
+  border-color: var(--color-ink);
+}
+
+.site-footer__social--pending {
+  padding-inline: var(--space-4);
+  border-style: dashed;
+  color: var(--color-text-secondary);
+}
+
+.site-footer__pending {
+  font-size: var(--fs-body);
+}
+
+.site-footer__bottom {
+  margin-top: var(--space-12);
+  padding-top: var(--space-6);
+  border-top: var(--border-hairline);
+  color: var(--color-text-secondary);
+}

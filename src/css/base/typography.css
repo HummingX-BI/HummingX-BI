@@ -47,11 +47,11 @@
   color: var(--color-text-secondary);
 }
 
-/* Línea de apoyo en gris */
+/* Línea de apoyo en gris (gris secundario: contraste 7:1) */
 .type-support {
-  font-size: var(--fs-body);
+  font-size: var(--fs-lead);
   line-height: var(--lh-body);
-  color: var(--color-text-support);
+  color: var(--color-text-secondary);
 }
 
 /* Etiqueta corta sobre un bloque (eyebrow) */
@@ -60,7 +60,7 @@
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--color-text-support);
+  color: var(--color-text-secondary);
 }
 
 /* Palabras en color de acento dentro de la frase protagonista.

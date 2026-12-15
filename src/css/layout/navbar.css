@@ -1,0 +1,126 @@
+/* ================================================================
+   NAVEGACIÓN — se oculta al bajar y reaparece al subir (transform)
+   ================================================================ */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  height: var(--nav-h);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid transparent;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--color-line);
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+/* Deja espacio para la barra fija */
+.site-header ~ main {
+  padding-top: var(--nav-h);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: 100%;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  margin-right: auto;
+}
+
+.site-header__logo {
+  width: 40px;
+  height: 40px;
+}
+
+.site-header__name {
+  white-space: nowrap;
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+}
+
+.site-nav,
+.site-header .site-header__cta {
+  display: none;
+}
+
+/* Botón de menú (celular y tableta) */
+.site-header__toggle {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding-inline: 12px;
+  margin-right: calc(-1 * var(--space-3));
+}
+
+.site-header__toggle-line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-ink);
+  border-radius: var(--radius-full);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.site-header__toggle[aria-expanded='true'] .site-header__toggle-line:first-of-type {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.site-header__toggle[aria-expanded='true'] .site-header__toggle-line:last-of-type {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+/* ── Escritorio ───────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .site-nav {
+    display: block;
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding-inline: var(--space-3);
+    font-size: var(--fs-body);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link:focus-visible {
+    color: var(--color-ink);
+  }
+
+  .site-header .site-header__cta {
+    display: inline-flex;
+  }
+
+  .site-header__toggle {
+    display: none;
+  }
+}

@@ -11,7 +11,9 @@
   /* ── Texto ───────────────────────────────────────────────────── */
   --color-ink: #10202B;           /* Tinta: titulares y texto principal */
   --color-text-secondary: #4A5763;
-  --color-text-support: #7A8792;  /* Gris de apoyo: líneas de apoyo, notas */
+  --color-text-support: #7A8792;  /* Gris de apoyo: SOLO texto grande (≥24px) o decorativo (3.6:1) */
+  --color-ink-faint: #C9D2D6;     /* Palabra "apagada" antes de encenderse (#problema) */
+  --color-on-accent: #FCFCFB;     /* Texto sobre fondo tinta o acento */
 
   /* ── Líneas ──────────────────────────────────────────────────── */
   --color-line: #DDE3E6;
@@ -82,6 +84,19 @@
   --duration-fast: 150ms;
   --duration-base: 300ms;
   --duration-slow: 600ms;
+  --marquee-duration: 48s;
+
+  /* ── Layout ──────────────────────────────────────────────────── */
+  --nav-h: 64px;
+  --section-pad: var(--space-20);
+  --tap-min: 48px;              /* Área táctil mínima (≥44px) */
+
+  /* ── Capas ───────────────────────────────────────────────────── */
+  --z-float: 40;
+  --z-header: 50;
+  --z-menu: 45;
+  --z-progress: 60;
+  --z-skip: 70;
 }
 
 /* ── Escritorio ───────────────────────────────────────────────── */
@@ -97,6 +112,8 @@
 @media (min-width: 1024px) {
   :root {
     --container-pad: var(--space-12);
+    --nav-h: 72px;
+    --section-pad: var(--space-32);
     --fs-display: 4rem;     /* 64 px */
     --fs-h2: 3rem;          /* 48 px */
     --fs-h3: 2rem;          /* 32 px */

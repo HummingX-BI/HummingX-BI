@@ -1,4 +1,4 @@
-/** #testimonios — una cita grande a la vez (solo comentarios reales). */
+/** #testimonios — una cita grande a la vez (solo comentarios reales, firmados con el negocio). */
 import { accentText, esc, fill } from '../html.js';
 import { logoMark } from '../parts.js';
 
@@ -15,10 +15,13 @@ export function testimonials(c) {
             <p>${esc(item.quote)}</p>
           </blockquote>
           <figcaption class="testimonial__caption">
-            ${logoMark({ name: item.business, src: item.logo }, c.trust.logoPending, { className: 'testimonial__logo' })}
+            ${/* El nombre va justo al lado: el logo es decorativo (alt vacío) */ ''}
+            ${logoMark({ name: item.logo ? '' : item.business, ...item.logo }, c.trust.logoPending, {
+              className: 'testimonial__logo',
+            })}
             <span class="testimonial__who">
-              <span class="testimonial__author">${esc(item.author)}</span>
-              <span class="testimonial__business">${esc(item.business)}</span>
+              <span class="testimonial__author">${esc(item.business)}</span>
+              ${item.detail ? `<span class="testimonial__business">${esc(item.detail)}</span>` : ''}
             </span>
           </figcaption>
         </figure>

@@ -59,9 +59,12 @@ Il Preciso Beauty.
 
 ## 3. Testimonios (#testimonios)
 
-- [ ] 3 comentarios reales, cada uno con **nombre**, **negocio** y **logo**. Sin estrellas ni
-      calificaciones inventadas. Si hay menos de 3, se muestran los que haya (con 1 solo, el
-      carrusel desaparece y queda la cita fija).
+- Listo (15/12/2026): 3 comentarios reales de WhatsApp (2 de Edén, 1 de Repara tu
+  Maleta), firmados con el negocio y su logo, sin nombre de persona.
+- [ ] Confirmar de quién es "Es que realmente es algo bueno. Muy contento con su trabajo,
+      en verdad." para sumarlo.
+- No se usan: la conversación sobre exclusividad de las tarjetas (es privada) ni los
+  mensajes que solo piden una llamada.
 
 ## 4. Red de Socios (#socios y /socios)
 

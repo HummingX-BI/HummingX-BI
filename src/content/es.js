@@ -604,10 +604,30 @@ const es = {
     regionLabel: 'Testimonios de clientes',
     slideLabel: 'Testimonio {n} de {total}',
     goTo: 'Ir al testimonio {n}',
+    // Comentarios reales que los clientes mandaron por WhatsApp (capturas del
+    // 15/12/2026). Solo se corrigieron acentos y puntuación. Se firman con el
+    // negocio real y sin nombre de persona (decisión del 15/12/2026).
+    // [PENDIENTE: confirmar de quién es "Es que realmente es algo bueno. Muy
+    // contento con su trabajo, en verdad." antes de publicarlo]
     items: [
-      { quote: '[PENDIENTE: comentario real 1]', author: '[PENDIENTE: nombre]', business: '[PENDIENTE: negocio]', logo: null },
-      { quote: '[PENDIENTE: comentario real 2]', author: '[PENDIENTE: nombre]', business: '[PENDIENTE: negocio]', logo: null },
-      { quote: '[PENDIENTE: comentario real 3]', author: '[PENDIENTE: nombre]', business: '[PENDIENTE: negocio]', logo: null },
+      {
+        quote: 'Quedó muy padre la página. Me encantó.',
+        business: 'Edén',
+        detail: 'Barra de ensaladas y jugos',
+        logo: LOGO.eden,
+      },
+      {
+        quote: 'No manches, Juan. ¡Quedó padrísima!',
+        business: 'Repara tu Maleta',
+        detail: 'Reparación de maletas',
+        logo: LOGO.maleta,
+      },
+      {
+        quote: 'Les quedó bien, bro.',
+        business: 'Edén',
+        detail: 'Barra de ensaladas y jugos',
+        logo: LOGO.eden,
+      },
     ],
   },
 
